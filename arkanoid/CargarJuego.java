@@ -6,7 +6,7 @@ package arkanoid;
 
 /**
  *
- * @author migue
+ * @author PRUEBA
  */
 public class CargarJuego {
     
