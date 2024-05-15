@@ -5,18 +5,16 @@
  */
 package modelos;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Observable;
-import javax.swing.JLabel;
-import javax.swing.Timer;
 
 /**
- *
  * @author Celia
  */
-public class Tutorial1Modelo extends Observable{
-    
+public class Tutorial1Modelo extends Observable {
+
     private int contar = -1, tecla = 0;
     private JLabel texto = new JLabel();
     private boolean activarContador = false, continuar = false;
@@ -24,33 +22,32 @@ public class Tutorial1Modelo extends Observable{
     private boolean modo;
     private String colorTexto = "black";
     private ModeloAjustes modeloOpciones;
-    
-    public Tutorial1Modelo(ModeloAjustes modeloOpciones){
+
+    public Tutorial1Modelo(ModeloAjustes modeloOpciones) {
         this.modeloOpciones = modeloOpciones;
     }
-         
-    
-    public void contador(int segundos){
+
+
+    public void contador(int segundos) {
         Timer timer;
-        timer = new Timer(segundos, new ActionListener() {     
+        timer = new Timer(segundos, new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 contar += 1;
-                
+
                 historia();
                 setChanged();
                 notifyObservers();
             }
         });
-        
-        timer.start(); 
+
+        timer.start();
     }
 
-    
 
-    public void historia(){
-        
+    public void historia() {
+
         if (contar == 0) {
-            texto.setText("<html><font color=" + colorTexto + ">" + modeloOpciones.getTexto()[25] +"</font></html>");
+            texto.setText("<html><font color=" + colorTexto + ">" + modeloOpciones.getTexto()[25] + "</font></html>");
         }
 
         if (contar == 1) {
@@ -61,67 +58,67 @@ public class Tutorial1Modelo extends Observable{
             texto.setText("<html><font color=" + colorTexto + ">" + modeloOpciones.getTexto()[27] + "</font></html>");
             activarContador = true;
         }
-        
+
         if (continuar && contar2 == 0) {
             texto.setText("<html><font color=" + colorTexto + ">" + modeloOpciones.getTexto()[28] + "</font></html>");
             movimiento = 0;
-            tecla ++;
+            tecla++;
         }
-        
-        if(continuar && contar2 == 1){
+
+        if (continuar && contar2 == 1) {
             texto.setText("<html><font color=" + colorTexto + ">" + modeloOpciones.getTexto()[29] + "</font></html>");
             movimiento = 0;
-            tecla ++;
+            tecla++;
         }
-        
-        
-        if(continuar && contar2 == 2){
+
+
+        if (continuar && contar2 == 2) {
             texto.setText("<html><font color=" + colorTexto + ">" + modeloOpciones.getTexto()[30] + "</font></html>");
             movimiento = 0;
-            tecla ++;
+            tecla++;
         }
-                
-        if(continuar && contar2 == 3){
+
+        if (continuar && contar2 == 3) {
             texto.setText("<html><font color=" + colorTexto + ">" + modeloOpciones.getTexto()[31] + "</font></html>");
             movimiento = 0;
-            tecla ++;
+            tecla++;
         }
-        
-        if(continuar && contar2 == 4){
+
+        if (continuar && contar2 == 4) {
             texto.setText("<html><font color=" + colorTexto + ">" + modeloOpciones.getTexto()[32] + "</font></html>");
-            
+
         }
     }
-    
-    public void comprobarMovimiento(){
-                
-        if(movimiento >= 5){
-            contar2 ++;
+
+    public void comprobarMovimiento() {
+
+        if (movimiento >= 5) {
+            contar2++;
             continuar = true;
             historia();
             setChanged();
             notifyObservers();
-            
+
         }
     }
-    
-    public void addMovimiento(){
-        
-        movimiento ++;
-        
+
+    public void addMovimiento() {
+
+        movimiento++;
+
         comprobarMovimiento();
     }
 
     public JLabel getTexto() {
         return texto;
     }
-    
-    public int getContar(){
+
+    public int getContar() {
         return contar;
     }
-    
-    
-    public boolean getActivarContador(){
+
+
+    public boolean getActivarContador() {
         return activarContador;
     }
 
@@ -129,7 +126,7 @@ public class Tutorial1Modelo extends Observable{
         return continuar;
     }
 
-    
+
     public void setContinuar(boolean continuar) {
         this.continuar = continuar;
     }
@@ -141,16 +138,16 @@ public class Tutorial1Modelo extends Observable{
     public int getTecla() {
         return tecla;
     }
-         
-    public void setModo(boolean modo){
+
+    public void setModo(boolean modo) {
         this.modo = modo;
-        
-        if(!modo){
+
+        if (!modo) {
             colorTexto = "white";
         }
     }
-    
-    public boolean getModo(){
+
+    public boolean getModo() {
         return modo;
     }
 }

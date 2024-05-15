@@ -3,7 +3,7 @@
 //import java.awt.event.*;
 
 //public class PruebaTutorial extends JFrame {
-    // Variables de juego
+// Variables de juego
   /*  private int raquetaX;
     private int pelotaX;
     private int pelotaY;

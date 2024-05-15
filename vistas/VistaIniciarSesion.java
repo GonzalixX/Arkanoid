@@ -1,6 +1,6 @@
-package Vistas;
+package vistas;
 
-import Controlers.InicioSesion;
+import controladores.InicioSesion;
 import modelos.ModeloInicio;
 
 import javax.swing.*;
@@ -17,6 +17,7 @@ public class VistaIniciarSesion extends JPanel implements Observer {
     private Graphics g;
     private Font letra = new Font("Tahome", Font.BOLD, 32);
     private int i = 0;
+
     public VistaIniciarSesion(InicioSesion controlador, ModeloInicio modeloInicio) {
 
         setLayout(null);
@@ -31,6 +32,7 @@ public class VistaIniciarSesion extends JPanel implements Observer {
         aniadirEtiquetas();
 
     }
+
     @Override
     public void update(Observable o, Object arg) {
 
@@ -42,7 +44,8 @@ public class VistaIniciarSesion extends JPanel implements Observer {
         add(imagen);
 
     }
-    public void aniadirEtiquetas(){
+
+    public void aniadirEtiquetas() {
         texto = new JLabel(modeloInicio.getMensajeInicio());
         texto.setBounds(210, 100, 300, 50);
         texto.setFont(letra);
@@ -50,7 +53,8 @@ public class VistaIniciarSesion extends JPanel implements Observer {
 
 
     }
-    public void aniadirIntroNombre(){
+
+    public void aniadirIntroNombre() {
         JPanel nombrePanel = new JPanel();
         nombrePanel.add(new JLabel("Introduce nombre de ususario:"));
         introNombre = new JTextField(20);

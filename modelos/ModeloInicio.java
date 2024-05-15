@@ -1,6 +1,5 @@
 package modelos;
 
-import javax.sound.sampled.Clip;
 import java.awt.*;
 import java.util.Observable;
 
@@ -14,17 +13,19 @@ public class ModeloInicio extends Observable {
     private String ingles = "LOG IN";
     private String idiomaTexto = español;
 
-    public String getTexto(){
+    public String getTexto() {
         return idiomaTexto;
     }
-    public String getMensajeInicio(){
+
+    public String getMensajeInicio() {
         return mensajeInicio;
     }
 
-    public Font getLetra(){
+    public Font getLetra() {
         return letra;
     }
-    public int getTamanio(){
+
+    public int getTamanio() {
         return tamanio;
     }
 

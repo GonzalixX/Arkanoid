@@ -3,27 +3,21 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package Controlers;
+package controladores;
 
-import java.awt.Color;
-import java.awt.Cursor;
-import java.awt.Font;
+import modelos.ModeloAjustes;
+import modelos.Tutorial1Modelo;
+import vistas.Tutorial1Vista;
+import vistas.Tutorial2Vista;
+
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import modelos.ModeloAjustes;
-import modelos.Tutorial1Modelo;
-import Vistas.Tutorial1Vista;
-import Vistas.Tutorial2Vista;
-import java.awt.Image;
-import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
 
 /**
- *
  * @author Celia
  */
 public class Tutorial1Controlador extends JFrame {
@@ -35,8 +29,8 @@ public class Tutorial1Controlador extends JFrame {
     private Tutorial2Vista vista2;
     private JButton atras;
     private ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
-     private Image atrasImg = icon13.getImage();
-      private ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
+    private Image atrasImg = icon13.getImage();
+    private ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
 
     private int controlador = 0;
 
@@ -48,12 +42,12 @@ public class Tutorial1Controlador extends JFrame {
 
         setLayout(null);
         setTitle("Arkanoid Teclado");
-        
+
         modelo = new Tutorial1Modelo(modeloOpciones);
-        
-        if(modeloOpciones.getModo()) modelo.setModo(true);
+
+        if (modeloOpciones.getModo()) modelo.setModo(true);
         else modelo.setModo(false);
-        
+
         vista1 = new Tutorial1Vista(this, modelo, modeloOpciones);
         vista2 = new Tutorial2Vista(this, modelo, modeloOpciones);
 
@@ -100,26 +94,26 @@ public class Tutorial1Controlador extends JFrame {
                         }
                         break;
                     case 1:
-                        if(keycode == KeyEvent.VK_UP){
-                            aniadir();  
-                        } 
+                        if (keycode == KeyEvent.VK_UP) {
+                            aniadir();
+                        }
                         break;
-                        
+
                     case 2:
-                        if(keycode == KeyEvent.VK_DOWN){
-                            aniadir();  
+                        if (keycode == KeyEvent.VK_DOWN) {
+                            aniadir();
                         }
                         break;
-                        
+
                     case 3:
-                        if(keycode == KeyEvent.VK_LEFT){
-                            aniadir();  
+                        if (keycode == KeyEvent.VK_LEFT) {
+                            aniadir();
                         }
                         break;
-                        
+
                     case 4:
-                        if(keycode == KeyEvent.VK_RIGHT){
-                            aniadir();  
+                        if (keycode == KeyEvent.VK_RIGHT) {
+                            aniadir();
                         }
                         break;
                 }
@@ -143,7 +137,7 @@ public class Tutorial1Controlador extends JFrame {
         atras.setCursor(new Cursor(Cursor.HAND_CURSOR));
         atras.setBorder(BorderFactory.createEmptyBorder());
         atras.setContentAreaFilled(false);
-        
+
         atras.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
