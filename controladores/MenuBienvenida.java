@@ -5,6 +5,7 @@
  */
 package controladores;
 
+import arkanoid.Usuario;
 import modelos.ModeloAjustes;
 import vistas.VistaInicio;
 
@@ -13,6 +14,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.*;
+import java.util.ArrayList;
 
 /**
  * @author Celia
@@ -25,8 +28,13 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     private JButton jugar, tutorial, opciones;
     private Clip clip;
     private JLabel imagenBocaCerr, imagenBocaA;
+    private Usuario usuario;
+    private ArrayList<Usuario> usuarios = new ArrayList<>();
+    private String archivo = "Usuarios.dat";
 
-    public MenuBienvenida() {
+
+    public MenuBienvenida(Usuario usuario) {
+        this.usuario = usuario;
     }
 
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
@@ -58,7 +66,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     public void iniciarBotones() {
 
         jugar = new JButton(modeloAjustes.getTexto()[0]);
-        jugar.setBounds(125, 300, 240, 60);
+        jugar.setBounds(230, 300, 240, 60);
         jugar.setFont(modeloAjustes.getLetra());
         jugar.setForeground(Color.white);
         jugar.setBackground(Color.decode("#04398f"));
@@ -68,7 +76,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         vista.add(jugar);
 
         tutorial = new JButton(modeloAjustes.getTexto()[1]);
-        tutorial.setBounds(125, 400, 240, 60);
+        tutorial.setBounds(230, 400, 240, 60);
         tutorial.setFont(modeloAjustes.getLetra());
         tutorial.setForeground(Color.white);
         tutorial.setBackground(Color.decode("#04398f"));
@@ -78,7 +86,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         vista.add(tutorial);
 
         opciones = new JButton(modeloAjustes.getTexto()[2]);
-        opciones.setBounds(125, 500, 240, 60);
+        opciones.setBounds(230, 500, 240, 60);
         opciones.setFont(modeloAjustes.getLetra());
         opciones.setForeground(Color.white);
         opciones.setBackground(Color.decode("#04398f"));
@@ -94,7 +102,16 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == jugar) {
-            MenuJugar menuJugar = new MenuJugar();
+            if (archivoNoEstaVacio(archivo)) {
+                usuarios = deserializarUsuarios(archivo);
+            }
+            //Usuario Manuel = new Usuario("Manuel");
+            //Manuel.niveles= new boolean[]{true, true, false, false, false, false, false, false, false};
+
+            //usuarios.add(Manuel);
+            //serializarUsuarios(usuarios,archivo);
+            buscarUsuario();
+            MenuJugar menuJugar = new MenuJugar(usuario, usuarios);
             menuJugar.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);
@@ -118,9 +135,53 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
     }
 
+    private void buscarUsuario(){
 
+        boolean usuarioEncontrado = false;
+        for (Usuario user : usuarios) {
+            if (user.getNombre().equals(usuario.getNombre())) {
+                usuario = user;
+                usuarioEncontrado = true;
+                break;
+            }
+        }
+        if(!usuarioEncontrado){usuarios.add(usuario);}
+    }
     public Clip getClip() {
         return clip;
     }
+    private static void serializarUsuarios(ArrayList<Usuario> usuarios, String archivo) {
+        try {
+            FileOutputStream fos = new FileOutputStream(archivo);
+            ObjectOutputStream oos = new ObjectOutputStream(fos);
+            oos.writeObject(usuarios);
+            oos.close();
+            fos.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Método para deserializar un archivo a un ArrayList de Usuarios
+    private static ArrayList<Usuario> deserializarUsuarios(String archivo) {
+        ArrayList<Usuario> usuarios = null;
+        try {
+            FileInputStream fis = new FileInputStream(archivo);
+            ObjectInputStream ois = new ObjectInputStream(fis);
+            usuarios = (ArrayList<Usuario>) ois.readObject();
+            ois.close();
+            fis.close();
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+        return usuarios;
+    }
+    // Método para verificar si un archivo existe y no está vacío
+    private static boolean archivoNoEstaVacio(String archivo) {
+        File file = new File(archivo);
+        return file.exists() && file.length() > 0;
+    }
 
 }
+
+

@@ -28,7 +28,7 @@ public class VistaIniciarSesion extends JPanel implements Observer {
         setVisible(true);
 
         anadirImagen();
-        aniadirIntroNombre();
+        //aniadirIntroNombre();
         aniadirEtiquetas();
 
     }
@@ -53,7 +53,7 @@ public class VistaIniciarSesion extends JPanel implements Observer {
 
 
     }
-
+    /*
     public void aniadirIntroNombre() {
         JPanel nombrePanel = new JPanel();
         nombrePanel.add(new JLabel("Introduce nombre de ususario:"));
@@ -62,5 +62,5 @@ public class VistaIniciarSesion extends JPanel implements Observer {
         nombrePanel.setBounds(171, 180, 357, 246);
         add(nombrePanel);
 
-    }
+    }*/
 }

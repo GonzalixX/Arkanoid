@@ -44,13 +44,13 @@ public class VistaMenuJugar extends JPanel implements Observer {
 
     public void anadirImagen() {
         imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/Arkanoid.png")));
-        imagen.setBounds(65, 60, 357, 246);
+        imagen.setBounds(171, 60, 357, 246);
         add(imagen);
 
     }
 
     public void aniadirEtiquetas() {
-        texto = new JLabel(modeloAjustes.getTexto()[22]);
+        /*texto = new JLabel(modeloAjustes.getTexto()[22]);
         texto.setFont(modeloAjustes.getLetra());
         if (!modeloAjustes.getModo()) {
             texto.setForeground(Color.white);
@@ -69,7 +69,7 @@ public class VistaMenuJugar extends JPanel implements Observer {
                 mover();
             }
         };
-        new Thread(r).start();
+        new Thread(r).start();*/
 
     }
 

@@ -34,7 +34,7 @@ public class VistaInicio extends JPanel implements Observer {
         setSize(700, 700);
         setVisible(true);
 
-        imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
+        //imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
 
         anadirImagen();
         aniadirEtiquetas();
@@ -46,7 +46,7 @@ public class VistaInicio extends JPanel implements Observer {
 
     public void anadirImagen() {
         imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/Arkanoid.png")));
-        imagen.setBounds(65, 30, 357, 246);
+        imagen.setBounds(171, 30, 357, 246);
         add(imagen);
 
     }
@@ -60,7 +60,7 @@ public class VistaInicio extends JPanel implements Observer {
     }
 
     public void aniadirEtiquetas() {
-        texto = new JLabel(modeloAjustes.getTexto()[20]);
+        /*texto = new JLabel(modeloAjustes.getTexto()[20]);
         texto.setFont(modeloAjustes.getLetra());
         if (!modeloAjustes.getModo()) {
             texto.setForeground(Color.white);
@@ -68,16 +68,17 @@ public class VistaInicio extends JPanel implements Observer {
             texto.setForeground(Color.black);
         }
         texto.setBounds(450, 100, 250, 320);
-        add(texto);
+        add(texto);*/
 
-        imagen2.setBounds(500, 400, 100, 246);
-        add(imagen2);
+        //imagen2.setBounds(500, 400, 100, 246);
+        //add(imagen2);
+        /*
         Runnable r = new Runnable() {
             public void run() {
                 mover();
             }
         };
-        new Thread(r).start();
+        new Thread(r).start();*/
 
     }
 

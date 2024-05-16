@@ -6,6 +6,7 @@
 package controladores;
 
 import arkanoid.Juego;
+import arkanoid.Usuario;
 import modelos.ModeloAjustes;
 import vistas.VistaSeleccionarNivel;
 
@@ -13,6 +14,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 /**
  * @author Celia
@@ -28,10 +30,12 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     private ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
     private Image atrasImg = icon13.getImage();
     private ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
+    private Usuario usuario;
+    private ArrayList<Usuario> usuarios;
 
-
-    public SeleccionarNivel() {
-
+    public SeleccionarNivel(Usuario usuario, ArrayList<Usuario> usuarios) {
+        this.usuario = usuario;
+        this.usuarios = usuarios;
     }
 
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
@@ -77,6 +81,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
 
         n2 = new JButton("2");
+        n2.setEnabled(usuario.niveles[1]);
         n2.setBounds(221, 350, 50, 50);
         n2.setFont(modeloAjustes.getLetra());
         n2.setForeground(Color.white);
@@ -87,6 +92,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         vista.add(n2);
 
         n3 = new JButton("3");
+        n3.setEnabled(usuario.niveles[2]);
         n3.setBounds(319, 350, 50, 50);
         n3.setFont(modeloAjustes.getLetra());
         n3.setForeground(Color.white);
@@ -97,6 +103,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         vista.add(n3);
 
         n4 = new JButton("4");
+        n4.setEnabled(usuario.niveles[3]);
         n4.setBounds(120, 450, 50, 50);
         n4.setFont(modeloAjustes.getLetra());
         n4.setForeground(Color.white);
@@ -107,6 +114,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         vista.add(n4);
 
         n5 = new JButton("5");
+        n5.setEnabled(usuario.niveles[4]);
         n5.setBounds(221, 450, 50, 50);
         n5.setFont(modeloAjustes.getLetra());
         n5.setForeground(Color.white);
@@ -117,6 +125,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         vista.add(n5);
 
         n6 = new JButton("6");
+        n6.setEnabled(usuario.niveles[5]);
         n6.setBounds(319, 450, 50, 50);
         n6.setFont(modeloAjustes.getLetra());
         n6.setForeground(Color.white);
@@ -127,6 +136,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         vista.add(n6);
 
         n7 = new JButton("7");
+        n7.setEnabled(usuario.niveles[6]);
         n7.setBounds(120, 550, 50, 50);
         n7.setFont(modeloAjustes.getLetra());
         n7.setForeground(Color.white);
@@ -137,6 +147,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         vista.add(n7);
 
         n8 = new JButton("8");
+        n8.setEnabled(usuario.niveles[7]);
         n8.setBounds(221, 550, 50, 50);
         n8.setFont(modeloAjustes.getLetra());
         n8.setForeground(Color.white);
@@ -147,6 +158,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         vista.add(n8);
 
         n9 = new JButton("9");
+        n9.setEnabled(usuario.niveles[8]);
         n9.setBounds(319, 550, 50, 50);
         n9.setFont(modeloAjustes.getLetra());
         n9.setForeground(Color.white);
@@ -184,7 +196,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == atras2) {
-            MenuJugar tutorial = new MenuJugar();
+            MenuJugar tutorial = new MenuJugar(usuario, usuarios);
             tutorial.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);
@@ -192,7 +204,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
 
         if (e.getSource() == n1) {
-            Juego juego = new Juego();
+            Juego juego = new Juego(usuario,usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(1);
             Thread hiloJuego = new Thread(juego);
@@ -201,7 +213,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
 
         if (e.getSource() == n2) {
-            Juego juego = new Juego();
+            Juego juego = new Juego(usuario,usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(2);
             Thread hiloJuego = new Thread(juego);
@@ -209,7 +221,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n3) {
-            Juego juego = new Juego();
+            Juego juego = new Juego(usuario,usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(3);
             Thread hiloJuego = new Thread(juego);
@@ -218,7 +230,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
 
         if (e.getSource() == n4) {
-            Juego juego = new Juego();
+            Juego juego = new Juego(usuario,usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(4);
             Thread hiloJuego = new Thread(juego);
@@ -226,7 +238,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n5) {
-            Juego juego = new Juego();
+            Juego juego = new Juego(usuario,usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(5);
             Thread hiloJuego = new Thread(juego);
@@ -234,7 +246,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n6) {
-            Juego juego = new Juego();
+            Juego juego = new Juego(usuario,usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(6);
             Thread hiloJuego = new Thread(juego);
@@ -242,7 +254,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n7) {
-            Juego juego = new Juego();
+            Juego juego = new Juego(usuario,usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(7);
             Thread hiloJuego = new Thread(juego);
@@ -250,7 +262,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n8) {
-            Juego juego = new Juego();
+            Juego juego = new Juego(usuario,usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(8);
             Thread hiloJuego = new Thread(juego);
@@ -258,7 +270,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n9) {
-            Juego juego = new Juego();
+            Juego juego = new Juego(usuario,usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(9);
             Thread hiloJuego = new Thread(juego);
@@ -267,7 +279,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
 
         if (e.getSource() == volver) {
-            MenuJugar jugar = new MenuJugar();
+            MenuJugar jugar = new MenuJugar(usuario, usuarios);
             jugar.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);

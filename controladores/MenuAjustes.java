@@ -5,6 +5,7 @@
  */
 package controladores;
 
+import arkanoid.Usuario;
 import modelos.ModeloAjustes;
 import vistas.VistaOpciones;
 
@@ -17,6 +18,7 @@ import java.awt.event.ActionListener;
  * @author Celia
  */
 public class MenuAjustes extends JFrame implements ActionListener {
+    private Usuario usuario;
     private VistaOpciones vista;
     private JButton sonido, claro, oscuro, atras, pequena, mediana, grande, ingles, espanol, ratBlanco, ratNegro, teclBlanco, teclNegro, teclado;
     private ModeloAjustes modeloAjustes;
@@ -268,7 +270,7 @@ public class MenuAjustes extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == atras) {
-            MenuBienvenida bienvenida = new MenuBienvenida();
+            MenuBienvenida bienvenida = new MenuBienvenida(usuario);
             bienvenida.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);

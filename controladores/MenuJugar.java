@@ -1,6 +1,7 @@
 package controladores;
 
 import arkanoid.Juego;
+import arkanoid.Usuario;
 import modelos.ModeloAjustes;
 import vistas.VistaMenuJugar;
 
@@ -8,6 +9,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
 /**
  * @author Celia
@@ -22,10 +24,12 @@ public class MenuJugar extends JFrame implements ActionListener {
     private ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
     private Image atrasImg = icon13.getImage();
     private ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
+    private Usuario usuario;
+    private ArrayList<Usuario> usuarios;
 
-
-    public MenuJugar() {
-
+    public MenuJugar(Usuario usuario, ArrayList<Usuario> usuarios) {
+        this.usuario = usuario;
+        this.usuarios = usuarios;
     }
 
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
@@ -52,7 +56,7 @@ public class MenuJugar extends JFrame implements ActionListener {
 
     public void iniciarBotones() {
         jugar = new JButton(modeloAjustes.getTexto()[3]);
-        jugar.setBounds(125, 350, 240, 60);
+        jugar.setBounds(230, 350, 240, 60);
         jugar.setFont(modeloAjustes.getLetra());
         jugar.setForeground(Color.white);
         jugar.setBackground(Color.decode("#04398f"));
@@ -63,7 +67,7 @@ public class MenuJugar extends JFrame implements ActionListener {
 
 
         juego1 = new JButton(modeloAjustes.getTexto()[4]);
-        juego1.setBounds(125, 450, 240, 60);
+        juego1.setBounds(230, 450, 240, 60);
         juego1.setFont(modeloAjustes.getLetra());
         juego1.setForeground(Color.white);
         juego1.setBackground(Color.decode("#04398f"));
@@ -117,14 +121,14 @@ public class MenuJugar extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == atras2) {
-            MenuBienvenida bienvenida = new MenuBienvenida();
+            MenuBienvenida bienvenida = new MenuBienvenida(usuario);
             bienvenida.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);
         }
 
         if (e.getSource() == juego1) {
-            Juego juego = new Juego();
+            Juego juego = new Juego(usuario, usuarios);
             juego.setModelo(modeloAjustes);
             Thread hiloJuego = new Thread(juego);
             hiloJuego.start();
@@ -132,7 +136,7 @@ public class MenuJugar extends JFrame implements ActionListener {
 
         if (e.getSource() == jugar) {
             try {
-                SeleccionarNivel sn = new SeleccionarNivel();
+                SeleccionarNivel sn = new SeleccionarNivel(usuario, usuarios);
                 sn.iniciarControlador(modeloAjustes);
                 this.dispose();
                 setVisible(false);
@@ -144,7 +148,7 @@ public class MenuJugar extends JFrame implements ActionListener {
 
 
         if (e.getSource() == volver) {
-            MenuBienvenida bienvenida = new MenuBienvenida();
+            MenuBienvenida bienvenida = new MenuBienvenida(usuario);
             bienvenida.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);

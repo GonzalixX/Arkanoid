@@ -9,10 +9,7 @@ import javax.swing.event.MouseInputListener;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.sql.Time;
 import java.util.ArrayList;
 import java.util.Random;
@@ -115,7 +112,13 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private boolean isGamePaused = false;
     private ModeloAjustes modeloAjustes;
     private boolean run = true;
-
+    private Usuario usuario;
+    private ArrayList<Usuario> usuarios = new ArrayList<>();
+    private String archivo = "Usuarios.dat";
+    public Juego(Usuario usuario, ArrayList<Usuario> usuarios){
+        this.usuario = usuario;
+        this.usuarios = usuarios;
+    }
 
     @Override
     public void run() {
@@ -331,6 +334,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                         completado = "" + timeNextLevel;
                         gr.drawString(completado, this.getWidth() / 2 - gr.getFontMetrics().stringWidth(completado) / 2, nextLevelY);
                     } else {
+                        usuario.niveles[level] = true;
+                        actualizarNivelUsuario();
+                        serializarUsuarios(usuarios,archivo);
                         this.setImage("/imagenes/imagen_victoria.jpeg");
                         gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 0, null);
                         gr.setColor(Color.white);
@@ -671,6 +677,29 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     @Override
     public void mouseReleased(MouseEvent arg0) {
+    }
+
+    private void actualizarNivelUsuario(){
+
+        for (Usuario user : usuarios) {
+            if (user.getNombre().equals(usuario.getNombre())) {
+                usuarios.remove(user);
+                usuarios.add(usuario);
+                break;
+            }
+        }
+
+    }
+    private static void serializarUsuarios(ArrayList<Usuario> usuarios, String archivo) {
+        try {
+            FileOutputStream fos = new FileOutputStream(archivo);
+            ObjectOutputStream oos = new ObjectOutputStream(fos);
+            oos.writeObject(usuarios);
+            oos.close();
+            fos.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private static void hideMouse(JFrame frame) {

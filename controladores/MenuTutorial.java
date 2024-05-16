@@ -1,5 +1,6 @@
 package controladores;
 
+import arkanoid.Usuario;
 import modelos.ModeloAjustes;
 import tutorial.TutorialArkanoid;
 import vistas.VistaTutorial;
@@ -13,6 +14,7 @@ import java.awt.event.ActionListener;
  * @author Celia
  */
 public class MenuTutorial extends JFrame implements ActionListener {
+    private Usuario usuario;
     private VistaTutorial vista;
     private JButton tutorial1, tutorial2, tutorial3, atras2;
     private JMenuBar menu;
@@ -118,7 +120,7 @@ public class MenuTutorial extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == atras2) {
-            MenuBienvenida bienvenia = new MenuBienvenida();
+            MenuBienvenida bienvenia = new MenuBienvenida(usuario);
             bienvenia.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);
@@ -160,7 +162,7 @@ public class MenuTutorial extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == volver) {
-            MenuBienvenida bienvenida = new MenuBienvenida();
+            MenuBienvenida bienvenida = new MenuBienvenida(usuario);
             bienvenida.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);
