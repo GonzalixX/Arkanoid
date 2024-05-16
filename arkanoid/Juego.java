@@ -13,6 +13,12 @@ import java.io.*;
 import java.sql.Time;
 import java.util.ArrayList;
 import java.util.Random;
+import javax.sound.sampled.*;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
+import java.io.*;
+
+
 
 
 public class Juego extends JPanel implements MouseInputListener, KeyListener, Runnable {
@@ -361,21 +367,51 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
+    private Clip clipMusica;
+
+    // Método para reproducir música
+    public void reproducirMusica(String nombreArchivo) {
+        try {
+            // Cargar el archivo de audio desde la carpeta "sonidos"
+            File archivoMusica = new File("sonidos/" + nombreArchivo);
+            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(archivoMusica);
+            clipMusica = AudioSystem.getClip();
+            clipMusica.open(audioInputStream);
+
+            // Reproducir la música de fondo en bucle
+            clipMusica.loop(Clip.LOOP_CONTINUOUSLY);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Método para detener la reproducción de música
+    public void detenerMusica() {
+        if (clipMusica != null && clipMusica.isRunning()) {
+            clipMusica.stop();
+            clipMusica.close(); // Cerrar el clip para liberar recursos
+        }
+    }
+
     public int playGame() throws IOException {
-
-
         BufferedImage img = null;
-        //con esto conseguiremos reescalar la imagen, se utiliza más código para evitar errores con "/imagenes/fondo"+this.level+".png"
         try {
             InputStream imgStream = getClass().getResourceAsStream("../imagenes/nivel" + this.level + ".png");
             img = ImageIO.read(imgStream);
         } catch (IOException e) {
-            //podemos poner una excepción, da igual
+            // Manejo de excepciones
         }
         if (img != null) {
             Image dimg = img.getScaledInstance(FRAME_W, FRAME_H, Image.SCALE_SMOOTH);
             setImage(dimg);
         }
+
+        // Determinar qué música reproducir según el nivel actual
+        String nombreMusica = "MusicaNivel" + this.level + ".wav";
+
+        // Reproducir música al iniciar el nivel
+        reproducirMusica(nombreMusica);
+
         this.generarBloques();
         long nextTime, currTime;
         int fpsOverflow;
@@ -546,6 +582,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                         }
                     }
                 } else {
+
                     // El usuario eligió salir del juego
                     frame.dispose();
                     return 0;
@@ -575,8 +612,12 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             //this.level++;
             repaint();
         }
+        detenerMusica();
         return 0;
     }
+
+
+
 
 
     @Override
