@@ -38,9 +38,6 @@ public class VistaRanking extends JPanel implements Observer {
         anadirImagen();
         aniadirEtiquetas();
 
-        cambiarModo();
-
-
         setSize(700, 740);
         setVisible(true);
 
@@ -101,13 +98,6 @@ public class VistaRanking extends JPanel implements Observer {
 
     }
 
-    public void cambiarModo() {
-        if (modeloAjustes.getModo()) {
-            setBackground(Color.white);
-        } else {
-            setBackground(Color.darkGray);
-        }
-    }
 
     @Override
     public void update(java.util.Observable o, Object arg) {

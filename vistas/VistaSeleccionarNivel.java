@@ -32,7 +32,7 @@ public class VistaSeleccionarNivel extends JPanel implements Observer {
         anadirImagen();
         aniadirEtiquetas();
 
-        cambiarModo();
+        //cambiarModo();
 
         setSize(700, 700);
         setVisible(true);
@@ -47,13 +47,16 @@ public class VistaSeleccionarNivel extends JPanel implements Observer {
     }
 
     public void aniadirEtiquetas() {
-        texto = new JLabel(modeloAjustes.getTexto()[38]);
+        texto = new JLabel("OBJETOS DEL JUEGO");
+        /*
         texto.setFont(modeloAjustes.getLetra());
         if (!modeloAjustes.getModo()) {
             texto.setForeground(Color.white);
         } else {
             texto.setForeground(Color.black);
         }
+
+         */
 
         texto.setBounds(450, 100, 250, 320);
         add(texto);
@@ -69,6 +72,7 @@ public class VistaSeleccionarNivel extends JPanel implements Observer {
 
     }
 
+    /*
     public void cambiarModo() {
         if (modeloAjustes.getModo()) {
             setBackground(Color.white);
@@ -76,6 +80,7 @@ public class VistaSeleccionarNivel extends JPanel implements Observer {
             setBackground(Color.darkGray);
         }
     }
+     */
 
     @Override
     public void update(java.util.Observable o, Object arg) {

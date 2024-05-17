@@ -43,7 +43,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
      * o disminuirse para acelerar o ralentizar, respectivamente,
      * la velocidad del juego.
      */
-    public static final int FPS = 50;
+    public static int FPS = 50;
 
     /**
      * El tiempo que debe esperarse tras cada cambio de posición
@@ -124,6 +124,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     public Juego(Usuario usuario, ArrayList<Usuario> usuarios){
         this.usuario = usuario;
         this.usuarios = usuarios;
+
     }
 
     @Override
@@ -164,7 +165,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     public void iniciarJuego() {
         Juego panel = this;
-
 
         //JFrame frame = new JFrame("Arkanoid");
         try {
@@ -634,40 +634,38 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     @Override
     public void mouseMoved(MouseEvent evt) {
-        if (!modeloAjustes.getModoTecl()) {
-            raqueta.setCoordX(evt.getX() - Raqueta.RACKET_W / 2);
+        raqueta.setCoordX(evt.getX() - Raqueta.RACKET_W / 2);
 
-            if (raqueta.getCoordX() < 0) raqueta.setCoordX(0);
-            if (raqueta.getCoordX() + Raqueta.RACKET_W >= panelW) raqueta.setCoordX(panelW - Raqueta.RACKET_W);
-            int cont = 0;
-            for (Pelota pel : pelotas) {
-                if (pel.getMovX() == 0 && pel.getMovY() == 0) {
-                    pel.setCoordX(evt.getX() - Pelota.BW / 2);
-                    if (raqueta.getCoordX() <= 0) pel.setCoordX(Raqueta.RACKET_W / 2 - Pelota.BW / 2);
-                    if (raqueta.getCoordX() + Raqueta.RACKET_W >= panelW)
-                        pel.setCoordX(panelW - Raqueta.RACKET_W / 2 - Pelota.BW / 2);
-                } else if (pel.isDown()) {
-                    if (pel.getCoordY() > (raqueta.getCoordY() + Raqueta.RACKET_H)) {
-                        pelotas.remove(cont);
-                        if (pelotas.isEmpty()) {
-                            this.lifes--;
-                        }
-                        if (lifes >= 0 && pelotas.isEmpty()) {
-                            pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H));
-                        }
-                        break;
+        if (raqueta.getCoordX() < 0) raqueta.setCoordX(0);
+        if (raqueta.getCoordX() + Raqueta.RACKET_W >= panelW) raqueta.setCoordX(panelW - Raqueta.RACKET_W);
+        int cont = 0;
+        for (Pelota pel : pelotas) {
+            if (pel.getMovX() == 0 && pel.getMovY() == 0) {
+                pel.setCoordX(evt.getX() - Pelota.BW / 2);
+                if (raqueta.getCoordX() <= 0) pel.setCoordX(Raqueta.RACKET_W / 2 - Pelota.BW / 2);
+                if (raqueta.getCoordX() + Raqueta.RACKET_W >= panelW)
+                    pel.setCoordX(panelW - Raqueta.RACKET_W / 2 - Pelota.BW / 2);
+            } else if (pel.isDown()) {
+                if (pel.getCoordY() > (raqueta.getCoordY() + Raqueta.RACKET_H)) {
+                    pelotas.remove(cont);
+                    if (pelotas.isEmpty()) {
+                        this.lifes--;
                     }
-                    if (((pel.getCoordX() + Pelota.BW) >= raqueta.getCoordX()) && (pel.getCoordX() <= raqueta.getCoordX() + Raqueta.RACKET_W) && ((pel.getCoordY() + Pelota.BH) >= raqueta.getCoordY()) && (pel.getCoordY() < (raqueta.getCoordY() + Raqueta.RACKET_H))) {
-                        pel.setDown(false);
-                        try {
-                            pel.rebota(raqueta.getCoordX(), raqueta.getCoordY(), Raqueta.RACKET_W, Raqueta.RACKET_H, null);
-                        } catch (IOException e) {
+                    if (lifes >= 0 && pelotas.isEmpty()) {
+                        pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H));
+                    }
+                    break;
+                }
+                if (((pel.getCoordX() + Pelota.BW) >= raqueta.getCoordX()) && (pel.getCoordX() <= raqueta.getCoordX() + Raqueta.RACKET_W) && ((pel.getCoordY() + Pelota.BH) >= raqueta.getCoordY()) && (pel.getCoordY() < (raqueta.getCoordY() + Raqueta.RACKET_H))) {
+                    pel.setDown(false);
+                    try {
+                        pel.rebota(raqueta.getCoordX(), raqueta.getCoordY(), Raqueta.RACKET_W, Raqueta.RACKET_H, null);
+                    } catch (IOException e) {
 
-                        }
                     }
                 }
-                cont++;
             }
+            cont++;
         }
     }
 
@@ -681,17 +679,15 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     @Override
     public void mouseClicked(MouseEvent arg0) {
-        if (!modeloAjustes.getModoTecl()) {
-            for (Pelota pel : pelotas) {
-                if (pel.getMovX() == 0 && pel.getMovY() == 0) {
-                    pel.setMovX(0.0);
-                    pel.setMovY(-3.0);
-                }
+        for (Pelota pel : pelotas) {
+            if (pel.getMovX() == 0 && pel.getMovY() == 0) {
+                pel.setMovX(0.0);
+                pel.setMovY(-3.0);
             }
+        }
 
-            if (this.startTime == 0) {
-                this.startTime = System.currentTimeMillis();
-            }
+        if (this.startTime == 0) {
+            this.startTime = System.currentTimeMillis();
         }
     }
 
@@ -789,11 +785,11 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         if (raqueta.getCoordX() + Raqueta.RACKET_W >= panelW) raqueta.setCoordX(panelW - Raqueta.RACKET_W);
 
 
-        if (e.getKeyCode() == KeyEvent.VK_RIGHT && modeloAjustes.getModoTecl()) {
+        if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
             rightKeyPressed = true;
         }
 
-        if (e.getKeyCode() == KeyEvent.VK_LEFT && modeloAjustes.getModoTecl()) {
+        if (e.getKeyCode() == KeyEvent.VK_LEFT) {
             leftKeyPressed = true;
         }
         ;
@@ -806,12 +802,12 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
         if (e.getKeyCode() == KeyEvent.VK_SPACE) { //para que la pelota se suelte con la tecla espacio
 
-            if (modeloAjustes.getModoTecl()) {
-                for (Pelota pel : pelotas) {
+            for (Pelota pel : pelotas) {
+                if (pel.getMovX() == 0 && pel.getMovY() == 0) {
                     pel.setMovX(0.0);
                     pel.setMovY(-3.0);
-
                 }
+
             }
 
             if (this.startTime == 0) {

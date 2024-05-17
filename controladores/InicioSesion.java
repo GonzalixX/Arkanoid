@@ -25,7 +25,7 @@ public class InicioSesion extends JFrame implements ActionListener {
     public void iniciarControlador(ModeloInicio modeloInicio) {
 
         setLayout(null);
-        setTitle("Arkanoid");
+        setTitle("Bloockcrusher");
 
         this.modeloInicio = modeloInicio;
 
@@ -55,7 +55,7 @@ public class InicioSesion extends JFrame implements ActionListener {
             String nombre = introNombre.getText();
             usuario = new Usuario(nombre);
             MenuBienvenida controlador = new MenuBienvenida(usuario);
-            controlador.iniciarControlador(new ModeloAjustes(true, 1, false, false));
+            controlador.iniciarControlador(new ModeloAjustes("No", 50));
             this.dispose();
             setVisible(false);
         }

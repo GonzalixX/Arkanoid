@@ -35,20 +35,22 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
     public MenuBienvenida(Usuario usuario) {
         this.usuario = usuario;
+        usuarios.add(usuario);
     }
 
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
 
         setLayout(null);
-        setTitle("Arkanoid");
+        setTitle("Bloockcrusher");
 
-        if (archivoNoEstaVacio(archivo)) {
+        if (!archivoNoEstaVacio(archivo)) {
             usuarios = deserializarUsuarios(archivo);
         }
 
+        serializarUsuarios(usuarios, archivo);
+
         this.modeloAjustes = modeloAjustes;
 
-        modeloAjustes.playmusica(nombre);
 
 
         vista = new VistaInicio(this, modeloAjustes);
@@ -56,7 +58,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         iniciarBotones();
 
         add(vista);
-        modeloAjustes.addObserver(vista);
+        //modeloAjustes.addObserver(vista);
 
 
         setSize(vista.getSize());
@@ -69,9 +71,9 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
     public void iniciarBotones() {
 
-        jugar = new JButton(modeloAjustes.getTexto()[0]);
+        jugar = new JButton("JUGAR");
         jugar.setBounds(230, 300, 240, 60);
-        jugar.setFont(modeloAjustes.getLetra());
+        //jugar.setFont(modeloAjustes.getLetra());
         jugar.setForeground(Color.white);
         jugar.setBackground(Color.decode("#04398f"));
         jugar.addActionListener(this);
@@ -79,6 +81,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         jugar.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(jugar);
 
+        /*
         tutorial = new JButton(modeloAjustes.getTexto()[1]);
         tutorial.setBounds(230, 400, 240, 60);
         tutorial.setFont(modeloAjustes.getLetra());
@@ -88,10 +91,21 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         tutorial.setBorder(BorderFactory.createLineBorder(Color.black));
         tutorial.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(tutorial);
+        */
 
-        opciones = new JButton(modeloAjustes.getTexto()[2]);
+        ranking = new JButton("RANKING");
+        ranking.setBounds(230, 400, 240, 60);
+        //ranking.setFont(modeloAjustes.getLetra());
+        ranking.setForeground(Color.white);
+        ranking.setBackground(Color.decode("#04398f"));
+        ranking.addActionListener(this);
+        ranking.setBorder(BorderFactory.createLineBorder(Color.black));
+        ranking.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        vista.add(ranking);
+
+        opciones = new JButton("OPCIONES");
         opciones.setBounds(230, 500, 240, 60);
-        opciones.setFont(modeloAjustes.getLetra());
+        //opciones.setFont(modeloAjustes.getLetra());
         opciones.setForeground(Color.white);
         opciones.setBackground(Color.decode("#04398f"));
         opciones.addActionListener(this);
@@ -99,15 +113,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         opciones.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(opciones);
 
-        ranking = new JButton("RANKING");
-        ranking.setBounds(230, 600, 240, 60);
-        ranking.setFont(modeloAjustes.getLetra());
-        ranking.setForeground(Color.white);
-        ranking.setBackground(Color.decode("#04398f"));
-        ranking.addActionListener(this);
-        ranking.setBorder(BorderFactory.createLineBorder(Color.black));
-        ranking.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(ranking);
+
 
     }
 
@@ -131,17 +137,19 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
         if (e.getSource() == opciones) {
 
-            MenuAjustes opcion = new MenuAjustes();
-            opcion.iniciarControlador(modeloAjustes);
+            MenuAjustes opciones = new MenuAjustes();
+            opciones.iniciarControlador(modeloAjustes);
+
             this.dispose();
             setVisible(false);
         }
         if (e.getSource() == tutorial) {
-
+            /*
             MenuTutorial tutorial = new MenuTutorial();
             tutorial.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);
+            */
         }
         if (e.getSource() == ranking) {
 
@@ -169,6 +177,10 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
     private static void serializarUsuarios(ArrayList<Usuario> usuarios, String archivo) {
         try {
+            if (!archivoNoEstaVacio(archivo)) {
+                File file = new File(archivo);
+                file.createNewFile();
+            }
             FileOutputStream fos = new FileOutputStream(archivo);
             ObjectOutputStream oos = new ObjectOutputStream(fos);
             oos.writeObject(usuarios);
