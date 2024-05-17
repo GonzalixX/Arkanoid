@@ -41,7 +41,7 @@ public class Tutorial1Controlador extends JFrame {
         this.modeloOpciones = modeloOpciones;
 
         setLayout(null);
-        setTitle("Arkanoid Teclado");
+        setTitle("Bloockcrusher Teclado");
 
         modelo = new Tutorial1Modelo(modeloOpciones);
 
