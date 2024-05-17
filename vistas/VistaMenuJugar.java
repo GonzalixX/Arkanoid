@@ -29,7 +29,7 @@ public class VistaMenuJugar extends JPanel implements Observer {
         anadirImagen();
         aniadirEtiquetas();
 
-        cambiarModo();
+        //cambiarModo();
 
 
         setSize(700, 740);
@@ -68,13 +68,14 @@ public class VistaMenuJugar extends JPanel implements Observer {
 
     }
 
+    /*
     public void cambiarModo() {
         if (modeloAjustes.getModo()) {
             setBackground(Color.white);
         } else {
             setBackground(Color.darkGray);
         }
-    }
+     */
 
     @Override
     public void update(java.util.Observable o, Object arg) {
