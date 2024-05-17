@@ -16,7 +16,7 @@ import java.util.Observer;
  * @author Celia
  */
 public class VistaSeleccionarNivel extends JPanel implements Observer {
-    private JLabel imagen, titulo, imagen2, texto, label;
+    private JLabel imagen, imagen2, texto, label;
     private Font letra = new Font("Tahome", Font.BOLD, 16);
     ;
     private SeleccionarNivel controlador;
@@ -30,7 +30,7 @@ public class VistaSeleccionarNivel extends JPanel implements Observer {
         imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
 
         anadirImagen();
-        aniadirEtiquetas();
+        //aniadirEtiquetas();
 
         //cambiarModo();
 
@@ -40,8 +40,8 @@ public class VistaSeleccionarNivel extends JPanel implements Observer {
     }
 
     public void anadirImagen() {
-        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/Arkanoid.png")));
-        imagen.setBounds(65, 60, 357, 246);
+        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher.png")));
+        imagen.setBounds(171, 60, 357, 246);
         add(imagen);
 
     }
