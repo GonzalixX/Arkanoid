@@ -13,8 +13,6 @@ public class VistaIniciarSesion extends JPanel implements Observer {
     private JLabel texto, imagen;
     private InicioSesion controlador;
     private ModeloInicio modeloInicio;
-    private JTextField introNombre;
-    private Graphics g;
     private Font letra = new Font("Tahome", Font.BOLD, 32);
     private int i = 0;
 
@@ -28,7 +26,6 @@ public class VistaIniciarSesion extends JPanel implements Observer {
         setVisible(true);
 
         anadirImagen();
-        //aniadirIntroNombre();
         aniadirEtiquetas();
 
     }
@@ -53,14 +50,5 @@ public class VistaIniciarSesion extends JPanel implements Observer {
 
 
     }
-    /*
-    public void aniadirIntroNombre() {
-        JPanel nombrePanel = new JPanel();
-        nombrePanel.add(new JLabel("Introduce nombre de ususario:"));
-        introNombre = new JTextField(20);
-        nombrePanel.add(introNombre);
-        nombrePanel.setBounds(171, 180, 357, 246);
-        add(nombrePanel);
 
-    }*/
 }
