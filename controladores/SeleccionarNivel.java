@@ -10,10 +10,13 @@ import arkanoid.Usuario;
 import modelos.ModeloAjustes;
 import vistas.VistaSeleccionarNivel;
 
+import javax.sound.sampled.Clip;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.util.ArrayList;
 
 /**
@@ -41,7 +44,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
 
         setLayout(null);
-        setTitle("Arkanoid");
+        setTitle("Bloockcrusher");
 
         this.modeloAjustes = modeloAjustes;
         controlSonido = modeloAjustes.getHaymusica();
@@ -285,9 +288,8 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
             setVisible(false);
         }
 
-    }
+    }}
 
 
-}
 
 

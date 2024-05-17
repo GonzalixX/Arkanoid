@@ -73,7 +73,7 @@ public class MenuAjustes extends JFrame implements ActionListener {
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
 
         setLayout(null);
-        setTitle("Arkanoid");
+        setTitle("Bloockcrusher");
 
         this.modeloAjustes = modeloAjustes;
         controlSonido = modeloAjustes.getHaymusica();

@@ -124,6 +124,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     public Juego(Usuario usuario, ArrayList<Usuario> usuarios){
         this.usuario = usuario;
         this.usuarios = usuarios;
+
     }
 
     @Override
@@ -164,7 +165,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     public void iniciarJuego() {
         Juego panel = this;
-
 
         //JFrame frame = new JFrame("Arkanoid");
         try {

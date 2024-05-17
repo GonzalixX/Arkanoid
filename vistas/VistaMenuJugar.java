@@ -38,7 +38,7 @@ public class VistaMenuJugar extends JPanel implements Observer {
     }
 
     public void anadirImagen() {
-        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/Arkanoid.png")));
+        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher.png")));
         imagen.setBounds(171, 60, 357, 246);
         add(imagen);
 

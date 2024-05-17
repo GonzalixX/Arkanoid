@@ -40,7 +40,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
 
         setLayout(null);
-        setTitle("Arkanoid");
+        setTitle("Bloockcrusher");
 
         if (archivoNoEstaVacio(archivo)) {
             usuarios = deserializarUsuarios(archivo);
