@@ -50,9 +50,12 @@ public class Ranking extends JFrame implements ActionListener {
         setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
+        iniciarBotones();
+
     }
 
     public void iniciarBotones() {
+        /*
         jugar = new JButton(modeloAjustes.getTexto()[3]);
         jugar.setBounds(230, 350, 240, 60);
         jugar.setFont(modeloAjustes.getLetra());
