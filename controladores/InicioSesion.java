@@ -25,7 +25,7 @@ public class InicioSesion extends JFrame implements ActionListener {
     public void iniciarControlador(ModeloInicio modeloInicio) {
 
         setLayout(null);
-        setTitle("Arkanoid");
+        setTitle("Bloockcrusher");
 
         this.modeloInicio = modeloInicio;
 

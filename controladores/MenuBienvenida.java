@@ -7,7 +7,7 @@ package controladores;
 
 import arkanoid.Usuario;
 import modelos.ModeloAjustes;
-import vistas.VistaOpciones;
+import modelos.ModeloRanking;
 import vistas.VistaInicio;
 
 import javax.sound.sampled.Clip;
@@ -26,9 +26,8 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     private String nombre = "/Sonidos/mInicio.aiff";
     private VistaInicio vista;
     private ModeloAjustes modeloAjustes;
-    private JButton jugar, tutorial, opciones;
-    private Clip clip;
-    private JLabel imagenBocaCerr, imagenBocaA;
+    private ModeloRanking modeloRanking;
+    private JButton jugar, tutorial, opciones, ranking;
     private Usuario usuario;
     private ArrayList<Usuario> usuarios = new ArrayList<>();
     private String archivo = "Usuarios.dat";
@@ -36,12 +35,19 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
     public MenuBienvenida(Usuario usuario) {
         this.usuario = usuario;
+        usuarios.add(usuario);
     }
 
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
 
         setLayout(null);
-        setTitle("Arkanoid");
+        setTitle("Bloockcrusher");
+
+        if (!archivoNoEstaVacio(archivo)) {
+            usuarios = deserializarUsuarios(archivo);
+        }
+
+        serializarUsuarios(usuarios, archivo);
 
         this.modeloAjustes = modeloAjustes;
 
@@ -65,7 +71,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
     public void iniciarBotones() {
 
-        jugar = new JButton("Jugar");
+        jugar = new JButton("JUGAR");
         jugar.setBounds(230, 300, 240, 60);
         //jugar.setFont(modeloAjustes.getLetra());
         jugar.setForeground(Color.white);
@@ -87,7 +93,17 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         vista.add(tutorial);
         */
 
-        opciones = new JButton("Opciones");
+        ranking = new JButton("RANKING");
+        ranking.setBounds(230, 400, 240, 60);
+        //ranking.setFont(modeloAjustes.getLetra());
+        ranking.setForeground(Color.white);
+        ranking.setBackground(Color.decode("#04398f"));
+        ranking.addActionListener(this);
+        ranking.setBorder(BorderFactory.createLineBorder(Color.black));
+        ranking.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        vista.add(ranking);
+
+        opciones = new JButton("OPCIONES");
         opciones.setBounds(230, 500, 240, 60);
         //opciones.setFont(modeloAjustes.getLetra());
         opciones.setForeground(Color.white);
@@ -97,6 +113,8 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         opciones.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(opciones);
 
+
+
     }
 
 
@@ -104,9 +122,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == jugar) {
-            if (archivoNoEstaVacio(archivo)) {
-                usuarios = deserializarUsuarios(archivo);
-            }
+
             //Usuario Manuel = new Usuario("Manuel");
             //Manuel.niveles= new boolean[]{true, true, false, false, false, false, false, false, false};
 
@@ -135,6 +151,13 @@ public class MenuBienvenida extends JFrame implements ActionListener {
             setVisible(false);
             */
         }
+        if (e.getSource() == ranking) {
+
+            Ranking ranking1 = new Ranking(usuario, usuarios);
+            ranking1.iniciarControlador(modeloAjustes);
+            this.dispose();
+            setVisible(false);
+        }
 
 
     }
@@ -151,11 +174,13 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         }
         if(!usuarioEncontrado){usuarios.add(usuario);}
     }
-    public Clip getClip() {
-        return clip;
-    }
+
     private static void serializarUsuarios(ArrayList<Usuario> usuarios, String archivo) {
         try {
+            if (!archivoNoEstaVacio(archivo)) {
+                File file = new File(archivo);
+                file.createNewFile();
+            }
             FileOutputStream fos = new FileOutputStream(archivo);
             ObjectOutputStream oos = new ObjectOutputStream(fos);
             oos.writeObject(usuarios);

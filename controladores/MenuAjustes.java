@@ -32,7 +32,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
 
         setLayout(null);
-        setTitle("Arkanoid");
+        setTitle("Bloockcrusher");
 
         this.modeloAjustes = modeloAjustes;
 

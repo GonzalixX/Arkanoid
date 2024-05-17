@@ -124,6 +124,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     public Juego(Usuario usuario, ArrayList<Usuario> usuarios){
         this.usuario = usuario;
         this.usuarios = usuarios;
+
     }
 
     @Override
@@ -164,7 +165,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     public void iniciarJuego() {
         Juego panel = this;
-
 
         //JFrame frame = new JFrame("Arkanoid");
         try {
@@ -254,6 +254,11 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             gr.setFont(alerta);
             gr.setColor(Color.red);
             String frases = "GAME OVER...";
+            if(usuario.mejorPuntuacion<puntuacion){
+                usuario.mejorPuntuacion = puntuacion;
+            }
+            actualizarUsuario();
+            serializarUsuarios(usuarios,archivo);
             heightFinal += gr.getFontMetrics().getHeight();
             gr.drawString(frases, this.getWidth() / 2 - gr.getFontMetrics().stringWidth(frases) / 2, heightFinal);
             heightFinal = panelH - 100;
@@ -340,8 +345,11 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                         completado = "" + timeNextLevel;
                         gr.drawString(completado, this.getWidth() / 2 - gr.getFontMetrics().stringWidth(completado) / 2, nextLevelY);
                     } else {
+                        if(usuario.mejorPuntuacion<puntuacion){
+                            usuario.mejorPuntuacion = puntuacion;
+                        }
                         usuario.niveles[level] = true;
-                        actualizarNivelUsuario();
+                        actualizarUsuario();
                         serializarUsuarios(usuarios,archivo);
                         this.setImage("/imagenes/imagen_victoria.jpeg");
                         gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 0, null);
@@ -716,7 +724,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     public void mouseReleased(MouseEvent arg0) {
     }
 
-    private void actualizarNivelUsuario(){
+    private void actualizarUsuario(){
 
         for (Usuario user : usuarios) {
             if (user.getNombre().equals(usuario.getNombre())) {
