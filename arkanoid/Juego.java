@@ -803,8 +803,10 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         if (e.getKeyCode() == KeyEvent.VK_SPACE) { //para que la pelota se suelte con la tecla espacio
 
             for (Pelota pel : pelotas) {
-                pel.setMovX(0.0);
-                pel.setMovY(-3.0);
+                if (pel.getMovX() == 0 && pel.getMovY() == 0) {
+                    pel.setMovX(0.0);
+                    pel.setMovY(-3.0);
+                }
 
             }
 
