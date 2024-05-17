@@ -42,7 +42,6 @@ public class MenuJugar extends JFrame implements ActionListener {
         vista = new VistaMenuJugar(this, modeloAjustes);
 
         iniciarBotones();
-        iniciarMenu();
 
         add(vista);
 
@@ -55,9 +54,9 @@ public class MenuJugar extends JFrame implements ActionListener {
     }
 
     public void iniciarBotones() {
-        jugar = new JButton(modeloAjustes.getTexto()[3]);
+        jugar = new JButton("JUEGO NORMAL");
         jugar.setBounds(230, 350, 240, 60);
-        jugar.setFont(modeloAjustes.getLetra());
+        //jugar.setFont(modeloAjustes.getLetra());
         jugar.setForeground(Color.white);
         jugar.setBackground(Color.decode("#04398f"));
         jugar.addActionListener(this);
@@ -66,9 +65,9 @@ public class MenuJugar extends JFrame implements ActionListener {
         vista.add(jugar);
 
 
-        juego1 = new JButton(modeloAjustes.getTexto()[4]);
+        juego1 = new JButton("JUEGO SIN PARADAS");
         juego1.setBounds(230, 450, 240, 60);
-        juego1.setFont(modeloAjustes.getLetra());
+        //juego1.setFont(modeloAjustes.getLetra());
         juego1.setForeground(Color.white);
         juego1.setBackground(Color.decode("#04398f"));
         juego1.addActionListener(this);
@@ -96,25 +95,6 @@ public class MenuJugar extends JFrame implements ActionListener {
 
     }
 
-
-    public void iniciarMenu() {
-
-        menu = new JMenuBar();
-        menu.setBounds(0, 0, 700, 25);
-        add(menu);
-
-        atras = new JMenu(modeloAjustes.getTexto()[6]);
-        atras.setFont(modeloAjustes.getLetra());
-        menu.add(atras);
-
-
-        volver = new JMenuItem(modeloAjustes.getTexto()[7]);
-        volver.setFont(modeloAjustes.getLetra());
-        volver.addActionListener(this);
-
-        atras.add(volver);
-
-    }
 
 
     @Override

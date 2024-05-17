@@ -10,17 +10,16 @@ import modelos.ModeloAjustes;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Observable;
-import java.util.Observer;
+
 
 /**
  * @author Celia
  */
-public class VistaInicio extends JPanel implements Observer {
+public class VistaInicio extends JPanel {
     private JLabel imagen, titulo, imagen2, texto, label;
     private Font letra = new Font("Tahome", Font.BOLD, 16);
     private MenuBienvenida controlador;
-    private ModeloAjustes modeloAjustes = new ModeloAjustes(false, 1, false, false);
+    //private ModeloAjustes modeloAjustes = new ModeloAjustes(false, 1, false, false);
     private Graphics g;
     private boolean modo;
     private int i = 0;
@@ -29,7 +28,7 @@ public class VistaInicio extends JPanel implements Observer {
 
         setLayout(null);
         this.controlador = controlador;
-        this.modeloAjustes = modeloAjustes;
+        //this.modeloAjustes = modeloAjustes;
 
         setSize(700, 700);
         setVisible(true);
@@ -40,7 +39,7 @@ public class VistaInicio extends JPanel implements Observer {
         aniadirEtiquetas();
 
 
-        cambiarModo();
+        //cambiarModo();
 
     }
 
@@ -51,6 +50,7 @@ public class VistaInicio extends JPanel implements Observer {
 
     }
 
+    /*
     public void cambiarModo() {
         if (modeloAjustes.getModo()) {
             setBackground(Color.white);
@@ -58,6 +58,8 @@ public class VistaInicio extends JPanel implements Observer {
             setBackground(Color.darkGray);
         }
     }
+
+     */
 
     public void aniadirEtiquetas() {
         /*texto = new JLabel(modeloAjustes.getTexto()[20]);
@@ -82,6 +84,7 @@ public class VistaInicio extends JPanel implements Observer {
 
     }
 
+    /*
     @Override
     public void update(Observable o, Object arg) {
 
@@ -109,5 +112,8 @@ public class VistaInicio extends JPanel implements Observer {
         this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
 
     }
+
+     */
+
 
 }

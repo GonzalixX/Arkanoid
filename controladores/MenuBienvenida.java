@@ -7,6 +7,7 @@ package controladores;
 
 import arkanoid.Usuario;
 import modelos.ModeloAjustes;
+import vistas.VistaOpciones;
 import vistas.VistaInicio;
 
 import javax.sound.sampled.Clip;
@@ -44,7 +45,6 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
         this.modeloAjustes = modeloAjustes;
 
-        modeloAjustes.playmusica(nombre);
 
 
         vista = new VistaInicio(this, modeloAjustes);
@@ -52,7 +52,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         iniciarBotones();
 
         add(vista);
-        modeloAjustes.addObserver(vista);
+        //modeloAjustes.addObserver(vista);
 
 
         setSize(vista.getSize());
@@ -65,9 +65,9 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
     public void iniciarBotones() {
 
-        jugar = new JButton(modeloAjustes.getTexto()[0]);
+        jugar = new JButton("Jugar");
         jugar.setBounds(230, 300, 240, 60);
-        jugar.setFont(modeloAjustes.getLetra());
+        //jugar.setFont(modeloAjustes.getLetra());
         jugar.setForeground(Color.white);
         jugar.setBackground(Color.decode("#04398f"));
         jugar.addActionListener(this);
@@ -75,6 +75,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         jugar.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(jugar);
 
+        /*
         tutorial = new JButton(modeloAjustes.getTexto()[1]);
         tutorial.setBounds(230, 400, 240, 60);
         tutorial.setFont(modeloAjustes.getLetra());
@@ -84,10 +85,11 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         tutorial.setBorder(BorderFactory.createLineBorder(Color.black));
         tutorial.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(tutorial);
+        */
 
-        opciones = new JButton(modeloAjustes.getTexto()[2]);
+        opciones = new JButton("Opciones");
         opciones.setBounds(230, 500, 240, 60);
-        opciones.setFont(modeloAjustes.getLetra());
+        //opciones.setFont(modeloAjustes.getLetra());
         opciones.setForeground(Color.white);
         opciones.setBackground(Color.decode("#04398f"));
         opciones.addActionListener(this);
@@ -119,17 +121,19 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
         if (e.getSource() == opciones) {
 
-            MenuAjustes opcion = new MenuAjustes();
-            opcion.iniciarControlador(modeloAjustes);
+            MenuAjustes opciones = new MenuAjustes();
+            opciones.iniciarControlador(modeloAjustes);
+
             this.dispose();
             setVisible(false);
         }
         if (e.getSource() == tutorial) {
-
+            /*
             MenuTutorial tutorial = new MenuTutorial();
             tutorial.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);
+            */
         }
 
 
