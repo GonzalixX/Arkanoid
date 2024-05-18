@@ -17,18 +17,9 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
     private JButton atras, NoDaltonico, Protanopia, Deuteranopia, Tritanopia;
     private JSlider sliderDificultad;
     private ModeloAjustes modeloAjustes;
+    private final ImageIcon atrasIcon = new ImageIcon(new ImageIcon(getClass().getResource("../Imagenes/atras.png")).getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
 
-
-    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
-
-
-    private final Image atrasImg = icon13.getImage();
-
-
-    private final ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
-
-    private String musica;
-
+    private JPanel contenedor;
     public void iniciarControlador(ModeloAjustes modeloAjustes, Usuario u) {
 
         setLayout(null);
@@ -37,31 +28,37 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
         this.modeloAjustes = modeloAjustes;
 
-
         vista = new VistaOpciones(this, modeloAjustes);
 
         iniciarBotones();
 
         add(vista);
 
-
         setSize(vista.getSize());
         setResizable(false);
         setLocationRelativeTo(null);
         setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-
     }
 
     public void iniciarBotones() {
 
-        atras = new JButton(atrasIcon);
-        atras.setBounds(40, 60, atrasIcon.getIconWidth(), atrasIcon.getIconHeight());
-        atras.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        atras.setBorder(BorderFactory.createEmptyBorder());
-        atras.setContentAreaFilled(false);
+        contenedor = new JPanel();
+        contenedor.setLayout(null);
+        contenedor.setBounds(0, 0, 410, 675);
+        // contenedor.setOpaque(false);
+        contenedor.setBackground(Color.black);
+        contenedor.setVisible(true);
+
+        atras = new JButton("VOLVER");
+        atras.setBounds(115, 600, 170, 30);
+        //opciones.setFont(modeloAjustes.getLetra());
+        atras.setForeground(Color.white);
+        atras.setBackground(Color.red);
         atras.addActionListener(this);
-        vista.add(atras);
+        atras.setBorder(BorderFactory.createLineBorder(Color.white));
+        atras.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(atras);
 
         NoDaltonico = new JButton("No");
         NoDaltonico.setBounds(100, 335, 120, 30);
@@ -99,13 +96,15 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         Tritanopia.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(Tritanopia);
 
-        sliderDificultad = new JSlider(JSlider.HORIZONTAL, 1, 10, modeloAjustes.getDificultad());
+        sliderDificultad = new JSlider(JSlider.HORIZONTAL, 1, 5, modeloAjustes.getDificultad());
         sliderDificultad.setMajorTickSpacing(1);
         sliderDificultad.setPaintTicks(true);
         sliderDificultad.setSnapToTicks(true);
-        sliderDificultad.setBounds(55, 475, 650, 50);
+        sliderDificultad.setBounds(55, 475, 600, 50);
         sliderDificultad.addChangeListener(this);
         vista.add(sliderDificultad);
+
+        vista.add(contenedor);
 
         switch (modeloAjustes.getModoDaltonico()) {
             case "No":
@@ -122,9 +121,6 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
                 break;
         }
     }
-
-
-
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -157,31 +153,51 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
     }
 
     public void botonGrandeNo () {
+        NoDaltonico.setFont(new Font("Tahome", Font.BOLD, 16));
         NoDaltonico.setBounds(90, 325, 140, 50);
+        Protanopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Protanopia.setBounds(240, 335, 120, 30);
+        Deuteranopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Deuteranopia.setBounds(380, 335, 120, 30);
+        Tritanopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Tritanopia.setBounds(520, 335, 120, 30);
+
     }
 
     public void botonGrandeProtanopia () {
+        Protanopia.setFont(new Font("Tahome", Font.BOLD, 16));
         Protanopia.setBounds(230, 325, 140, 50);
+        NoDaltonico.setFont(new Font("Tahome", Font.BOLD, 12));
         NoDaltonico.setBounds(100, 335, 120, 30);
+        Deuteranopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Deuteranopia.setBounds(380, 335, 120, 30);
+        Tritanopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Tritanopia.setBounds(520, 335, 120, 30);
+
     }
 
     public void botonGrandeDeuteranopia () {
+        Deuteranopia.setFont(new Font("Tahome", Font.BOLD, 16));
         Deuteranopia.setBounds(370, 325, 140, 50);
+        NoDaltonico.setFont(new Font("Tahome", Font.BOLD, 12));
         NoDaltonico.setBounds(100, 335, 120, 30);
+        Protanopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Protanopia.setBounds(240, 335, 120, 30);
+        Tritanopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Tritanopia.setBounds(520, 335, 120, 30);
+
     }
 
     public void botonGrandeTritanopia () {
+        Tritanopia.setFont(new Font("Tahome", Font.BOLD, 16));
         Tritanopia.setBounds(510, 325, 140, 50);
+        NoDaltonico.setFont(new Font("Tahome", Font.BOLD, 12));
         NoDaltonico.setBounds(100, 335, 120, 30);
+        Protanopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Protanopia.setBounds(240, 335, 120, 30);
+        Deuteranopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Deuteranopia.setBounds(380, 335, 120, 30);
+
     }
 
     @Override

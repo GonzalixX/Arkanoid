@@ -42,8 +42,6 @@ public class Pelota {
     /** la distancia que se desplaza cada vez que se pulsan las flechas dcha e izda del teclado */
     public static int DESPL = 5;
 
-    public boolean isStuck=true; // para ver si la pelota está pegada a la raqueta
-
     // Declaración de clips de sonido
     private Clip bounceSound;
 
@@ -118,24 +116,6 @@ public class Pelota {
 
     public void setDown(boolean down){
         this.baixant = down;
-    }
-
-    public void moverDcha(){
-        this.bx = this.bx+this.DESPL;
-    }
-
-    public void moverIzda(){
-        this.bx = this.bx-this.DESPL;
-    }
-
-    public double[] calcularCentroPelota() {
-        double centroX = bx + (BW / 2);
-        double centroY = by + (BH / 2);
-        return new double[]{centroX, centroY};
-    }
-
-    public boolean getIsStuck(){
-        return this.isStuck;
     }
 
     public void acelera(){

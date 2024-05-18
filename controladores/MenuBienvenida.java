@@ -23,6 +23,7 @@ import java.util.ArrayList;
  */
 public class MenuBienvenida extends JFrame implements ActionListener {
 
+    private static final int x_COMIENZA_COMPONENTE = 80;
     private final String nombre = "/Sonidos/mInicio.aiff";
     private VistaInicio vista;
     private ModeloAjustes modeloAjustes;
@@ -32,7 +33,8 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     private Usuario usuario;
     private ArrayList<Usuario> usuarios = new ArrayList<>();
     private final String archivo = "Usuarios.dat";
-    private JButton jugar, tutorial, opciones, ranking, salir, cambiarUsuario;
+    private JButton jugar, tutorial, opciones, ranking, salir, cambiarUsuario, jugar2;
+    private JPanel contenedor;
     // crear los iconos para los botones
     private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/trofeo.png"));
     private final Image trofeoImg = icon1.getImage();
@@ -68,11 +70,12 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
         vista = new VistaInicio(this, modeloAjustes);
 
-        loadWelcomeMessage();
-        iniciarBotones();
 
         add(vista);
         //modeloAjustes.addObserver(vista);
+
+        loadWelcomeMessage();
+        iniciarBotones();
 
 
         setSize(vista.getSize());
@@ -86,72 +89,75 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     public void loadWelcomeMessage() {
         welcome = new JLabel("Bienvenido,");
         uName = new JLabel(usuario.getNombre());
-        welcome.setBounds(90, 280, 240, 60);
-        uName.setBounds(90, 310, 240, 60);
+        welcome.setBounds(x_COMIENZA_COMPONENTE, 280, 240, 60);
+        uName.setBounds(x_COMIENZA_COMPONENTE, 310, 240, 60);
         welcome.setFont(new Font("Arial", Font.BOLD, 30));
+        welcome.setForeground(Color.white);
+        uName.setForeground(Color.yellow);
         uName.setFont(new Font("Arial", Font.BOLD, 30));
-        welcome.setForeground(Color.black);
-        uName.setForeground(Color.black);
         vista.add(welcome);
         vista.add(uName);
     }
 
     public void iniciarBotones() {
 
+        contenedor = new JPanel();
+        contenedor.setLayout(null);
+        contenedor.setBounds(0, 0, 410, 675);
+        // contenedor.setOpaque(false);
+        contenedor.setBackground(Color.black);
+        contenedor.setVisible(true);
+
         jugar = new JButton("JUGAR");
-        jugar.setBounds(90, 400, 240, 120);
+        jugar.setBounds(x_COMIENZA_COMPONENTE, 400, 240, 120);
         //jugar.setFont(modeloAjustes.getLetra());
         jugar.setForeground(Color.black);
-        jugar.setBackground(Color.decode("#87F0FF"));
+        jugar.setBackground(Color.decode("#22FD2D"));
+        jugar.setFont(new Font("Arial", Font.BOLD, 30));
         jugar.addActionListener(this);
-        jugar.setBorder(BorderFactory.createLineBorder(Color.black));
+        jugar.setBorder(BorderFactory.createLineBorder(Color.white));
         jugar.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(jugar);
+        contenedor.add(jugar);
 
         ranking = new JButton(trofeoIcon);
-        ranking.setBounds(90, 600, 30, 30);
-        //ranking.setFont(modeloAjustes.getLetra());
-
+        ranking.setBounds(x_COMIENZA_COMPONENTE, 600, 30, 30);
+        ranking.setBackground(Color.decode("#F85BA1"));
         ranking.addActionListener(this);
-        ranking.setBorder(BorderFactory.createLineBorder(Color.black));
+        ranking.setBorder(BorderFactory.createLineBorder(Color.white));
         ranking.setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-        // quitar fondo y borde
-        ranking.setBorder(BorderFactory.createEmptyBorder());
-        ranking.setContentAreaFilled(false);
-        vista.add(ranking);
+        contenedor.add(ranking);
 
         opciones = new JButton(ajustesIcon);
-        opciones.setBounds(300, 600, 30, 30);
+        opciones.setBounds(290, 600, 30, 30);
         //opciones.setFont(modeloAjustes.getLetra());
+        opciones.setBackground(Color.decode("#F85BA1"));
         opciones.addActionListener(this);
-        opciones.setBorder(BorderFactory.createLineBorder(Color.black));
+        opciones.setBorder(BorderFactory.createLineBorder(Color.white));
         opciones.setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-        // quitar fondo y borde
-        opciones.setBorder(BorderFactory.createEmptyBorder());
-        opciones.setContentAreaFilled(false);
-        vista.add(opciones);
+        contenedor.add(opciones);
 
         salir = new JButton("SALIR");
-        salir.setBounds(125, 600, 170, 30);
+        salir.setBounds(115, 600, 170, 30);
         //opciones.setFont(modeloAjustes.getLetra());
         salir.setForeground(Color.white);
         salir.setBackground(Color.red);
         salir.addActionListener(this);
-        salir.setBorder(BorderFactory.createLineBorder(Color.black));
+        salir.setBorder(BorderFactory.createLineBorder(Color.white));
         salir.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(salir);
+        contenedor.add(salir);
 
         cambiarUsuario = new JButton("CAMBIAR USUARIO");
-        cambiarUsuario.setBounds(90, 565, 240, 30);
+        cambiarUsuario.setBounds(x_COMIENZA_COMPONENTE, 565, 240, 30);
         //opciones.setFont(modeloAjustes.getLetra());
-        cambiarUsuario.setForeground(Color.white);
-        cambiarUsuario.setBackground(Color.orange);
+        cambiarUsuario.setForeground(Color.black);
+        cambiarUsuario.setBackground(Color.decode("#35C6FE"));
+        cambiarUsuario.setFont(new Font("Arial", Font.BOLD, 14));
         cambiarUsuario.addActionListener(this);
-        cambiarUsuario.setBorder(BorderFactory.createLineBorder(Color.black));
+        cambiarUsuario.setBorder(BorderFactory.createLineBorder(Color.white));
         cambiarUsuario.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(cambiarUsuario);
+        contenedor.add(cambiarUsuario);
+
+        vista.add(contenedor);
     }
 
 
@@ -176,7 +182,6 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
             MenuAjustes opciones = new MenuAjustes();
             opciones.iniciarControlador(modeloAjustes, usuario);
-
             this.dispose();
             setVisible(false);
         }
@@ -257,6 +262,10 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     private static boolean archivoNoEstaVacio(String archivo) {
         File file = new File(archivo);
         return file.exists() && file.length() > 0;
+    }
+
+    public void cycleColors() {
+
     }
 
 }
