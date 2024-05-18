@@ -34,8 +34,6 @@ public class VistaRanking extends JPanel implements Observer {
 
         imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
 
-
-        anadirImagen();
         aniadirEtiquetas();
 
         setSize(700, 740);
@@ -43,18 +41,11 @@ public class VistaRanking extends JPanel implements Observer {
 
     }
 
-    public void anadirImagen() {
-        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/Arkanoid.png")));
-        imagen.setBounds(171, 60, 357, 246);
-        add(imagen);
-
-    }
-
     public void aniadirEtiquetas() {
 
         JLabel tituloRanking = new JLabel("RANKING");
         tituloRanking.setFont(letra2);
-        tituloRanking.setBounds(270,320,250,40);
+        tituloRanking.setBounds(270,30,250,40);
         add(tituloRanking);
 
         ordenarPorPuntos(usuarios);
@@ -66,10 +57,8 @@ public class VistaRanking extends JPanel implements Observer {
         int i =0;
         for (Usuario user : usuarios) {
             JLabel nombreLabel = new JLabel("Nombre: " + user.getNombre() + " Puntuación: " + user.getPuntuacion());
-            //JLabel edadLabel = new JLabel("Edad: " + user.getPuntuacion());
-
             // Agregar los JLabels al JPanel
-            nombreLabel.setBounds(250,(360 +(i*30)),250,30);
+            nombreLabel.setBounds(250,(80 +(i*30)),250,30);
             add(nombreLabel);
             i++;
         }
