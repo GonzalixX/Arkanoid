@@ -93,7 +93,7 @@ public class Raqueta {
         }
     }
 
-    public void reduir() {
+    public void reducir() {
         RACKET_W -= 20;
         if (RACKET_W <= 14) {
             RACKET_W = 14;

@@ -18,10 +18,6 @@ public class InicioSesion extends JFrame implements ActionListener {
     private ModeloInicio modeloInicio;
     private Usuario usuario;
 
-    public InicioSesion() {
-    }
-
-
     public void iniciarControlador(ModeloInicio modeloInicio) {
 
         setLayout(null);
@@ -78,7 +74,7 @@ public class InicioSesion extends JFrame implements ActionListener {
         nombrePanel.add(new JLabel("Introduce nombre de ususario:"));
         introNombre = new JTextField(20);
         nombrePanel.add(introNombre);
-        nombrePanel.setBounds(171, 180, 357, 246);
+        nombrePanel.setBounds(171, 180, 357, 70);
         add(nombrePanel);
 
     }

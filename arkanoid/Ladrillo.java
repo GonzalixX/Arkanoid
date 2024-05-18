@@ -133,11 +133,7 @@ public class Ladrillo {
     }
 
     public boolean destruido(Pelota pelota) throws IOException {
-        if (pelota.rebota(this.getCoordX(), this.getCoordY(), Ladrillo.BlqWidth, Ladrillo.BlqHeight, this)) {
-            return true;
-        } else {
-            return false;
-        }
+        return pelota.rebota(this.getCoordX(), this.getCoordY(), Ladrillo.BlqWidth, Ladrillo.BlqHeight, this);
     }
 
 }

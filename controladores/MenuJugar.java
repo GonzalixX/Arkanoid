@@ -74,16 +74,6 @@ public class MenuJugar extends JFrame implements ActionListener {
         juego1.setBorder(BorderFactory.createLineBorder(Color.black));
         juego1.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(juego1);
-        
-        /*juego2 = new JButton(modeloAjustes.getTexto()[5]);
-        juego2.setBounds(125, 500, 240, 60);
-        juego2.setFont(modeloAjustes.getLetra());
-        juego2.setForeground(Color.white);
-        juego2.setBackground(Color.decode("#04398f"));
-        juego2.addActionListener(this);
-        juego2.setBorder(BorderFactory.createLineBorder(Color.black));
-        juego2.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(juego2);*/
 
         atras2 = new JButton(atrasIcon);
         atras2.setBounds(40, 60, atrasIcon.getIconWidth(), atrasIcon.getIconHeight());

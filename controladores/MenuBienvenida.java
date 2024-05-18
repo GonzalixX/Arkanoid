@@ -43,15 +43,13 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         setLayout(null);
         setTitle("Bloockcrusher");
 
-        if (!archivoNoEstaVacio(archivo)) {
+        if (archivoNoEstaVacio(archivo)) {
             usuarios = deserializarUsuarios(archivo);
         }
 
-        serializarUsuarios(usuarios, archivo);
+        //serializarUsuarios(usuarios, archivo);
 
         this.modeloAjustes = modeloAjustes;
-
-
 
         vista = new VistaInicio(this, modeloAjustes);
 
@@ -80,18 +78,6 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         jugar.setBorder(BorderFactory.createLineBorder(Color.black));
         jugar.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(jugar);
-
-        /*
-        tutorial = new JButton(modeloAjustes.getTexto()[1]);
-        tutorial.setBounds(230, 400, 240, 60);
-        tutorial.setFont(modeloAjustes.getLetra());
-        tutorial.setForeground(Color.white);
-        tutorial.setBackground(Color.decode("#04398f"));
-        tutorial.addActionListener(this);
-        tutorial.setBorder(BorderFactory.createLineBorder(Color.black));
-        tutorial.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(tutorial);
-        */
 
         ranking = new JButton("RANKING");
         ranking.setBounds(230, 400, 240, 60);

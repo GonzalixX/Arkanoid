@@ -17,7 +17,7 @@ import java.util.ArrayList;
  */
 public class Ranking extends JFrame implements ActionListener {
     private VistaRanking vista;
-    private JButton jugar, juego1, juego2, atras2;
+    private JButton atras2;
     private JMenuBar menu;
     private JMenu atras;
     private JMenuItem volver;
@@ -42,7 +42,9 @@ public class Ranking extends JFrame implements ActionListener {
 
         vista = new VistaRanking(this, modeloAjustes, usuarios);
 
+        inicializarBoton();
         add(vista);
+
 
         setSize(vista.getSize());
         setResizable(false);
@@ -62,32 +64,22 @@ public class Ranking extends JFrame implements ActionListener {
             setVisible(false);
         }
 
-        if (e.getSource() == juego1) {
-            Juego juego = new Juego(usuario, usuarios);
-            juego.setModelo(modeloAjustes);
-            Thread hiloJuego = new Thread(juego);
-            hiloJuego.start();
-        }
-
-        if (e.getSource() == jugar) {
-            try {
-                SeleccionarNivel sn = new SeleccionarNivel(usuario, usuarios);
-                sn.iniciarControlador(modeloAjustes);
-                this.dispose();
-                setVisible(false);
-
-            } catch (Exception e1) {
-                e1.printStackTrace();
-            }
-        }
-
-
         if (e.getSource() == volver) {
             MenuBienvenida bienvenida = new MenuBienvenida(usuario);
             bienvenida.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);
         }
+    }
+
+    public void inicializarBoton(){
+        atras2 = new JButton(atrasIcon);
+        atras2.setBounds(40, 60, atrasIcon.getIconWidth(), atrasIcon.getIconHeight());
+        atras2.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        atras2.setBorder(BorderFactory.createEmptyBorder());
+        atras2.setContentAreaFilled(false);
+        atras2.addActionListener(this);
+        vista.add(atras2);
     }
 
 }
