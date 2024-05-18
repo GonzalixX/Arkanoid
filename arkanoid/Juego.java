@@ -49,7 +49,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
      * El tiempo que debe esperarse tras cada cambio de posición
      * de la bola
      */
-    public static final int WAIT_TIME = 500 / FPS;
+    public static final int WAIT_TIME = 1000 / FPS;
 
 
     //--------------- Atributos ---------------
@@ -777,7 +777,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         for (Pelota pel : pelotas) {
             if (pel.getMovX() == 0 && pel.getMovY() == 0) {
                 pel.setMovX(0.0);
-                pel.setMovY(-3.0);
+                pel.setMovY(-6.0);
             }
         }
 
@@ -900,7 +900,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             for (Pelota pel : pelotas) {
                 if (pel.getMovX() == 0 && pel.getMovY() == 0) {
                     pel.setMovX(0.0);
-                    pel.setMovY(-3.0);
+                    pel.setMovY(-6.0);
                 }
 
             }
