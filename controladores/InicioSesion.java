@@ -49,13 +49,18 @@ public class InicioSesion extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == iniciar) {
             String nombre = introNombre.getText();
+            if (nombre.equals("")) {
+                JOptionPane.showMessageDialog(null, "Introduce un nombre de usuario", "Error", JOptionPane.ERROR_MESSAGE);
+            } else {
             usuario = new Usuario(nombre);
             MenuBienvenida controlador = new MenuBienvenida(usuario);
             controlador.iniciarControlador(new ModeloAjustes("No", 50));
             this.dispose();
-            setVisible(false);
+                setVisible(false);
+            }
         }
-    }
+        }
+
 
     public void iniciarBoton() {
         iniciar = new JButton(modeloInicio.getTexto());

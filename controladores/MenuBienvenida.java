@@ -10,7 +10,6 @@ import modelos.ModeloAjustes;
 import modelos.ModeloRanking;
 import vistas.VistaInicio;
 
-import javax.sound.sampled.Clip;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -23,14 +22,14 @@ import java.util.ArrayList;
  */
 public class MenuBienvenida extends JFrame implements ActionListener {
 
-    private String nombre = "/Sonidos/mInicio.aiff";
+    private final String nombre = "/Sonidos/mInicio.aiff";
     private VistaInicio vista;
     private ModeloAjustes modeloAjustes;
     private ModeloRanking modeloRanking;
     private JButton jugar, tutorial, opciones, ranking;
     private Usuario usuario;
     private ArrayList<Usuario> usuarios = new ArrayList<>();
-    private String archivo = "Usuarios.dat";
+    private final String archivo = "Usuarios.dat";
 
 
     public MenuBienvenida(Usuario usuario) {
@@ -124,7 +123,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         if (e.getSource() == opciones) {
 
             MenuAjustes opciones = new MenuAjustes();
-            opciones.iniciarControlador(modeloAjustes);
+            opciones.iniciarControlador(modeloAjustes, usuario);
 
             this.dispose();
             setVisible(false);
