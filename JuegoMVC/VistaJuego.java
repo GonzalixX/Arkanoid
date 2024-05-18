@@ -1,11 +1,11 @@
-package vistas;
+package JuegoMVC;
 
 import javax.swing.*;
 import javax.swing.event.MouseInputListener;
 import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
 
-public class VistaJuego extends JFrame implements MouseInputListener, KeyListener {
+public class VistaJuego extends JFrame{// implements MouseInputListener, KeyListener {
     private JPanel panelJuego;
     private JPanel panelInfo;
     private JLabel puntuacion;

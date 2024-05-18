@@ -1,6 +1,7 @@
 package arkanoid;
 
 import modelos.ModeloAjustes;
+
 import premios.*;
 
 import javax.imageio.ImageIO;
@@ -15,10 +16,6 @@ import java.util.ArrayList;
 import java.util.Random;
 import javax.sound.sampled.*;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
-import java.io.*;
-
-
 
 
 public class Juego extends JPanel implements MouseInputListener, KeyListener, Runnable {
@@ -43,13 +40,13 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
      * o disminuirse para acelerar o ralentizar, respectivamente,
      * la velocidad del juego.
      */
-    public static int FPS = 50;
+    public static int FPS = 100;
 
     /**
      * El tiempo que debe esperarse tras cada cambio de posición
      * de la bola
      */
-    public static final int WAIT_TIME = 500 / FPS;
+    public static int WAIT_TIME = 1000 / FPS;
 
 
     //--------------- Atributos ---------------
@@ -73,7 +70,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     public Raqueta raqueta;
 
-    public boolean victory = false;
+    public boolean victoria = false;
 
     private ArrayList<Object> pauseX = new ArrayList<Object>();
 
@@ -92,7 +89,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     public int numLevels = 9;
 
-    private int lifes = 3;
+    private int vidas = 3;
 
     private int timeNextLevel = 0;
 
@@ -129,13 +126,12 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     @Override
     public void run() {
         BufferedImage img = null;
-        frame = new JFrame("Arkanoid");
+        frame = new JFrame("Bloockcrusher");
         Pelota pelota = new Pelota(0, 0, FRAME_W, FRAME_H);
         try {
             InputStream imgStream = getClass().getResourceAsStream("/imagenes/corazon.png");
             img = ImageIO.read(imgStream);
         } catch (IOException e) {
-            //podemos poner una excepción, da igual
         }
         if (img != null) {
             Image dimg = img.getScaledInstance(Pelota.BW, Pelota.BH, Image.SCALE_SMOOTH);
@@ -170,7 +166,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
         // Crear archivos necesarios para el juego
         try {
-            panel.crearFicheros();
+            this.crearFicheros();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -276,7 +272,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     @SuppressWarnings("deprecation")
     public void paint(Graphics gr) {
         prepararPanel();
-        if (this.lifes < 0 && !victory) {
+        if (this.vidas < 0 && !victoria) {
             mostrarGameOver(gr);
         } else {
             actualizarComponentes(gr);
@@ -387,7 +383,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         gr.fillRect(0, raqueta.getCoordY() + Raqueta.RACKET_H, panelW, raqueta.getCoordY() + Raqueta.RACKET_H);
         gr.fillRect(0, 0, panelW, 60 - Ladrillo.BlqWidth);
 
-        for (int x = 0; x < lifes; x++) {
+        for (int x = 0; x < vidas; x++) {
             gr.drawImage(fondoVidas, 10 + (x * (Pelota.BW + 2)), 15 - (Pelota.BH / 2), null);
         }
 
@@ -573,7 +569,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             if (pel.getCoordY() > (raqueta.getCoordY() + Raqueta.RACKET_H)) {
                 pelotas.remove(pel);
                 if (pelotas.isEmpty()) {
-                    this.lifes--;
+                    this.vidas--;
                 }
             } else if (colisionPelotaRaqueta(pel)) {
                 pel.setDown(false);
@@ -647,7 +643,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     }
 
     private boolean esFinDelNivel() {
-        return ladrillos.size() - Ladrillo.Immortales == 0 || this.lifes < 0;
+        return ladrillos.size() - Ladrillo.Immortales == 0 || this.vidas < 0;
     }
 
     private void guardarTiempoNivel() {
@@ -688,7 +684,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         Raqueta.RACKET_W = 50;
         raqueta = new Raqueta(FRAME_W / 2 - Raqueta.RACKET_W / 2, 0, FRAME_W, FRAME_H);
 
-        if (this.level < this.numLevels && this.lifes >= 0) {
+        if (this.level < this.numLevels && this.vidas >= 0) {
             esperarSiguienteNivel();
             inicializarNuevoNivel();
         } else if (this.level == this.numLevels) {
@@ -746,9 +742,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                 if (pel.getCoordY() > (raqueta.getCoordY() + Raqueta.RACKET_H)) {
                     pelotas.remove(cont);
                     if (pelotas.isEmpty()) {
-                        this.lifes--;
+                        this.vidas--;
                     }
-                    if (lifes >= 0 && pelotas.isEmpty()) {
+                    if (vidas >= 0 && pelotas.isEmpty()) {
                         pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H));
                     }
                     break;
@@ -1029,15 +1025,14 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                 break;
             case 9:
                 constBloques = new int[][]{
-                        {5, 5, 0, 0, 0, 0, 0, 5, 5},
-                        {5, 5, 0, 0, 0, 0, 0, 5, 5},
-                        {0, 0, -1, 0, 0, 0, -1, 0, 0},
-                        {0, 0, 0, -1, 3, -1, 0, 0, 0},
-                        {0, 0, 0, 3, 5, 3, 0, 0, 0},
-                        {0, 0, 0, -1, 3, -1, 0, 0, 0},
-                        {0, 0, -1, 0, 0, 0, -1, 0, 0},
-                        {5, 5, 0, 0, 0, 0, 0, 5, 5},
-                        {5, 5, 0, 0, 0, 0, 0, 5, 5}
+                        {0, 0, 8, 7, 8, 7, 8, 0, 0},
+                        {0, 0, 0, 5, 6, 5, 0, 0, 0},
+                        {0, -1, -1, -1, -1, -1, -1, -1, 0},
+                        {2, 1, 1, 1, 1, 1, 1, 1, 2},
+                        {0, 1, 0, 1, 0, 1, 0, 1, 0},
+                        {0, 0, 1, 0, 1, 0, 1, 0, 0},
+                        {0, 0, 0, 1, 0, 1, 0, 0, 0},
+                        {0, 0, 0, 0, 1, 0, 0, 0, 0}
                 };
                 break;
             default:
