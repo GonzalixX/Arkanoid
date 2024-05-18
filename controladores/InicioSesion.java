@@ -64,7 +64,7 @@ public class InicioSesion extends JFrame implements ActionListener {
 
     public void iniciarBoton() {
         iniciar = new JButton(modeloInicio.getTexto());
-        iniciar.setBounds(230, 250, 240, 60);
+        iniciar.setBounds(230, 350, 240, 60);
         iniciar.setFont(modeloInicio.getLetra());
         iniciar.setForeground(Color.white);
         iniciar.setBackground(Color.decode("#04398f"));
@@ -75,11 +75,11 @@ public class InicioSesion extends JFrame implements ActionListener {
     }
 
     public void aniadirIntroNombre() {
-        JPanel nombrePanel = new JPanel();
-        nombrePanel.add(new JLabel("Introduce nombre de ususario:"));
+        JPanel nombrePanel = new JPanel(new FlowLayout());
+        nombrePanel.add(new JLabel("Usuario: "));
         introNombre = new JTextField(20);
-        nombrePanel.add(introNombre);
-        nombrePanel.setBounds(171, 180, 357, 70);
+        nombrePanel.add(introNombre, BorderLayout.CENTER);
+        nombrePanel.setBounds(171, 300, 357, 70);
         add(nombrePanel);
 
     }
