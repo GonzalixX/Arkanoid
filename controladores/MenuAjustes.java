@@ -15,7 +15,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
     private Usuario usuario;
     private VistaOpciones vista;
     private JButton atras, NoDaltonico, Protanopia, Deuteranopia, Tritanopia;
-    private JSlider sliderVelocidad;
+    private JSlider sliderDificultad;
     private ModeloAjustes modeloAjustes;
 
 
@@ -64,7 +64,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         vista.add(atras);
 
         NoDaltonico = new JButton("No");
-        NoDaltonico.setBounds(90, 325, 140, 50);
+        NoDaltonico.setBounds(100, 335, 120, 30);
         NoDaltonico.setFont(new Font("Tahome", Font.BOLD, 12));
         NoDaltonico.setForeground(Color.white);
         NoDaltonico.setBackground(Color.decode("#04398f"));
@@ -99,11 +99,28 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         Tritanopia.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(Tritanopia);
 
-        sliderVelocidad = new JSlider(JSlider.HORIZONTAL, 30, 100, 50);
-        sliderVelocidad.setBounds(55, 475, 650, 50);
-        vista.add(sliderVelocidad);
+        sliderDificultad = new JSlider(JSlider.HORIZONTAL, 1, 10, modeloAjustes.getDificultad());
+        sliderDificultad.setMajorTickSpacing(1);
+        sliderDificultad.setPaintTicks(true);
+        sliderDificultad.setSnapToTicks(true);
+        sliderDificultad.setBounds(55, 475, 650, 50);
+        sliderDificultad.addChangeListener(this);
+        vista.add(sliderDificultad);
 
-
+        switch (modeloAjustes.getModoDaltonico()) {
+            case "No":
+                botonGrandeNo();
+                break;
+            case "Protanopia":
+                botonGrandeProtanopia();
+                break;
+            case "Deuteranopia":
+                botonGrandeDeuteranopia();
+                break;
+            case "Tritanopia":
+                botonGrandeTritanopia();
+                break;
+        }
     }
 
 
@@ -120,39 +137,55 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
         if (e.getSource() == NoDaltonico) {
             modeloAjustes.setModoDaltonico("No");
-            NoDaltonico.setBounds(90, 325, 140, 50);
-            Protanopia.setBounds(240, 335, 120, 30);
-            Deuteranopia.setBounds(380, 335, 120, 30);
-            Tritanopia.setBounds(520, 335, 120, 30);
+            botonGrandeNo();
         }
 
         if (e.getSource() == Protanopia) {
             modeloAjustes.setModoDaltonico("Protanopia");
-            Protanopia.setBounds(230, 325, 140, 50);
-            NoDaltonico.setBounds(100, 335, 120, 30);
-            Deuteranopia.setBounds(380, 335, 120, 30);
-            Tritanopia.setBounds(520, 335, 120, 30);
+            botonGrandeProtanopia();
         }
 
         if (e.getSource() == Deuteranopia) {
             modeloAjustes.setModoDaltonico("Deuteranopia");
-            Deuteranopia.setBounds(370, 325, 140, 50);
-            NoDaltonico.setBounds(100, 335, 120, 30);
-            Protanopia.setBounds(240, 335, 120, 30);
-            Tritanopia.setBounds(520, 335, 120, 30);
+            botonGrandeDeuteranopia();
         }
 
         if (e.getSource() == Tritanopia) {
             modeloAjustes.setModoDaltonico("Tritanopia");
-            Tritanopia.setBounds(510, 325, 140, 50);
-            NoDaltonico.setBounds(100, 335, 120, 30);
-            Protanopia.setBounds(240, 335, 120, 30);
-            Deuteranopia.setBounds(380, 335, 120, 30);
+            botonGrandeTritanopia();
         }
+    }
+
+    public void botonGrandeNo () {
+        NoDaltonico.setBounds(90, 325, 140, 50);
+        Protanopia.setBounds(240, 335, 120, 30);
+        Deuteranopia.setBounds(380, 335, 120, 30);
+        Tritanopia.setBounds(520, 335, 120, 30);
+    }
+
+    public void botonGrandeProtanopia () {
+        Protanopia.setBounds(230, 325, 140, 50);
+        NoDaltonico.setBounds(100, 335, 120, 30);
+        Deuteranopia.setBounds(380, 335, 120, 30);
+        Tritanopia.setBounds(520, 335, 120, 30);
+    }
+
+    public void botonGrandeDeuteranopia () {
+        Deuteranopia.setBounds(370, 325, 140, 50);
+        NoDaltonico.setBounds(100, 335, 120, 30);
+        Protanopia.setBounds(240, 335, 120, 30);
+        Tritanopia.setBounds(520, 335, 120, 30);
+    }
+
+    public void botonGrandeTritanopia () {
+        Tritanopia.setBounds(510, 325, 140, 50);
+        NoDaltonico.setBounds(100, 335, 120, 30);
+        Protanopia.setBounds(240, 335, 120, 30);
+        Deuteranopia.setBounds(380, 335, 120, 30);
     }
 
     @Override
     public void stateChanged(ChangeEvent e) {
-        modeloAjustes.setVelocidad(sliderVelocidad.getValue());
+        modeloAjustes.setDificultad(sliderDificultad.getValue());
     }
 }

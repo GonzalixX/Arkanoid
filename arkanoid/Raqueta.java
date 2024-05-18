@@ -21,7 +21,7 @@ public class Raqueta {
     /**
      * la distancia que se desplaza cada vez que se pulsan las flechas dcha e izda del teclado
      */
-    public static int DESPL = 10;
+    public static int DESPL = 5;
 
     //--------------- Atributos ---------------
 
