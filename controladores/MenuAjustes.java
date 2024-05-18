@@ -5,11 +5,11 @@ import modelos.ModeloAjustes;
 import vistas.VistaOpciones;
 
 import javax.swing.*;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
 
 public class MenuAjustes extends JFrame implements ActionListener, ChangeListener {
     private Usuario usuario;
@@ -19,20 +19,21 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
     private ModeloAjustes modeloAjustes;
 
 
-    private ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
+    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
 
 
-    private Image atrasImg = icon13.getImage();
+    private final Image atrasImg = icon13.getImage();
 
 
-    private ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
+    private final ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
 
     private String musica;
 
-    public void iniciarControlador(ModeloAjustes modeloAjustes) {
+    public void iniciarControlador(ModeloAjustes modeloAjustes, Usuario u) {
 
         setLayout(null);
         setTitle("Bloockcrusher");
+        this.usuario = u;
 
         this.modeloAjustes = modeloAjustes;
 
