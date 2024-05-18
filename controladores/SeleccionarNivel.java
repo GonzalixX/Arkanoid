@@ -20,6 +20,17 @@ import java.util.ArrayList;
  * @author Celia
  */
 public class SeleccionarNivel extends JFrame implements ActionListener {
+
+    private static final int x_COMIENZA_PRIMERA_COLUMNA = 80;
+    private static final int x_COMIENZA_SEGUNDA_COLUMNA = 175;
+    private static final int x_COMIENZA_TERCERA_COLUMNA = 270;
+
+    private static final int y_COMIENZA_PRIMERA_FILA = 300;
+    private static final int y_COMIENZA_SEGUNDA_FILA = 400;
+    private static final int y_COMIENZA_TERCERA_FILA = 500;
+
+    private static final int NUMERO_NIVELES = 9;
+
     private VistaSeleccionarNivel vista;
     private boolean controlSonido;
     private final ImageIcon icon = new ImageIcon(getClass().getResource("../Imagenes/candado.png"));
@@ -52,7 +63,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         vista = new VistaSeleccionarNivel(this, modeloAjustes);
 
         iniciarBotones();
-
+        loadLevels();
         add(vista);
 
         setSize(vista.getSize());
@@ -82,7 +93,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         contenedor.add(volver);
 
         n1 = new JButton("1");
-        n1.setBounds(226, 350, 50, 50);
+        n1.setBounds(x_COMIENZA_PRIMERA_COLUMNA, y_COMIENZA_PRIMERA_FILA, 50, 50);
         //n1.setFont(modeloAjustes.getLetra());
         n1.setForeground(Color.white);
         n1.setBackground(Color.decode("#04398f"));
@@ -91,10 +102,13 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         n1.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(n1);
 
-
-        n2 = new JButton("2");
+        if (usuario.niveles[1]) {
+            n2 = new JButton("2");
+        } else {
+            n2 = new JButton(lockIcon);
+        }
         n2.setEnabled(usuario.niveles[1]);
-        n2.setBounds(327, 350, 50, 50);
+        n2.setBounds(x_COMIENZA_SEGUNDA_COLUMNA, y_COMIENZA_PRIMERA_FILA, 50, 50);
         //n2.setFont(modeloAjustes.getLetra());
         n2.setForeground(Color.white);
         n2.setBackground(Color.decode("#04398f"));
@@ -103,9 +117,13 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         n2.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(n2);
 
-        n3 = new JButton("3");
+        if (usuario.niveles[2]) {
+            n3 = new JButton("3");
+        } else {
+            n3 = new JButton(lockIcon);
+        }
         n3.setEnabled(usuario.niveles[2]);
-        n3.setBounds(425, 350, 50, 50);
+        n3.setBounds(x_COMIENZA_TERCERA_COLUMNA, y_COMIENZA_PRIMERA_FILA, 50, 50);
         //n3.setFont(modeloAjustes.getLetra());
         n3.setForeground(Color.white);
         n3.setBackground(Color.decode("#04398f"));
@@ -114,9 +132,13 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         n3.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(n3);
 
-        n4 = new JButton("4");
+        if (usuario.niveles[3]) {
+            n4 = new JButton("4");
+        } else {
+            n4 = new JButton(lockIcon);
+        }
         n4.setEnabled(usuario.niveles[3]);
-        n4.setBounds(226, 450, 50, 50);
+        n4.setBounds(x_COMIENZA_PRIMERA_COLUMNA, y_COMIENZA_SEGUNDA_FILA, 50, 50);
         //n4.setFont(modeloAjustes.getLetra());
         n4.setForeground(Color.white);
         n4.setBackground(Color.decode("#04398f"));
@@ -125,9 +147,13 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         n4.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(n4);
 
-        n5 = new JButton("5");
+        if (usuario.niveles[4]) {
+            n5 = new JButton("5");
+        } else {
+            n5 = new JButton(lockIcon);
+        }
         n5.setEnabled(usuario.niveles[4]);
-        n5.setBounds(327, 450, 50, 50);
+        n5.setBounds(x_COMIENZA_SEGUNDA_COLUMNA, y_COMIENZA_SEGUNDA_FILA, 50, 50);
         //n5.setFont(modeloAjustes.getLetra());
         n5.setForeground(Color.white);
         n5.setBackground(Color.decode("#04398f"));
@@ -136,9 +162,13 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         n5.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(n5);
 
-        n6 = new JButton("6");
+        if (usuario.niveles[5]) {
+            n6 = new JButton("6");
+        } else {
+            n6 = new JButton(lockIcon);
+        }
         n6.setEnabled(usuario.niveles[5]);
-        n6.setBounds(425, 450, 50, 50);
+        n6.setBounds(x_COMIENZA_TERCERA_COLUMNA, y_COMIENZA_SEGUNDA_FILA, 50, 50);
         //n6.setFont(modeloAjustes.getLetra());
         n6.setForeground(Color.white);
         n6.setBackground(Color.decode("#04398f"));
@@ -147,9 +177,13 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         n6.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(n6);
 
-        n7 = new JButton("7");
+        if (usuario.niveles[6]) {
+            n7 = new JButton("7");
+        } else {
+            n7 = new JButton(lockIcon);
+        }
         n7.setEnabled(usuario.niveles[6]);
-        n7.setBounds(226, 550, 50, 50);
+        n7.setBounds(x_COMIENZA_PRIMERA_COLUMNA, y_COMIENZA_TERCERA_FILA, 50, 50);
         //n7.setFont(modeloAjustes.getLetra());
         n7.setForeground(Color.white);
         n7.setBackground(Color.decode("#04398f"));
@@ -158,9 +192,13 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         n7.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(n7);
 
-        n8 = new JButton("8");
+        if (usuario.niveles[7]) {
+            n8 = new JButton("8");
+        } else {
+            n8 = new JButton(lockIcon);
+        }
         n8.setEnabled(usuario.niveles[7]);
-        n8.setBounds(327, 550, 50, 50);
+        n8.setBounds(x_COMIENZA_SEGUNDA_COLUMNA, y_COMIENZA_TERCERA_FILA, 50, 50);
         //n8.setFont(modeloAjustes.getLetra());
         n8.setForeground(Color.white);
         n8.setBackground(Color.decode("#04398f"));
@@ -169,9 +207,13 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         n8.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(n8);
 
-        n9 = new JButton("9");
+        if (usuario.niveles[8]) {
+            n9 = new JButton("9");
+        } else {
+            n9 = new JButton(lockIcon);
+        }
         n9.setEnabled(usuario.niveles[8]);
-        n9.setBounds(425, 550, 50, 50);
+        n9.setBounds(x_COMIENZA_TERCERA_COLUMNA, y_COMIENZA_TERCERA_FILA, 50, 50);
         //n9.setFont(modeloAjustes.getLetra());
         n9.setForeground(Color.white);
         n9.setBackground(Color.decode("#04398f"));
@@ -184,6 +226,50 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
     }
 
+    public void loadLevels() {
+        for (int i = 0; i < 9; i++) {
+            int x;
+            int y;
+            x = calculaColumna(i);
+            y = calculaFila(i);
+            System.out.println(x);
+            System.out.println(y);
+            boolean enabled = this.usuario.niveles[i];
+            if (enabled) {
+                JButton button = new JButton(String.valueOf(i + 1));
+                button.setBounds(x, y, 50, 50);
+                button.setForeground(Color.white);
+                button.setBackground(Color.decode("#04398f"));
+                button.addActionListener(this);
+                button.setBorder(BorderFactory.createLineBorder(Color.black));
+                button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+                vista.add(button);
+            } else {
+                JButton button = new JButton(lockIcon);
+                button.setBounds(x, y, 50, 50);
+                button.setForeground(Color.white);
+                button.setBackground(Color.decode("#04398f"));
+                button.addActionListener(this);
+                button.setBorder(BorderFactory.createLineBorder(Color.black));
+                button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+                vista.add(button);
+            }
+        }
+
+
+    }
+
+    public int calculaColumna(int i) {
+        if (i % NUMERO_NIVELES == 0) return x_COMIENZA_PRIMERA_COLUMNA;
+        else if (i % NUMERO_NIVELES == 1) return x_COMIENZA_SEGUNDA_COLUMNA;
+        else return x_COMIENZA_TERCERA_COLUMNA;
+    }
+
+    public int calculaFila(int i) {
+        if (i % NUMERO_NIVELES == 0) return y_COMIENZA_PRIMERA_FILA;
+        else if (i % NUMERO_NIVELES == 1) return y_COMIENZA_SEGUNDA_FILA;
+        else return y_COMIENZA_TERCERA_FILA;
+    }
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -197,7 +283,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
 
         if (e.getSource() == n1) {
-            Juego juego = new Juego(usuario,usuarios);
+            Juego juego = new Juego(usuario, usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(1);
             Thread hiloJuego = new Thread(juego);
@@ -206,7 +292,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
 
         if (e.getSource() == n2) {
-            Juego juego = new Juego(usuario,usuarios);
+            Juego juego = new Juego(usuario, usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(2);
             Thread hiloJuego = new Thread(juego);

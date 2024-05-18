@@ -108,22 +108,11 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         contenedor.setBackground(Color.black);
         contenedor.setVisible(true);
 
-        welcome = new JLabel("Bienvenido,");
-        uName = new JLabel(usuario.getNombre());
-        welcome.setBounds(x_COMIENZA_COMPONENTE, 280, 240, 60);
-        uName.setBounds(x_COMIENZA_COMPONENTE, 310, 240, 60);
-        welcome.setFont(new Font("Arial", Font.BOLD, 30));
-        uName.setFont(new Font("Arial", Font.BOLD, 30));
-        welcome.setForeground(Color.black);
-        uName.setForeground(Color.black);
-        contenedor.add(welcome);
-        contenedor.add(uName);
-
         jugar = new JButton("JUGAR");
         jugar.setBounds(x_COMIENZA_COMPONENTE, 400, 240, 120);
         //jugar.setFont(modeloAjustes.getLetra());
         jugar.setForeground(Color.black);
-        jugar.setBackground(Color.decode("#CCF3D4"));
+        jugar.setBackground(Color.decode("#22FD2D"));
         jugar.setFont(new Font("Arial", Font.BOLD, 30));
         jugar.addActionListener(this);
         jugar.setBorder(BorderFactory.createLineBorder(Color.white));

@@ -17,8 +17,9 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
     private JButton atras, NoDaltonico, Protanopia, Deuteranopia, Tritanopia;
     private JSlider sliderDificultad;
     private ModeloAjustes modeloAjustes;
-    private ImageIcon atrasIcon = new ImageIcon(new ImageIcon(getClass().getResource("../Imagenes/atras.png")).getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
+    private final ImageIcon atrasIcon = new ImageIcon(new ImageIcon(getClass().getResource("../Imagenes/atras.png")).getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
 
+    private JPanel contenedor;
     public void iniciarControlador(ModeloAjustes modeloAjustes, Usuario u) {
 
         setLayout(null);
@@ -42,13 +43,22 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
     public void iniciarBotones() {
 
-        atras = new JButton(atrasIcon);
-        atras.setBounds(40, 60, atrasIcon.getIconWidth(), atrasIcon.getIconHeight());
-        atras.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        atras.setBorder(BorderFactory.createEmptyBorder());
-        atras.setContentAreaFilled(false);
+        contenedor = new JPanel();
+        contenedor.setLayout(null);
+        contenedor.setBounds(0, 0, 410, 675);
+        // contenedor.setOpaque(false);
+        contenedor.setBackground(Color.black);
+        contenedor.setVisible(true);
+
+        atras = new JButton("VOLVER");
+        atras.setBounds(115, 600, 170, 30);
+        //opciones.setFont(modeloAjustes.getLetra());
+        atras.setForeground(Color.white);
+        atras.setBackground(Color.red);
         atras.addActionListener(this);
-        vista.add(atras);
+        atras.setBorder(BorderFactory.createLineBorder(Color.white));
+        atras.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(atras);
 
         NoDaltonico = new JButton("No");
         NoDaltonico.setBounds(100, 335, 120, 30);
@@ -93,6 +103,8 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         sliderDificultad.setBounds(55, 475, 600, 50);
         sliderDificultad.addChangeListener(this);
         vista.add(sliderDificultad);
+
+        vista.add(contenedor);
 
         switch (modeloAjustes.getModoDaltonico()) {
             case "No":

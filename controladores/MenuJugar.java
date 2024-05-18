@@ -35,9 +35,10 @@ public class MenuJugar extends JFrame implements ActionListener {
     private final Image poweroffImg = icon3.getImage();
     private final ImageIcon poweroffIcon = new ImageIcon(poweroffImg.getScaledInstance(20, 20, 100));
 
-    private JButton jugar, juego1, juego2, atras2, ranking, opciones, volver;
+    private JButton jugar, juego1, juego2, atras2, ranking, opciones, volver, infinito;
     private JMenuItem salir;
     private JPanel contenedor;
+    private JLabel welcome, uName;
 
     public MenuJugar(Usuario usuario, ArrayList<Usuario> usuarios) {
         this.usuario = usuario;
@@ -53,6 +54,7 @@ public class MenuJugar extends JFrame implements ActionListener {
 
         vista = new VistaMenuJugar(this, modeloAjustes);
 
+        loadWelcomeMessage();
         iniciarBotones();
 
         add(vista);
@@ -63,6 +65,19 @@ public class MenuJugar extends JFrame implements ActionListener {
         setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
+    }
+
+    public void loadWelcomeMessage() {
+        welcome = new JLabel("Elige un");
+        uName = new JLabel("modo de juego:");
+        welcome.setBounds(x_COMIENZA_COMPONENTE, 280, 240, 60);
+        uName.setBounds(x_COMIENZA_COMPONENTE, 310, 240, 60);
+        welcome.setFont(new Font("Arial", Font.BOLD, 30));
+        welcome.setForeground(Color.white);
+        uName.setForeground(Color.yellow);
+        uName.setFont(new Font("Arial", Font.BOLD, 30));
+        vista.add(welcome);
+        vista.add(uName);
     }
 
     public void iniciarBotones() {
@@ -78,12 +93,24 @@ public class MenuJugar extends JFrame implements ActionListener {
         jugar.setBounds(x_COMIENZA_COMPONENTE, 400, 240, 120);
         //jugar.setFont(modeloAjustes.getLetra());
         jugar.setForeground(Color.black);
-        jugar.setBackground(Color.decode("#CCF3D4"));
+        jugar.setBackground(Color.decode("#22FD2D"));
         jugar.setFont(new Font("Arial", Font.BOLD, 20));
         jugar.addActionListener(this);
         jugar.setBorder(BorderFactory.createLineBorder(Color.white));
         jugar.setCursor(new Cursor(Cursor.HAND_CURSOR));
         contenedor.add(jugar);
+
+        infinito = new JButton("INFINITY");
+        infinito.setBounds(x_COMIENZA_COMPONENTE, 530, 240, 60);
+        infinito.setEnabled(false);
+        //jugar.setFont(modeloAjustes.getLetra());
+        infinito.setForeground(Color.black);
+        infinito.setBackground(Color.decode("#FE9900"));
+        infinito.setFont(new Font("Arial", Font.BOLD, 20));
+        infinito.addActionListener(this);
+        infinito.setBorder(BorderFactory.createLineBorder(Color.white));
+        infinito.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(infinito);
 
         ranking = new JButton(trofeoIcon);
         ranking.setBounds(x_COMIENZA_COMPONENTE, 600, 30, 30);
@@ -111,7 +138,6 @@ public class MenuJugar extends JFrame implements ActionListener {
         volver.setBorder(BorderFactory.createLineBorder(Color.white));
         volver.setCursor(new Cursor(Cursor.HAND_CURSOR));
         contenedor.add(volver);
-
 
         vista.add(contenedor);
 
