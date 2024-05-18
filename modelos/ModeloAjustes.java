@@ -1,17 +1,15 @@
 package modelos;
 
-import arkanoid.Juego;
-
 import java.util.Observable;
 
 public class ModeloAjustes extends Observable {
 
     private String modoDaltonico;
-    private int velocidad;
+    private int dificultad;
 
-    public ModeloAjustes(String modoDaltonico, int velocidadBola) {
+    public ModeloAjustes(String modoDaltonico, int dificultad) {
         this.modoDaltonico = modoDaltonico;
-        this.velocidad = velocidadBola;
+        this.dificultad = dificultad;
     }
 
     public String getModoDaltonico() {
@@ -22,12 +20,11 @@ public class ModeloAjustes extends Observable {
         this.modoDaltonico = modoDaltonico;
     }
 
-    public int getVelocidad() {
-        return velocidad;
+    public int getDificultad() {
+        return dificultad;
     }
 
-    public void setVelocidad(int velocidad) {
-        this.velocidad = velocidad;
-        Juego.FPS = velocidad;
+    public void setDificultad(int dificultad) {
+        this.dificultad = dificultad;
     }
 }

@@ -42,7 +42,7 @@ public class VistaOpciones extends JPanel {
         modoDaltonico.setFont(new Font("Tahoma", Font.BOLD, 16));
         add(modoDaltonico);
 
-        velocidadBola = new JLabel("Velocidad (30 - 100)");
+        velocidadBola = new JLabel("Dificultad");
         velocidadBola.setBounds(55, 400, 400, 100);
         velocidadBola.setFont(new Font("Tahoma", Font.BOLD, 16));
         add(velocidadBola);

@@ -10,11 +10,12 @@ import java.util.Observer;
 
 public class VistaIniciarSesion extends JPanel implements Observer {
 
-    private JLabel texto, imagen;
-    private InicioSesion controlador;
-    private ModeloInicio modeloInicio;
-    private Font letra = new Font("Tahome", Font.BOLD, 32);
-    private int i = 0;
+    private JLabel texto, imagen, back;
+    private ImageIcon icon;
+    private final InicioSesion controlador;
+    private final ModeloInicio modeloInicio;
+    private final Font letra = new Font("Tahome", Font.BOLD, 32);
+    private final int i = 0;
 
     public VistaIniciarSesion(InicioSesion controlador, ModeloInicio modeloInicio) {
 
@@ -22,10 +23,10 @@ public class VistaIniciarSesion extends JPanel implements Observer {
         this.controlador = controlador;
         this.modeloInicio = modeloInicio;
 
-        setSize(700, 700);
-        setVisible(true);
 
-        anadirImagen();
+        setSize(410, 675);
+        setVisible(true);
+        setImages();
 
     }
 
@@ -34,11 +35,15 @@ public class VistaIniciarSesion extends JPanel implements Observer {
 
     }
 
-    public void anadirImagen() {
-        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher.png")));
-        imagen.setBounds(171, 30, 357, 246);
-        add(imagen);
 
+    public void setImages() {
+        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher_sinFondo.png")));
+        imagen.setBounds(0, 30, 410, 246);
+        back = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/fondo_login2.jpg")));
+        back.setBounds(0, 0, 410, 675);
+        back.add(imagen);
+        add(back);
     }
+
 
 }
