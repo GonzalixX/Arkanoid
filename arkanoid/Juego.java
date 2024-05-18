@@ -43,7 +43,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
      * o disminuirse para acelerar o ralentizar, respectivamente,
      * la velocidad del juego.
      */
-    public static int FPS = 50;
+    public static final int FPS = 60;
 
     /**
      * El tiempo que debe esperarse tras cada cambio de posición
@@ -493,8 +493,16 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         while (true) {
             if (!isGamePaused) {
                 manejarEntrada();
-                esperarTiempoFijo(nextTime);
-                nextTime = System.currentTimeMillis() + WAIT_TIME;
+
+                long currTime = System.currentTimeMillis();
+                if (currTime < nextTime)
+                    try {
+                        Thread.sleep(nextTime - currTime);
+                    } catch (Exception e) {
+                    }
+                else fpsOverflow++;
+                nextTime = currTime + WAIT_TIME;
+
 
                 actualizarPelotas();
                 actualizarPremios();
@@ -541,17 +549,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
         if (rightKeyPressed) {
             raqueta.moverDcha();
-        }
-    }
-
-    private void esperarTiempoFijo(long nextTime) {
-        long currTime = System.currentTimeMillis();
-        if (currTime < nextTime) {
-            try {
-                Thread.sleep(nextTime - currTime);
-            } catch (Exception e) {
-                // Manejo de excepciones
-            }
         }
     }
 
@@ -777,7 +774,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         for (Pelota pel : pelotas) {
             if (pel.getMovX() == 0 && pel.getMovY() == 0) {
                 pel.setMovX(0.0);
-                pel.setMovY(-6.0);
+                pel.setMovY(-3.0);
             }
         }
 
@@ -900,7 +897,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             for (Pelota pel : pelotas) {
                 if (pel.getMovX() == 0 && pel.getMovY() == 0) {
                     pel.setMovX(0.0);
-                    pel.setMovY(-6.0);
+                    pel.setMovY(-3.0);
                 }
 
             }

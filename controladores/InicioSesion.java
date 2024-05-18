@@ -54,7 +54,7 @@ public class InicioSesion extends JFrame implements ActionListener {
             } else {
             usuario = new Usuario(nombre);
             MenuBienvenida controlador = new MenuBienvenida(usuario);
-            controlador.iniciarControlador(new ModeloAjustes("No", 50));
+            controlador.iniciarControlador(new ModeloAjustes("No", 5));
             this.dispose();
                 setVisible(false);
             }
