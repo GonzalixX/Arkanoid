@@ -9,6 +9,11 @@ public class Usuario implements Serializable {
 
     public Usuario(String nombre){
         this.nombre = nombre;
+        if (nombre.equals("admin")){
+            for (int i = 0; i < 9; i++){
+                niveles[i] = true;
+            }
+        }
     }
     public String getNombre(){
         return nombre;
