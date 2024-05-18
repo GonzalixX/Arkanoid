@@ -1,6 +1,5 @@
 package controladores;
 
-import arkanoid.Juego;
 import arkanoid.Usuario;
 import modelos.ModeloAjustes;
 import vistas.VistaMenuJugar;
@@ -16,16 +15,27 @@ import java.util.ArrayList;
  */
 public class MenuJugar extends JFrame implements ActionListener {
     private VistaMenuJugar vista;
-    private JButton jugar, juego1, juego2, atras2;
+    private static final int x_COMIENZA_COMPONENTE = 80;
     private JMenuBar menu;
     private JMenu atras;
-    private JMenuItem volver;
+    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/trofeo.png"));
+    private final Image trofeoImg = icon1.getImage();
     private ModeloAjustes modeloAjustes;
-    private ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
-    private Image atrasImg = icon13.getImage();
-    private ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
-    private Usuario usuario;
-    private ArrayList<Usuario> usuarios;
+    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
+    private final Image atrasImg = icon13.getImage();
+    private final ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
+    private final Usuario usuario;
+    private final ArrayList<Usuario> usuarios;
+    private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(20, 20, 100));
+    private final ImageIcon icon2 = new ImageIcon(getClass().getResource("../Imagenes/ajustes.png"));
+    private final Image ajustesImg = icon2.getImage();
+    private final ImageIcon ajustesIcon = new ImageIcon(ajustesImg.getScaledInstance(20, 20, 100));
+    private final ImageIcon icon3 = new ImageIcon(getClass().getResource("../Imagenes/powerOff.png"));
+    private final Image poweroffImg = icon3.getImage();
+    private final ImageIcon poweroffIcon = new ImageIcon(poweroffImg.getScaledInstance(20, 20, 100));
+    private JButton jugar, juego1, juego2, atras2, ranking, opciones, volver;
+    private JMenuItem salir;
+    private JPanel contenedor;
 
     public MenuJugar(Usuario usuario, ArrayList<Usuario> usuarios) {
         this.usuario = usuario;
@@ -54,34 +64,54 @@ public class MenuJugar extends JFrame implements ActionListener {
     }
 
     public void iniciarBotones() {
+
+        contenedor = new JPanel();
+        contenedor.setLayout(null);
+        contenedor.setBounds(0, 0, 410, 675);
+        // contenedor.setOpaque(false);
+        contenedor.setBackground(Color.black);
+        contenedor.setVisible(true);
+
         jugar = new JButton("JUEGO NORMAL");
-        jugar.setBounds(230, 350, 240, 60);
+        jugar.setBounds(x_COMIENZA_COMPONENTE, 400, 240, 120);
         //jugar.setFont(modeloAjustes.getLetra());
-        jugar.setForeground(Color.white);
-        jugar.setBackground(Color.decode("#04398f"));
+        jugar.setForeground(Color.black);
+        jugar.setBackground(Color.decode("#CCF3D4"));
+        jugar.setFont(new Font("Arial", Font.BOLD, 20));
         jugar.addActionListener(this);
-        jugar.setBorder(BorderFactory.createLineBorder(Color.black));
+        jugar.setBorder(BorderFactory.createLineBorder(Color.white));
         jugar.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(jugar);
+        contenedor.add(jugar);
+
+        ranking = new JButton(trofeoIcon);
+        ranking.setBounds(x_COMIENZA_COMPONENTE, 600, 30, 30);
+        ranking.setBackground(Color.decode("#F85BA1"));
+        ranking.addActionListener(this);
+        ranking.setBorder(BorderFactory.createLineBorder(Color.white));
+        ranking.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(ranking);
+
+        opciones = new JButton(ajustesIcon);
+        opciones.setBounds(290, 600, 30, 30);
+        //opciones.setFont(modeloAjustes.getLetra());
+        opciones.setBackground(Color.decode("#F85BA1"));
+        opciones.addActionListener(this);
+        opciones.setBorder(BorderFactory.createLineBorder(Color.white));
+        opciones.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(opciones);
+
+        volver = new JButton("VOLVER");
+        volver.setBounds(115, 600, 170, 30);
+        //opciones.setFont(modeloAjustes.getLetra());
+        volver.setForeground(Color.white);
+        volver.setBackground(Color.red);
+        volver.addActionListener(this);
+        volver.setBorder(BorderFactory.createLineBorder(Color.white));
+        volver.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(volver);
 
 
-        juego1 = new JButton("JUEGO SIN PARADAS");
-        juego1.setBounds(230, 450, 240, 60);
-        //juego1.setFont(modeloAjustes.getLetra());
-        juego1.setForeground(Color.white);
-        juego1.setBackground(Color.decode("#04398f"));
-        juego1.addActionListener(this);
-        juego1.setBorder(BorderFactory.createLineBorder(Color.black));
-        juego1.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(juego1);
-
-        atras2 = new JButton(atrasIcon);
-        atras2.setBounds(40, 60, atrasIcon.getIconWidth(), atrasIcon.getIconHeight());
-        atras2.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        atras2.setBorder(BorderFactory.createEmptyBorder());
-        atras2.setContentAreaFilled(false);
-        atras2.addActionListener(this);
-        vista.add(atras2);
+        vista.add(contenedor);
 
     }
 
@@ -90,18 +120,18 @@ public class MenuJugar extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
 
-        if (e.getSource() == atras2) {
-            MenuBienvenida bienvenida = new MenuBienvenida(usuario);
-            bienvenida.iniciarControlador(modeloAjustes);
+        if (e.getSource() == opciones) {
+            MenuAjustes opciones = new MenuAjustes();
+            opciones.iniciarControlador(modeloAjustes, usuario);
             this.dispose();
             setVisible(false);
         }
 
-        if (e.getSource() == juego1) {
-            Juego juego = new Juego(usuario, usuarios);
-            juego.setModelo(modeloAjustes);
-            Thread hiloJuego = new Thread(juego);
-            hiloJuego.start();
+        if (e.getSource() == ranking) {
+            Ranking ranking1 = new Ranking(usuario, usuarios);
+            ranking1.iniciarControlador(modeloAjustes);
+            this.dispose();
+            setVisible(false);
         }
 
         if (e.getSource() == jugar) {

@@ -10,13 +10,10 @@ import arkanoid.Usuario;
 import modelos.ModeloAjustes;
 import vistas.VistaSeleccionarNivel;
 
-import javax.sound.sampled.Clip;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.util.ArrayList;
 
 /**
@@ -25,16 +22,20 @@ import java.util.ArrayList;
 public class SeleccionarNivel extends JFrame implements ActionListener {
     private VistaSeleccionarNivel vista;
     private boolean controlSonido;
-    private JButton n1, n2, n3, n4, n5, n6, n7, n8, n9, atras2;
+    private final ImageIcon icon = new ImageIcon(getClass().getResource("../Imagenes/candado.png"));
     private JMenuBar menu;
     private JMenu atras;
-    private JMenuItem volver;
+    private final Image lockImg = icon.getImage();
+    private final ImageIcon lockIcon = new ImageIcon(lockImg.getScaledInstance(20, 20, 100));
+    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
+    private final Image atrasImg = icon13.getImage();
+    private final ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
+    private final Usuario usuario;
+    private final ArrayList<Usuario> usuarios;
+    private JButton n1, n2, n3, n4, n5, n6, n7, n8, n9, volver;
+    private JPanel contenedor;
+    // private JMenuItem volver;
     private ModeloAjustes modeloAjustes;
-    private ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
-    private Image atrasImg = icon13.getImage();
-    private ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
-    private Usuario usuario;
-    private ArrayList<Usuario> usuarios;
 
     public SeleccionarNivel(Usuario usuario, ArrayList<Usuario> usuarios) {
         this.usuario = usuario;
@@ -63,13 +64,22 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     }
 
     public void iniciarBotones() {
-        atras2 = new JButton(atrasIcon);
-        atras2.setBounds(40, 60, atrasIcon.getIconWidth(), atrasIcon.getIconHeight());
-        atras2.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        atras2.setBorder(BorderFactory.createEmptyBorder());
-        atras2.setContentAreaFilled(false);
-        atras2.addActionListener(this);
-        vista.add(atras2);
+        contenedor = new JPanel();
+        contenedor.setLayout(null);
+        contenedor.setBounds(0, 0, 410, 675);
+        // contenedor.setOpaque(false);
+        contenedor.setBackground(Color.black);
+        contenedor.setVisible(true);
+
+        volver = new JButton("VOLVER");
+        volver.setBounds(115, 600, 170, 30);
+        //opciones.setFont(modeloAjustes.getLetra());
+        volver.setForeground(Color.white);
+        volver.setBackground(Color.red);
+        volver.addActionListener(this);
+        volver.setBorder(BorderFactory.createLineBorder(Color.white));
+        volver.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(volver);
 
         n1 = new JButton("1");
         n1.setBounds(226, 350, 50, 50);
@@ -170,6 +180,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         n9.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(n9);
 
+        vista.add(contenedor);
 
     }
 
@@ -177,7 +188,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
 
-        if (e.getSource() == atras2) {
+        if (e.getSource() == volver) {
             MenuJugar tutorial = new MenuJugar(usuario, usuarios);
             tutorial.iniciarControlador(modeloAjustes);
             this.dispose();

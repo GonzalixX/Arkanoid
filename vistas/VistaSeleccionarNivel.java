@@ -16,11 +16,13 @@ import java.util.Observer;
  * @author Celia
  */
 public class VistaSeleccionarNivel extends JPanel implements Observer {
-    private JLabel imagen, imagen2, texto, label;
-    private Font letra = new Font("Tahome", Font.BOLD, 16);
-    ;
-    private SeleccionarNivel controlador;
-    private ModeloAjustes modeloAjustes;
+    private JLabel imagen;
+    private final JLabel imagen2;
+    private JLabel texto;
+    private JLabel label;
+    private final Font letra = new Font("Tahome", Font.BOLD, 16);
+    private final SeleccionarNivel controlador;
+    private final ModeloAjustes modeloAjustes;
 
     public VistaSeleccionarNivel(SeleccionarNivel controlador, ModeloAjustes modeloAjustes) {
         setLayout(null);
@@ -29,21 +31,24 @@ public class VistaSeleccionarNivel extends JPanel implements Observer {
 
         imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
 
-        anadirImagen();
+        setImages();
         //aniadirEtiquetas();
 
         //cambiarModo();
 
-        setSize(700, 700);
+        setSize(410, 675);
         setVisible(true);
 
     }
 
-    public void anadirImagen() {
-        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher.png")));
-        imagen.setBounds(171, 60, 357, 246);
+    public void setImages() {
+        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher_sinFondo.png")));
+        imagen.setBounds(0, 30, 400, 246);
+        // back = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/fondo_login2.jpg")));
+        // back.setBounds(0, 0, 410, 675);
+        // back.add(imagen);
+        //add(back);
         add(imagen);
-
     }
 
     public void aniadirEtiquetas() {

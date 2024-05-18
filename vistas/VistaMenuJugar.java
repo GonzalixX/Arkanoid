@@ -12,10 +12,13 @@ import java.util.Observer;
  */
 public class VistaMenuJugar extends JPanel implements Observer {
 
-    private JLabel imagen, titulo, imagen2, texto;
-    private Font letra = new Font("Tahome", Font.BOLD, 16);
-    private MenuJugar controlador;
-    private ModeloAjustes modeloAjustes;
+    private JLabel imagen;
+    private JLabel titulo;
+    private final JLabel imagen2;
+    private JLabel texto;
+    private final Font letra = new Font("Tahome", Font.BOLD, 16);
+    private final MenuJugar controlador;
+    private final ModeloAjustes modeloAjustes;
 
 
     public VistaMenuJugar(MenuJugar controlador, ModeloAjustes modeloAjustes) {
@@ -26,23 +29,27 @@ public class VistaMenuJugar extends JPanel implements Observer {
         imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
 
 
-        anadirImagen();
+        setImages();
         aniadirEtiquetas();
 
         //cambiarModo();
 
 
-        setSize(700, 740);
+        setSize(410, 675);
         setVisible(true);
 
     }
 
-    public void anadirImagen() {
-        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher.png")));
-        imagen.setBounds(171, 60, 357, 246);
+    public void setImages() {
+        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher_sinFondo.png")));
+        imagen.setBounds(0, 30, 400, 246);
+        // back = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/fondo_login2.jpg")));
+        // back.setBounds(0, 0, 410, 675);
+        // back.add(imagen);
+        //add(back);
         add(imagen);
-
     }
+
 
     public void aniadirEtiquetas() {
         /*texto = new JLabel(modeloAjustes.getTexto()[22]);
