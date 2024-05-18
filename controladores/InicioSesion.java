@@ -12,11 +12,14 @@ import java.awt.event.ActionListener;
 
 public class InicioSesion extends JFrame implements ActionListener {
 
-    private JButton iniciar;
+    private JButton iniciar, salir;
     private JTextField introNombre;
     private VistaIniciarSesion vista;
     private ModeloInicio modeloInicio;
     private Usuario usuario;
+    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/arrow_enter.png"));
+    private final Image enterImg = icon13.getImage();
+    private final ImageIcon enterIcon = new ImageIcon(enterImg.getScaledInstance(20, 20, 100));
 
     public void iniciarControlador(ModeloInicio modeloInicio) {
 
@@ -30,8 +33,8 @@ public class InicioSesion extends JFrame implements ActionListener {
 
         vista = new VistaIniciarSesion(this, modeloInicio);
 
-        aniadirIntroNombre();
-        iniciarBoton();
+        addLoginPanel();
+        addButton();
 
         add(vista);
         modeloInicio.addObserver(vista);
@@ -49,8 +52,8 @@ public class InicioSesion extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == iniciar) {
             String nombre = introNombre.getText();
-            if (nombre.equals("")) {
-                JOptionPane.showMessageDialog(null, "Introduce un nombre de usuario", "Error", JOptionPane.ERROR_MESSAGE);
+            if (!cheUserName(nombre)) {
+                JOptionPane.showMessageDialog(null, "El nombre de usuario no puede estar vacío", "Error", JOptionPane.ERROR_MESSAGE);
             } else {
             usuario = new Usuario(nombre);
             MenuBienvenida controlador = new MenuBienvenida(usuario);
@@ -58,29 +61,65 @@ public class InicioSesion extends JFrame implements ActionListener {
             this.dispose();
                 setVisible(false);
             }
+
+        }
+        if (e.getSource() == salir) {
+            System.exit(0);
         }
         }
 
 
-    public void iniciarBoton() {
-        iniciar = new JButton(modeloInicio.getTexto());
-        iniciar.setBounds(230, 350, 240, 60);
-        iniciar.setFont(modeloInicio.getLetra());
-        iniciar.setForeground(Color.white);
-        iniciar.setBackground(Color.decode("#04398f"));
-        iniciar.addActionListener(this);
-        iniciar.setBorder(BorderFactory.createLineBorder(Color.black));
-        iniciar.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(iniciar);
+    public void addButton() {
+
+        salir = new JButton("Salir");
+        salir.setBounds(90, 600, 240, 30);
+        salir.setFont(modeloInicio.getLetra());
+        salir.setForeground(Color.white);
+        salir.setBackground(Color.red);
+        salir.addActionListener(this);
+        salir.setBorder(BorderFactory.createLineBorder(Color.black));
+        salir.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        vista.add(salir);
     }
 
-    public void aniadirIntroNombre() {
+    public void addLoginPanel() {
+
+        // texto de inicio de sesión
+        JLabel texto = new JLabel("Introduce tu nombre de usuario");
+        texto.setBounds(90, 270, 240, 30);
+        texto.setFont(modeloInicio.getLetra());
+        texto.setForeground(Color.white);
+        // boton de inciar sesion
+        iniciar = new JButton(enterIcon);
+        iniciar.setBounds(171, 300, 10, 10);
+        iniciar.setFont(modeloInicio.getLetra());
+        iniciar.setForeground(Color.white);
+        //iniciar.setBackground(Color.decode("#04398f"));
+        iniciar.addActionListener(this);
+        iniciar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+        // quitar fondo y borde
+        iniciar.setBorder(BorderFactory.createEmptyBorder());
+        iniciar.setContentAreaFilled(false);
+        //iniciar.setOpaque(false);
+
         JPanel nombrePanel = new JPanel(new FlowLayout());
-        nombrePanel.add(new JLabel("Usuario: "));
+        // nombrePanel.add(new JLabel("Usuario: "));
         introNombre = new JTextField(20);
+        nombrePanel.add(texto);
         nombrePanel.add(introNombre, BorderLayout.CENTER);
-        nombrePanel.setBounds(171, 300, 357, 70);
+        nombrePanel.add(iniciar);
+        // fondo del panel
+        // nombrePanel.setOpaque(false);
+        nombrePanel.setBackground(new Color(0, 0, 0, 80));
+        nombrePanel.setBounds(45, 300, 300, 70);
+        nombrePanel.setBorder(BorderFactory.createLineBorder(Color.white));
         add(nombrePanel);
 
+    }
+
+    public boolean cheUserName(String nombre) {
+        nombre = nombre.replaceAll("\\s+", "");
+        return !nombre.isEmpty();
     }
 }

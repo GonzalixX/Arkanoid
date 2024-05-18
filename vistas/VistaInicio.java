@@ -17,12 +17,12 @@ import java.awt.*;
  */
 public class VistaInicio extends JPanel {
     private JLabel imagen, titulo, imagen2, texto, label;
-    private Font letra = new Font("Tahome", Font.BOLD, 16);
-    private MenuBienvenida controlador;
+    private final Font letra = new Font("Tahome", Font.BOLD, 16);
+    private final MenuBienvenida controlador;
     //private ModeloAjustes modeloAjustes = new ModeloAjustes(false, 1, false, false);
     private Graphics g;
     private boolean modo;
-    private int i = 0;
+    private final int i = 0;
 
     public VistaInicio(MenuBienvenida controlador, ModeloAjustes modeloAjustes) {
 
@@ -30,12 +30,12 @@ public class VistaInicio extends JPanel {
         this.controlador = controlador;
         //this.modeloAjustes = modeloAjustes;
 
-        setSize(700, 700);
+        setSize(410, 675);
         setVisible(true);
 
         //imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
 
-        anadirImagen();
+        setImage();
         aniadirEtiquetas();
 
 
@@ -43,9 +43,9 @@ public class VistaInicio extends JPanel {
 
     }
 
-    public void anadirImagen() {
+    public void setImage() {
         imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher.png")));
-        imagen.setBounds(171, 30, 357, 246);
+        imagen.setBounds(0, 30, 410, 246);
         add(imagen);
 
     }
