@@ -18,21 +18,23 @@ public class MenuJugar extends JFrame implements ActionListener {
     private static final int x_COMIENZA_COMPONENTE = 80;
     private JMenuBar menu;
     private JMenu atras;
-    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/trofeo.png"));
-    private final Image trofeoImg = icon1.getImage();
     private ModeloAjustes modeloAjustes;
-    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
-    private final Image atrasImg = icon13.getImage();
-    private final ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
+
     private final Usuario usuario;
     private final ArrayList<Usuario> usuarios;
+
+    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/trofeo.png"));
+    private final Image trofeoImg = icon1.getImage();
     private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(20, 20, 100));
+
     private final ImageIcon icon2 = new ImageIcon(getClass().getResource("../Imagenes/ajustes.png"));
     private final Image ajustesImg = icon2.getImage();
     private final ImageIcon ajustesIcon = new ImageIcon(ajustesImg.getScaledInstance(20, 20, 100));
+
     private final ImageIcon icon3 = new ImageIcon(getClass().getResource("../Imagenes/powerOff.png"));
     private final Image poweroffImg = icon3.getImage();
     private final ImageIcon poweroffIcon = new ImageIcon(poweroffImg.getScaledInstance(20, 20, 100));
+
     private JButton jugar, juego1, juego2, atras2, ranking, opciones, volver;
     private JMenuItem salir;
     private JPanel contenedor;

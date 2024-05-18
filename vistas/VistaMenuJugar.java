@@ -14,7 +14,7 @@ public class VistaMenuJugar extends JPanel implements Observer {
 
     private JLabel imagen;
     private JLabel titulo;
-    private final JLabel imagen2;
+    //private final JLabel imagen2;
     private JLabel texto;
     private final Font letra = new Font("Tahome", Font.BOLD, 16);
     private final MenuJugar controlador;
@@ -26,7 +26,7 @@ public class VistaMenuJugar extends JPanel implements Observer {
         this.controlador = controlador;
         this.modeloAjustes = modeloAjustes;
 
-        imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
+        // imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
 
 
         setImages();
@@ -88,27 +88,27 @@ public class VistaMenuJugar extends JPanel implements Observer {
     public void update(java.util.Observable o, Object arg) {
 
     }
-
-    public void mover() {
-        int i = 0;
-        while (i < 6) {
-            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
-            try {
-                // Wait for 0.5 second.
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-            }
-            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
-            try {
-                // Wait for 0.5 second.
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-            }
-            i++;
-        }
-        this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
-
-    }
+//
+//    public void mover() {
+//        int i = 0;
+//        while (i < 6) {
+//            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
+//            try {
+//                // Wait for 0.5 second.
+//                Thread.sleep(500);
+//            } catch (InterruptedException ex) {
+//            }
+//            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
+//            try {
+//                // Wait for 0.5 second.
+//                Thread.sleep(500);
+//            } catch (InterruptedException ex) {
+//            }
+//            i++;
+//        }
+//        this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
+//
+//    }
 }
 
 

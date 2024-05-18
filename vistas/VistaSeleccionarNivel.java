@@ -17,7 +17,7 @@ import java.util.Observer;
  */
 public class VistaSeleccionarNivel extends JPanel implements Observer {
     private JLabel imagen;
-    private final JLabel imagen2;
+    // private final JLabel imagen2;
     private JLabel texto;
     private JLabel label;
     private final Font letra = new Font("Tahome", Font.BOLD, 16);
@@ -29,7 +29,7 @@ public class VistaSeleccionarNivel extends JPanel implements Observer {
         this.controlador = controlador;
         this.modeloAjustes = modeloAjustes;
 
-        imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
+        // imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
 
         setImages();
         //aniadirEtiquetas();
@@ -51,31 +51,31 @@ public class VistaSeleccionarNivel extends JPanel implements Observer {
         add(imagen);
     }
 
-    public void aniadirEtiquetas() {
-        texto = new JLabel("OBJETOS DEL JUEGO");
-        /*
-        texto.setFont(modeloAjustes.getLetra());
-        if (!modeloAjustes.getModo()) {
-            texto.setForeground(Color.white);
-        } else {
-            texto.setForeground(Color.black);
-        }
-
-         */
-
-        texto.setBounds(450, 100, 250, 320);
-        add(texto);
-
-        imagen2.setBounds(500, 400, 100, 246);
-        add(imagen2);
-        Runnable r = new Runnable() {
-            public void run() {
-                mover();
-            }
-        };
-        new Thread(r).start();
-
-    }
+//    public void aniadirEtiquetas() {
+//        texto = new JLabel("OBJETOS DEL JUEGO");
+//        /*
+//        texto.setFont(modeloAjustes.getLetra());
+//        if (!modeloAjustes.getModo()) {
+//            texto.setForeground(Color.white);
+//        } else {
+//            texto.setForeground(Color.black);
+//        }
+//
+//         */
+//
+//        texto.setBounds(450, 100, 250, 320);
+//        add(texto);
+//
+//        imagen2.setBounds(500, 400, 100, 246);
+//        add(imagen2);
+//        Runnable r = new Runnable() {
+//            public void run() {
+//                mover();
+//            }
+//        };
+//        new Thread(r).start();
+//
+//    }
 
     /*
     public void cambiarModo() {
@@ -92,25 +92,25 @@ public class VistaSeleccionarNivel extends JPanel implements Observer {
 
     }
 
-    public void mover() {
-        int i = 0;
-        while (i < 4) {
-            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
-            try {
-                // Wait for 0.5 second.
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-            }
-            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
-            try {
-                // Wait for 0.5 second.
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-            }
-            i++;
-        }
-        this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
-
-    }
+//    public void mover() {
+//        int i = 0;
+//        while (i < 4) {
+//            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
+//            try {
+//                // Wait for 0.5 second.
+//                Thread.sleep(500);
+//            } catch (InterruptedException ex) {
+//            }
+//            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
+//            try {
+//                // Wait for 0.5 second.
+//                Thread.sleep(500);
+//            } catch (InterruptedException ex) {
+//            }
+//            i++;
+//        }
+//        this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
+//
+//    }
 
 }
