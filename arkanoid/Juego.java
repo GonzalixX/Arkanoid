@@ -1,7 +1,6 @@
 package arkanoid;
 
 import modelos.ModeloAjustes;
-
 import premios.*;
 
 import javax.imageio.ImageIO;
@@ -40,14 +39,13 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
      * o disminuirse para acelerar o ralentizar, respectivamente,
      * la velocidad del juego.
      */
-    public static int FPS = 100;
+    public static int FPS = 50;
 
     /**
      * El tiempo que debe esperarse tras cada cambio de posición
      * de la bola
      */
     public static int WAIT_TIME = 1000 / FPS;
-
 
     //--------------- Atributos ---------------
 
@@ -166,7 +164,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
         // Crear archivos necesarios para el juego
         try {
-            this.crearFicheros();
+            panel.crearFicheros();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -773,7 +771,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         for (Pelota pel : pelotas) {
             if (pel.getMovX() == 0 && pel.getMovY() == 0) {
                 pel.setMovX(0.0);
-                pel.setMovY(-3.0);
+                pel.setMovY(-6.0);
             }
         }
 
@@ -896,7 +894,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             for (Pelota pel : pelotas) {
                 if (pel.getMovX() == 0 && pel.getMovY() == 0) {
                     pel.setMovX(0.0);
-                    pel.setMovY(-3.0);
+                    pel.setMovY(-6.0);
                 }
 
             }
@@ -1029,9 +1027,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                         {0, 0, 0, 5, 6, 5, 0, 0, 0},
                         {0, -1, -1, -1, -1, -1, -1, -1, 0},
                         {2, 1, 1, 1, 1, 1, 1, 1, 2},
-                        {0, 1, 0, 1, 0, 1, 0, 1, 0},
+                        {0, 1, 0, 1, 4, 1, 0, 1, 0},
                         {0, 0, 1, 0, 1, 0, 1, 0, 0},
-                        {0, 0, 0, 1, 0, 1, 0, 0, 0},
+                        {0, 0, 0, 1, 3, 1, 0, 0, 0},
                         {0, 0, 0, 0, 1, 0, 0, 0, 0}
                 };
                 break;

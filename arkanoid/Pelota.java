@@ -37,7 +37,7 @@ public class Pelota {
 
     private Image fondo = null;
 
-    private double defaultBdx = 2;
+    private double defaultBdx = 4;
 
     /** la distancia que se desplaza cada vez que se pulsan las flechas dcha e izda del teclado */
     public static int DESPL = 5;
