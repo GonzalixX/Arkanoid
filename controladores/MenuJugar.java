@@ -11,9 +11,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-/**
- * @author Celia
- */
 public class MenuJugar extends JFrame implements ActionListener {
     private VistaMenuJugar vista;
     private JButton jugar, juego1, juego2, atras2;

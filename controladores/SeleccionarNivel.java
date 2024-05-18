@@ -19,9 +19,6 @@ import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.util.ArrayList;
 
-/**
- * @author Celia
- */
 public class SeleccionarNivel extends JFrame implements ActionListener {
     private VistaSeleccionarNivel vista;
     private boolean controlSonido;

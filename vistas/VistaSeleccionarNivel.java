@@ -12,9 +12,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.Observer;
 
-/**
- * @author Celia
- */
 public class VistaSeleccionarNivel extends JPanel implements Observer {
     private JLabel imagen, imagen2, texto, label;
     private Font letra = new Font("Tahome", Font.BOLD, 16);
