@@ -9,7 +9,7 @@ import java.awt.*;
 
 public class VistaOpciones extends JPanel {
     private MenuAjustes controlador = new MenuAjustes();
-    private JLabel titulo, modoDaltonico, velocidadBola;
+    private JLabel titulo, modoDaltonico, dificultad;
     private ModeloAjustes modeloAjustes;
 
 
@@ -42,10 +42,9 @@ public class VistaOpciones extends JPanel {
         modoDaltonico.setFont(new Font("Tahoma", Font.BOLD, 16));
         add(modoDaltonico);
 
-        velocidadBola = new JLabel("Dificultad");
-        velocidadBola.setBounds(55, 400, 400, 100);
-        velocidadBola.setFont(new Font("Tahoma", Font.BOLD, 16));
-        add(velocidadBola);
+        dificultad = new JLabel("Dificultad");
+        dificultad.setBounds(55, 400, 400, 100);
+        dificultad.setFont(new Font("Tahoma", Font.BOLD, 16));
+        add(dificultad);
     }
-
 }

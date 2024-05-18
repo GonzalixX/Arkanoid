@@ -32,8 +32,6 @@ public class VistaRanking extends JPanel implements Observer {
         this.modeloAjustes = modeloAjustes;
         this.usuarios = usuarios;
 
-        imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
-
         aniadirEtiquetas();
 
         setSize(700, 740);
@@ -101,27 +99,6 @@ public class VistaRanking extends JPanel implements Observer {
                 return Integer.compare(usuario2.getPuntuacion(), usuario1.getPuntuacion());
             }
         });
-    }
-
-    public void mover() {
-        int i = 0;
-        while (i < 6) {
-            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
-            try {
-                // Wait for 0.5 second.
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-            }
-            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
-            try {
-                // Wait for 0.5 second.
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-            }
-            i++;
-        }
-        this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
-
     }
 }
 

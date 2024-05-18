@@ -711,9 +711,30 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
-
-
-
+    public double getVelocidadPorDificultad() {
+        double velocidad;
+        switch (this.modeloAjustes.getDificultad()) {
+            case 1:
+                velocidad = 1.5;
+                break;
+            case 2:
+                velocidad = 2.0;
+                break;
+            case 3:
+                velocidad = 2.5;
+                break;
+            case 4:
+                velocidad = 3.0;
+                break;
+            case 5:
+                velocidad = 3.5;
+                break;
+            default:
+                velocidad = 2.0;
+                break;
+        }
+        return velocidad;
+    }
 
 
     @Override
@@ -756,19 +777,12 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     }
 
 
-    private static double calcularDistancia(double[] punto1, double[] punto2) {
-        double deltaX = punto2[0] - punto1[0];
-        double deltaY = punto2[1] - punto1[1];
-        return Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-    }
-
-
     @Override
     public void mouseClicked(MouseEvent arg0) {
         for (Pelota pel : pelotas) {
             if (pel.getMovX() == 0 && pel.getMovY() == 0) {
                 pel.setMovX(0.0);
-                pel.setMovY(-3.0);
+                pel.setMovY(-getVelocidadPorDificultad());
             }
         }
 
@@ -891,7 +905,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             for (Pelota pel : pelotas) {
                 if (pel.getMovX() == 0 && pel.getMovY() == 0) {
                     pel.setMovX(0.0);
-                    pel.setMovY(-3.0);
+                    pel.setMovY(-getVelocidadPorDificultad());
                 }
 
             }
