@@ -152,7 +152,7 @@ public class Pelota {
         }
     }
 
-    public void move(int width, int height) throws IOException{
+    public void move(int width, int height) throws IOException {
         this.bx += this.bdx;
         this.by += this.bdy;
         if ((this.bx+BW>width && this.bdx > 0)||(this.bx<0 && this.bdx < 0)){
@@ -172,91 +172,118 @@ public class Pelota {
         gr.drawImage(fondo,(int)this.getCoordX(),(int)this.getCoordY(),null);
     }
 
-    public boolean rebota(int posX, int posY , int width, int height, Ladrillo ladrillo) throws IOException{
-        if(ladrillo == null){
-            if((this.getCoordX() + Pelota.BW/2 >= posX + 2*width/5)&&(this.getCoordX() + Pelota.BW/2 <= posX + 3*width/5)){
-                if(this.getMovX() > 0){
-                    this.setMovX(defaultBdx/4);
-                }else{
-                    this.setMovX(-defaultBdx/4);
-                }
-            }else if((this.getCoordX() + Pelota.BW/2 >= posX + width/5)&&(this.getCoordX() + Pelota.BW/2 < posX + 2*width/5)){
-                this.setMovX(-defaultBdx);
-            }else if((this.getCoordX() + Pelota.BW/2 > posX + 3*width/5)&&(this.getCoordX() + Pelota.BW/2 <= posX + 4*width/5)){
-                this.setMovX(defaultBdx);
-            }else if((this.getCoordX() + Pelota.BW/2 >= posX)&&(this.getCoordX() + Pelota.BW/2 < posX + width/5)){
-                this.setMovX(-defaultBdx*1.5);
-            }else if((this.getCoordX() + Pelota.BW/2 > posX + 4*width/5)&&(this.getCoordX() + Pelota.BW/2 <= posX + width)){
-                this.setMovX(defaultBdx*1.5);
-            }else if(this.getCoordX() + Pelota.BW/2 < posX){
-                this.setMovX(-defaultBdx*2);
-            }else{
-                this.setMovX(defaultBdx*2);
-            }
-            this.setMovY(-this.getMovY());
-
-            // Reproducir el sonido de rebote
+    public boolean rebota(int posX, int posY, int width, int height, Ladrillo ladrillo) {
+        if (ladrillo == null) {
+            ajustarMovimientoRaqueta(posX, width);
+            invertirMovimientoY();
             playBounceSound();
-
             return true;
-        }else{
-            boolean rebote = false;
-            if((this.getCoordX()+Pelota.BW > posX-3)&&(this.getCoordX()+Pelota.BW <= posX+3)&&(this.getMovX()>0)){
-                rebote = true;
-            }else if((this.getCoordX() >= posX+Ladrillo.BlqWidth-3)&&(this.getCoordX() < posX+Ladrillo.BlqWidth+3)&&(this.getMovX()<0)){
-                rebote = true;
+        } else {
+            return manejarReboteConLadrillo(posX, posY, ladrillo);
+        }
+    }
+
+    private void ajustarMovimientoRaqueta(int posX, int width) {
+        double pelotaCentroX = this.getCoordX() + Pelota.BW / 2;
+
+        if (dentroDeRango(pelotaCentroX, posX + 2 * width / 5, posX + 3 * width / 5)) {
+            ajustarMovX(defaultBdx / 4);
+        } else if (dentroDeRango(pelotaCentroX, posX + width / 5, posX + 2 * width / 5)) {
+            this.setMovX(-defaultBdx);
+        } else if (dentroDeRango(pelotaCentroX, posX + 3 * width / 5, posX + 4 * width / 5)) {
+            this.setMovX(defaultBdx);
+        } else if (dentroDeRango(pelotaCentroX, posX, posX + width / 5)) {
+            this.setMovX(-defaultBdx * 1.5);
+        } else if (dentroDeRango(pelotaCentroX, posX + 4 * width / 5, posX + width)) {
+            this.setMovX(defaultBdx * 1.5);
+        } else if (pelotaCentroX < posX) {
+            this.setMovX(-defaultBdx * 2);
+        } else {
+            this.setMovX(defaultBdx * 2);
+        }
+    }
+
+    private boolean dentroDeRango(double valor, int inicio, int fin) {
+        return valor >= inicio && valor <= fin;
+    }
+
+    private void ajustarMovX(double factor) {
+        if (this.getMovX() > 0) {
+            this.setMovX(factor);
+        } else {
+            this.setMovX(-factor);
+        }
+    }
+
+    private void invertirMovimientoY() {
+        this.setMovY(-this.getMovY());
+    }
+
+    private boolean manejarReboteConLadrillo(int posX, int posY, Ladrillo ladrillo) {
+        boolean rebote = false;
+
+        if (colisionHorizontal(posX, ladrillo)) {
+            rebote = true;
+        }
+
+        if (colisionVertical(posY, ladrillo)) {
+            if (rebote) {
+                this.setMovX(-this.getMovX());
+                reducirVidaLadrillo(ladrillo);
+                playBounceSound();
+                return true;
             }
-            if((this.getCoordY() >= posY-3*Pelota.BH/4)&&(this.getCoordY() <= posY+Ladrillo.BlqHeight-Pelota.BH/4)){
-                if(rebote){
-                    this.setMovX(-this.getMovX());
-                    if(ladrillo.getLifes() > 0){
-                        ladrillo.setLifes(ladrillo.getLifes()-1);
-                    }
-                    if(ladrillo.getLifes() == 0){
-                        Juego.puntuacion += ladrillo.getPoints();
-                    }
-
-                    // Reproducir el sonido de rebote
+        } else if (colisionCompleta(posX, posY, ladrillo)) {
+            if (this.isDown()) {
+                if (colisionInferior(posY, ladrillo)) {
+                    this.setDown(false);
+                    invertirMovimientoY();
+                    reducirVidaLadrillo(ladrillo);
                     playBounceSound();
-
                     return true;
                 }
-            }else if(((this.getCoordX()+Pelota.BW) >= posX)&&(this.getCoordX() <= posX+Ladrillo.BlqWidth)){
-                if(this.isDown()){
-                    if (((this.getCoordY()+Pelota.BH) >= posY)&&(this.getCoordY() < (posY+Ladrillo.BlqHeight))){
-                        this.setDown(false);
-                        this.setMovY(-this.getMovY());
-                        if(ladrillo.getLifes() > 0){
-                            ladrillo.setLifes(ladrillo.getLifes()-1);
-                        }
-                        if(ladrillo.getLifes() == 0){
-                            Juego.puntuacion += ladrillo.getPoints();
-                        }
-
-                        // Reproducir el sonido de rebote
-                        playBounceSound();
-
-                        return true;
-                    }
-                }else{
-                    if ((this.getCoordY() <= (posY+Ladrillo.BlqHeight))&&((this.getCoordY()+Pelota.BH) > posY)){
-                        this.setDown(true);
-                        this.setMovY(-this.getMovY());
-                        if(ladrillo.getLifes() > 0){
-                            ladrillo.setLifes(ladrillo.getLifes()-1);
-                        }
-                        if(ladrillo.getLifes() == 0){
-                            Juego.puntuacion += ladrillo.getPoints();
-                        }
-
-                        // Reproducir el sonido de rebote
-                        playBounceSound();
-
-                        return true;
-                    }
+            } else {
+                if (colisionSuperior(posY, ladrillo)) {
+                    this.setDown(true);
+                    invertirMovimientoY();
+                    reducirVidaLadrillo(ladrillo);
+                    playBounceSound();
+                    return true;
                 }
             }
-            return false;
+        }
+        return false;
+    }
+
+    private boolean colisionHorizontal(int posX, Ladrillo ladrillo) {
+        return (this.getCoordX() + Pelota.BW > posX - 3 && this.getCoordX() + Pelota.BW <= posX + 3 && this.getMovX() > 0) ||
+                (this.getCoordX() >= posX + Ladrillo.BlqWidth - 3 && this.getCoordX() < posX + Ladrillo.BlqWidth + 3 && this.getMovX() < 0);
+    }
+
+    private boolean colisionVertical(int posY, Ladrillo ladrillo) {
+        return this.getCoordY() >= posY - 3 * Pelota.BH / 4 && this.getCoordY() <= posY + Ladrillo.BlqHeight - Pelota.BH / 4;
+    }
+
+    private boolean colisionCompleta(int posX, int posY, Ladrillo ladrillo) {
+        return (this.getCoordX() + Pelota.BW >= posX && this.getCoordX() <= posX + Ladrillo.BlqWidth) &&
+                ((this.getCoordY() + Pelota.BH >= posY && this.getCoordY() < posY + Ladrillo.BlqHeight) ||
+                        (this.getCoordY() <= posY + Ladrillo.BlqHeight && this.getCoordY() + Pelota.BH > posY));
+    }
+
+    private boolean colisionInferior(int posY, Ladrillo ladrillo) {
+        return this.getCoordY() + Pelota.BH >= posY && this.getCoordY() < posY + Ladrillo.BlqHeight;
+    }
+
+    private boolean colisionSuperior(int posY, Ladrillo ladrillo) {
+        return this.getCoordY() <= posY + Ladrillo.BlqHeight && this.getCoordY() + Pelota.BH > posY;
+    }
+
+    private void reducirVidaLadrillo(Ladrillo ladrillo) {
+        if (ladrillo.getLifes() > 0) {
+            ladrillo.setLifes(ladrillo.getLifes() - 1);
+        }
+        if (ladrillo.getLifes() == 0) {
+            Juego.puntuacion += ladrillo.getPoints();
         }
     }
 }
