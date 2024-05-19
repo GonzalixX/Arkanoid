@@ -424,7 +424,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         usuario.niveles[level] = true;
         actualizarUsuario();
         serializarUsuarios(usuarios, archivo);
-        this.setImage("/assets/imagenes/imagen_victoria.jpeg.png");
+        this.setImage("../assets/imagenes/imagen_victoria.jpeg");
         gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 0, null);
 
         gr.setColor(WHITE);
