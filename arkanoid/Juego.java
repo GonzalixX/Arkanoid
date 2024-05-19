@@ -503,7 +503,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                     break;
                 }
             } else {
-                if (!manejarPausa()) return 0;
+                if (!manejarPausa()) break;
             }
         }
 
