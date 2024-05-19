@@ -226,8 +226,8 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                 if (esFinDelNivel()) {
                     System.out.println("Fin del nivel");
                     guardarTiempoNivel();
-                    prepararSiguienteNivel();
                     detenerMusica();
+                    prepararSiguienteNivel();
                     break;
                 }
             } else {
@@ -371,8 +371,12 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     }
 
     private void pintarPelotas(Graphics gr) {
-        for (Pelota pel : pelotas) {
-            pel.paint(gr);
+        try {
+            for (Pelota pel : pelotas) {
+                pel.paint(gr);
+            }
+        } catch (Exception e) {
+
         }
     }
 
@@ -683,6 +687,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             restaurarMovimientoPelotas();
             return true;
         } else {
+            detenerMusica();
             seleccionarNivel.setVisible(true);
             frame.dispose();
             return false;
