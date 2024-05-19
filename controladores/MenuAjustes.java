@@ -16,16 +16,17 @@ import static assets.constantes.*;
 public class MenuAjustes extends JFrame implements ActionListener, ChangeListener {
 
 
-    private Usuario usuario;
-    private VistaOpciones vista;
     private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../assets/imagenes/save.png"));
-    private JSlider sliderDificultad;
-    private ModeloAjustes modeloAjustes;
     private final Image saveImg = icon1.getImage();
     private final ImageIcon saveIcon = new ImageIcon(saveImg.getScaledInstance(20, 20, 100));
+    private Usuario usuario;
+    private VistaOpciones vista;
+    private JSlider sliderDificultad;
+    private ModeloAjustes modeloAjustes;
     private JButton atras, NoDaltonico, Protanopia, Deuteranopia, Tritanopia, guardar;
 
     private JPanel contenedor;
+
     public void iniciarControlador(ModeloAjustes modeloAjustes, Usuario u) {
 
         setLayout(null);
@@ -167,7 +168,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         }
     }
 
-    public void botonGrandeNo () {
+    public void botonGrandeNo() {
         NoDaltonico.setBorder(BorderFactory.createLineBorder(Color.white, 2));
         Protanopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
         Deuteranopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
@@ -175,7 +176,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
     }
 
-    public void botonGrandeProtanopia () {
+    public void botonGrandeProtanopia() {
         NoDaltonico.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
         Protanopia.setBorder(BorderFactory.createLineBorder(Color.white, 2));
         Deuteranopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
@@ -183,7 +184,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
     }
 
-    public void botonGrandeDeuteranopia () {
+    public void botonGrandeDeuteranopia() {
         NoDaltonico.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
         Deuteranopia.setBorder(BorderFactory.createLineBorder(Color.white, 2));
         Protanopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
@@ -191,7 +192,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
     }
 
-    public void botonGrandeTritanopia () {
+    public void botonGrandeTritanopia() {
         NoDaltonico.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
         Tritanopia.setBorder(BorderFactory.createLineBorder(Color.white, 2));
         Deuteranopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));

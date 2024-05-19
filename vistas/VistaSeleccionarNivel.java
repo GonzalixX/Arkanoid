@@ -13,13 +13,13 @@ import java.awt.*;
 import java.util.Observer;
 
 public class VistaSeleccionarNivel extends JPanel implements Observer {
+    private final Font letra = new Font("Tahome", Font.BOLD, 16);
+    private final SeleccionarNivel controlador;
+    private final ModeloAjustes modeloAjustes;
     private JLabel imagen;
     // private final JLabel imagen2;
     private JLabel texto;
     private JLabel label;
-    private final Font letra = new Font("Tahome", Font.BOLD, 16);
-    private final SeleccionarNivel controlador;
-    private final ModeloAjustes modeloAjustes;
 
     public VistaSeleccionarNivel(SeleccionarNivel controlador, ModeloAjustes modeloAjustes) {
         setLayout(null);

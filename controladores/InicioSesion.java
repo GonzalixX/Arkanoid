@@ -14,14 +14,14 @@ import static assets.constantes.*;
 
 public class InicioSesion extends JFrame implements ActionListener {
 
+    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../assets/imagenes/arrow_enter.png"));
+    private final Image enterImg = icon13.getImage();
+    private final ImageIcon enterIcon = new ImageIcon(enterImg.getScaledInstance(20, 20, 100));
     private JButton iniciar, salir;
     private JTextField introNombre;
     private VistaIniciarSesion vista;
     private ModeloInicio modeloInicio;
     private Usuario usuario;
-    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../assets/imagenes/arrow_enter.png"));
-    private final Image enterImg = icon13.getImage();
-    private final ImageIcon enterIcon = new ImageIcon(enterImg.getScaledInstance(20, 20, 100));
 
     public void iniciarControlador(ModeloInicio modeloInicio) {
 
@@ -54,10 +54,10 @@ public class InicioSesion extends JFrame implements ActionListener {
             if (!cheUserName(nombre)) {
                 JOptionPane.showMessageDialog(null, "El nombre de usuario no puede estar vacío", "Error", JOptionPane.ERROR_MESSAGE);
             } else {
-            usuario = new Usuario(nombre);
-            MenuBienvenida controlador = new MenuBienvenida(usuario);
-            controlador.iniciarControlador(new ModeloAjustes("No", 3));
-            this.dispose();
+                usuario = new Usuario(nombre);
+                MenuBienvenida controlador = new MenuBienvenida(usuario);
+                controlador.iniciarControlador(new ModeloAjustes("No", 3));
+                this.dispose();
                 setVisible(false);
             }
 
@@ -65,7 +65,7 @@ public class InicioSesion extends JFrame implements ActionListener {
         if (e.getSource() == salir) {
             System.exit(0);
         }
-        }
+    }
 
 
     public void addButton() {

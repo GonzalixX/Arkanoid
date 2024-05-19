@@ -1,14 +1,11 @@
 package JuegoMVC;
 
-import JuegoMVC.ModeloJuego;
-import JuegoMVC.VistaJuego;
-
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 public class ControladorJuego implements KeyListener {
-    private ModeloJuego model;
-    private VistaJuego view;
+    private final ModeloJuego model;
+    private final VistaJuego view;
 
     public ControladorJuego(ModeloJuego model, VistaJuego view) {
         this.model = model;

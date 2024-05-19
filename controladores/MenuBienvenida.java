@@ -24,34 +24,69 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
 
     private final String nombre = "/Sonidos/mInicio.aiff";
-    private VistaInicio vista;
-    private ModeloAjustes modeloAjustes;
-    private ModeloRanking modeloRanking;
-    JLabel welcome, uName;
     private final ModeloInicio modeloInicio;
-    private Usuario usuario;
-    private ArrayList<Usuario> usuarios = new ArrayList<>();
     private final String archivo = "Usuarios.dat";
-    private JButton jugar, opciones, ranking, salir, cambiarUsuario;
-    private JPanel contenedor;
     // crear los iconos para los botones
     private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../assets/imagenes/trofeo.png"));
     private final Image trofeoImg = icon1.getImage();
     private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(20, 20, 100));
-
     private final ImageIcon icon2 = new ImageIcon(getClass().getResource("../assets/imagenes/ajustes.png"));
     private final Image ajustesImg = icon2.getImage();
     private final ImageIcon ajustesIcon = new ImageIcon(ajustesImg.getScaledInstance(20, 20, 100));
-
     private final ImageIcon icon3 = new ImageIcon(getClass().getResource("../assets/imagenes/powerOff.png"));
     private final Image poweroffImg = icon3.getImage();
     private final ImageIcon poweroffIcon = new ImageIcon(poweroffImg.getScaledInstance(20, 20, 100));
+    JLabel welcome, uName;
     Color DARK_BLUE = new Color(0, 0, 50);
+    private VistaInicio vista;
+    private ModeloAjustes modeloAjustes;
+    private ModeloRanking modeloRanking;
+    private Usuario usuario;
+    private ArrayList<Usuario> usuarios = new ArrayList<>();
+    private JButton jugar, opciones, ranking, salir, cambiarUsuario;
+    private JPanel contenedor;
 
     public MenuBienvenida(Usuario usuario) {
         this.usuario = usuario;
         usuarios.add(usuario);
         this.modeloInicio = new ModeloInicio();
+    }
+
+    private static void serializarUsuarios(ArrayList<Usuario> usuarios, String archivo) {
+        try {
+            if (!archivoNoEstaVacio(archivo)) {
+                File file = new File(archivo);
+                file.createNewFile();
+            }
+            FileOutputStream fos = new FileOutputStream(archivo);
+            ObjectOutputStream oos = new ObjectOutputStream(fos);
+            oos.writeObject(usuarios);
+            oos.close();
+            fos.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Método para deserializar un archivo a un ArrayList de Usuarios
+    private static ArrayList<Usuario> deserializarUsuarios(String archivo) {
+        ArrayList<Usuario> usuarios = null;
+        try {
+            FileInputStream fis = new FileInputStream(archivo);
+            ObjectInputStream ois = new ObjectInputStream(fis);
+            usuarios = (ArrayList<Usuario>) ois.readObject();
+            ois.close();
+            fis.close();
+        } catch (IOException | ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+        return usuarios;
+    }
+
+    // Método para verificar si un archivo existe y no está vacío
+    private static boolean archivoNoEstaVacio(String archivo) {
+        File file = new File(archivo);
+        return file.exists() && file.length() > 0;
     }
 
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
@@ -159,7 +194,6 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         vista.add(contenedor);
     }
 
-
     @Override
     public void actionPerformed(ActionEvent e) {
 
@@ -200,7 +234,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
     }
 
-    private void buscarUsuario(){
+    private void buscarUsuario() {
 
         boolean usuarioEncontrado = false;
         for (Usuario user : usuarios) {
@@ -210,43 +244,9 @@ public class MenuBienvenida extends JFrame implements ActionListener {
                 break;
             }
         }
-        if(!usuarioEncontrado){usuarios.add(usuario);}
-    }
-
-    private static void serializarUsuarios(ArrayList<Usuario> usuarios, String archivo) {
-        try {
-            if (!archivoNoEstaVacio(archivo)) {
-                File file = new File(archivo);
-                file.createNewFile();
-            }
-            FileOutputStream fos = new FileOutputStream(archivo);
-            ObjectOutputStream oos = new ObjectOutputStream(fos);
-            oos.writeObject(usuarios);
-            oos.close();
-            fos.close();
-        } catch (IOException e) {
-            e.printStackTrace();
+        if (!usuarioEncontrado) {
+            usuarios.add(usuario);
         }
-    }
-
-    // Método para deserializar un archivo a un ArrayList de Usuarios
-    private static ArrayList<Usuario> deserializarUsuarios(String archivo) {
-        ArrayList<Usuario> usuarios = null;
-        try {
-            FileInputStream fis = new FileInputStream(archivo);
-            ObjectInputStream ois = new ObjectInputStream(fis);
-            usuarios = (ArrayList<Usuario>) ois.readObject();
-            ois.close();
-            fis.close();
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
-        }
-        return usuarios;
-    }
-    // Método para verificar si un archivo existe y no está vacío
-    private static boolean archivoNoEstaVacio(String archivo) {
-        File file = new File(archivo);
-        return file.exists() && file.length() > 0;
     }
 
     public void cycleColors() {

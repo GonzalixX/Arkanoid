@@ -10,12 +10,12 @@ import java.util.Observer;
 
 public class VistaIniciarSesion extends JPanel implements Observer {
 
-    private JLabel texto, imagen, back;
-    private ImageIcon icon;
     private final InicioSesion controlador;
     private final ModeloInicio modeloInicio;
     private final Font letra = new Font("Tahome", Font.BOLD, 32);
     private final int i = 0;
+    private JLabel texto, imagen, back;
+    private ImageIcon icon;
 
     public VistaIniciarSesion(InicioSesion controlador, ModeloInicio modeloInicio) {
 

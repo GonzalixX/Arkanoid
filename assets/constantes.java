@@ -121,6 +121,7 @@ public final class constantes {
             {-1, -1, -1, -1, -1, -1, -1, -1, 2},
             {2, 2, 2, 2, 2, 2, 2, 2, 2}
     };
+
     private constantes() {
         throw new IllegalStateException("Utility class");
     }

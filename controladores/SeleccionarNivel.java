@@ -27,13 +27,8 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     private static final int y_COMIENZA_TERCERA_FILA = 500;
 
     private static final int NUMERO_NIVELES = 9;
-
-    private VistaSeleccionarNivel vista;
     private final MenuJugar menuJugar;
-    private boolean controlSonido;
     private final ImageIcon icon = new ImageIcon(getClass().getResource("../assets/imagenes/candado.png"));
-    private JMenuBar menu;
-    private JMenu atras;
     private final Image lockImg = icon.getImage();
     private final ImageIcon lockIcon = new ImageIcon(lockImg.getScaledInstance(20, 20, 100));
     private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../assets/imagenes/atras.png"));
@@ -41,12 +36,16 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     private final ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
     private final Usuario usuario;
     private final ArrayList<Usuario> usuarios;
+    private VistaSeleccionarNivel vista;
+    private boolean controlSonido;
+    private JMenuBar menu;
+    private JMenu atras;
     private JButton n1, n2, n3, n4, n5, n6, n7, n8, n9, volver;
     private JPanel contenedor;
     // private JMenuItem volver;
     private ModeloAjustes modeloAjustes;
 
-    public SeleccionarNivel(Usuario usuario, ArrayList<Usuario> usuarios, MenuJugar menuJugar){
+    public SeleccionarNivel(Usuario usuario, ArrayList<Usuario> usuarios, MenuJugar menuJugar) {
         this.usuario = usuario;
         this.usuarios = usuarios;
         this.menuJugar = menuJugar;
@@ -254,7 +253,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n3) {
-            Juego juego = new Juego(usuario,usuarios);
+            Juego juego = new Juego(usuario, usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(3);
             Thread hiloJuego = new Thread(juego);
@@ -263,7 +262,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
 
         if (e.getSource() == n4) {
-            Juego juego = new Juego(usuario,usuarios);
+            Juego juego = new Juego(usuario, usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(4);
             Thread hiloJuego = new Thread(juego);
@@ -271,7 +270,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n5) {
-            Juego juego = new Juego(usuario,usuarios);
+            Juego juego = new Juego(usuario, usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(5);
             Thread hiloJuego = new Thread(juego);
@@ -279,7 +278,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n6) {
-            Juego juego = new Juego(usuario,usuarios);
+            Juego juego = new Juego(usuario, usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(6);
             Thread hiloJuego = new Thread(juego);
@@ -287,7 +286,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n7) {
-            Juego juego = new Juego(usuario,usuarios);
+            Juego juego = new Juego(usuario, usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(7);
             Thread hiloJuego = new Thread(juego);
@@ -295,7 +294,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n8) {
-            Juego juego = new Juego(usuario,usuarios);
+            Juego juego = new Juego(usuario, usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(8);
             Thread hiloJuego = new Thread(juego);
@@ -303,7 +302,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
 
         if (e.getSource() == n9) {
-            Juego juego = new Juego(usuario,usuarios);
+            Juego juego = new Juego(usuario, usuarios);
             juego.setModelo(modeloAjustes);
             juego.setLevel(9);
             Thread hiloJuego = new Thread(juego);

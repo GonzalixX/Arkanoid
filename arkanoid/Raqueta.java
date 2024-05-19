@@ -54,14 +54,17 @@ public class Raqueta {
         return this.racketX;
     }
 
-    public int getCoordY() {
-        return this.racketY;
-    }
-
     public void setCoordX(int coordX) {
         this.racketX = coordX;
     }
 
+    public int getCoordY() {
+        return this.racketY;
+    }
+
+    public void setCoordY(int coordY) {
+        this.racketY = coordY;
+    }
 
     public double getDesplazamiento() {
         return DESPL;
@@ -79,11 +82,6 @@ public class Raqueta {
         double centroX = racketX + (RACKET_W / 2);
         double centroY = racketY + (RACKET_H / 2);
         return new double[]{centroX, centroY};
-    }
-
-
-    public void setCoordY(int coordY) {
-        this.racketY = coordY;
     }
 
     public void ampliar() {

@@ -9,13 +9,13 @@ import java.util.Observer;
 
 public class VistaMenuJugar extends JPanel implements Observer {
 
+    private final Font letra = new Font("Tahome", Font.BOLD, 16);
+    private final MenuJugar controlador;
+    private final ModeloAjustes modeloAjustes;
     private JLabel imagen;
     private JLabel titulo;
     //private final JLabel imagen2;
     private JLabel texto;
-    private final Font letra = new Font("Tahome", Font.BOLD, 16);
-    private final MenuJugar controlador;
-    private final ModeloAjustes modeloAjustes;
 
 
     public VistaMenuJugar(MenuJugar controlador, ModeloAjustes modeloAjustes) {

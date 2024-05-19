@@ -41,6 +41,16 @@ public class VistaRanking extends JPanel implements Observer {
 
     }
 
+    // Método para ordenar los usuarios por edad de mayor a menor
+    private static void ordenarPorPuntos(ArrayList<Usuario> usuarios) {
+        usuarios.sort(new Comparator<Usuario>() {
+            @Override
+            public int compare(Usuario usuario1, Usuario usuario2) {
+                return Integer.compare(usuario2.getPuntuacion(), usuario1.getPuntuacion());
+            }
+        });
+    }
+
     public void setImages() {
         imagen = new JLabel(trofeoIcon);
         imagen.setBounds(100, 30, 200, 200);
@@ -65,9 +75,9 @@ public class VistaRanking extends JPanel implements Observer {
         ArrayList<Usuario> top10 = new ArrayList<>(usuarios.subList(0, Math.min(usuarios.size(), 10)));
 
         // Iterar sobre los usuarios y crear un JLabel para cada uno
-        int i =0;
+        int i = 0;
         for (Usuario user : top10) {
-            JLabel nombreLabel = new JLabel((i+1) +". " +user.getNombre() + " : " + user.getPuntuacion() + " puntos");
+            JLabel nombreLabel = new JLabel((i + 1) + ". " + user.getNombre() + " : " + user.getPuntuacion() + " puntos");
             // Agregar los JLabels al JPanel
             nombreLabel.setBounds(x_COMIENZA_CONTENIDO, (y_COMIENZA_CONTENIDO + 40 + (i * 30)), 250, 30);
             nombreLabel.setFont(letra);
@@ -77,20 +87,9 @@ public class VistaRanking extends JPanel implements Observer {
         }
     }
 
-
     @Override
     public void update(java.util.Observable o, Object arg) {
 
-    }
-
-    // Método para ordenar los usuarios por edad de mayor a menor
-    private static void ordenarPorPuntos(ArrayList<Usuario> usuarios) {
-        usuarios.sort(new Comparator<Usuario>() {
-            @Override
-            public int compare(Usuario usuario1, Usuario usuario2) {
-                return Integer.compare(usuario2.getPuntuacion(), usuario1.getPuntuacion());
-            }
-        });
     }
 }
 
