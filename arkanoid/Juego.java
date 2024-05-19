@@ -116,7 +116,8 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private final Usuario usuario;
     private ArrayList<Usuario> usuarios = new ArrayList<>();
     private final String archivo = "Usuarios.dat";
-    public Juego(Usuario usuario, ArrayList<Usuario> usuarios){
+
+    public Juego(Usuario usuario, ArrayList<Usuario> usuarios) {
         this.usuario = usuario;
         this.usuarios = usuarios;
 
@@ -137,6 +138,14 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             Image dimg = img.getScaledInstance(Pelota.BW, Pelota.BH, Image.SCALE_SMOOTH);
             this.fondoVidas = dimg;
         }
+        frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing (WindowEvent e){
+                detenerMusica(); // Call the method that stops the music
+                e.getWindow().dispose();
+            }
+        });
+
         iniciarJuego();
     }
 
@@ -157,7 +166,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     public void setModelo(modelos.ModeloAjustes modeloAjustes) {
         this.modeloAjustes = modeloAjustes;
     }
-
 
 
     public void iniciarJuego() {
@@ -222,9 +230,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     }
 
 
-
-
-
     public void crearFicheros() throws IOException {
         String[] directorios = {"sonidos"};
         String[][] archivos = {
@@ -262,11 +267,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             }
         }
     }
-
-
-
-
-
 
 
     @SuppressWarnings("deprecation")
@@ -442,10 +442,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     }
 
 
-
-
-
-
     private Clip clipMusica;
 
     // Método para reproducir música
@@ -471,9 +467,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             clipMusica.close(); // Cerrar el clip para liberar recursos
         }
     }
-
-
-
 
 
     public int playGame() throws IOException {
