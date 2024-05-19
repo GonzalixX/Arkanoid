@@ -19,7 +19,7 @@ public class Reductor extends Premio {
 
     public void redimensionarImagen() {
         // Cargar la imagen original
-        Image imagenOriginal = new ImageIcon(this.getClass().getResource("/imagenes/reducir.png")).getImage();
+        Image imagenOriginal = new ImageIcon(this.getClass().getResource("/assets/imagenes/reducir.png")).getImage();
         // Dimensiones deseadas para la imagen redimensionada
         int nuevoAncho = 40;
         int nuevoAlto = 20;

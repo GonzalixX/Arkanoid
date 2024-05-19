@@ -31,7 +31,7 @@ public class InicioSesion extends JFrame implements ActionListener {
         this.modeloInicio = modeloInicio;
 
         vista = new VistaIniciarSesion(this, modeloInicio);
-
+        usuario = null;
         addLoginPanel();
         addButton();
 

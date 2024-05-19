@@ -18,7 +18,7 @@ public class Expansor extends Premio {
 
     public void redimensionarImagen() {
         // Cargar la imagen original
-        Image imagenOriginal = new ImageIcon(this.getClass().getResource("/imagenes/expandir.png")).getImage();
+        Image imagenOriginal = new ImageIcon(this.getClass().getResource("/assets/imagenes/expandir.png")).getImage();
         // Dimensiones deseadas para la imagen redimensionada
         int nuevoAncho = 40;
         int nuevoAlto = 20;

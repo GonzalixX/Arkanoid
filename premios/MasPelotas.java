@@ -11,12 +11,12 @@ public class MasPelotas extends Premio {
 
     public MasPelotas(int posx, int posy) {
         super(posx, posy, BW, BH);
-        setFondo(new ImageIcon(this.getClass().getResource("/imagenes/bola_trans.png")).getImage());
+        setFondo(new ImageIcon(this.getClass().getResource("/assets/imagenes/bola_trans.png")).getImage());
     }
 
     public void pinta(Graphics gr) {
         gr.setColor(Color.GREEN);
-        gr.fillOval((int) getPosX(), (int) getPosY(), BW - 1, BH - 1);
+        gr.fillOval(getPosX(), getPosY(), BW - 1, BH - 1);
         super.pinta(gr);
     }
 }

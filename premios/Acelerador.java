@@ -18,7 +18,7 @@ public class Acelerador extends Premio {
 
     public void redimensionarImagen() {
         // Cargar la imagen original
-        Image imagenOriginal = new ImageIcon(this.getClass().getResource("/imagenes/acelerar.png")).getImage();
+        Image imagenOriginal = new ImageIcon(this.getClass().getResource("/assets/imagenes/acelerar.png")).getImage();
         // Dimensiones deseadas para la imagen redimensionada
         int nuevoAncho = 40;
         int nuevoAlto = 20;

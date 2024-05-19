@@ -18,7 +18,7 @@ public class Freno extends Premio {
 
     public void redimensionarImagen() {
         // Cargar la imagen original
-        Image imagenOriginal = new ImageIcon(this.getClass().getResource("/imagenes/frenar.png")).getImage();
+        Image imagenOriginal = new ImageIcon(this.getClass().getResource("/assets/imagenes/frenar.png")).getImage();
         // Dimensiones deseadas para la imagen redimensionada
         int nuevoAncho = 40;
         int nuevoAlto = 20;
