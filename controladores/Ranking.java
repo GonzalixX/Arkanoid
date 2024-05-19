@@ -10,17 +10,14 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+import static assets.constantes.*;
+
 public class Ranking extends JFrame implements ActionListener {
-    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../assets/imagenes/atras.png"));
-    private final Image atrasImg = icon13.getImage();
-    private final ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
+
     private final Usuario usuario;
     private final ArrayList<Usuario> usuarios;
     private VistaRanking vista;
     private JButton atras;
-    private JMenuBar menu;
-    private JMenu atras2;
-    private JMenuItem volver;
     private ModeloAjustes modeloAjustes;
 
     public Ranking(Usuario usuario, ArrayList<Usuario> usuarios) {
@@ -62,12 +59,11 @@ public class Ranking extends JFrame implements ActionListener {
 
     public void inicializarBoton() {
         atras = new JButton("MENÚ PRINCIPAL");
-        atras.setBounds(115, 600, 170, 30);
-        //opciones.setFont(modeloAjustes.getLetra());
-        atras.setForeground(Color.white);
-        atras.setBackground(Color.red);
+        atras.setBounds(x_BOTON_SALIR, y_BOTON_SALIR, ANCHO_BOTON_SALIR, ALTO_BOTON_GRANDE);
+        atras.setForeground(WHITE);
+        atras.setBackground(RED);
         atras.addActionListener(this);
-        atras.setBorder(BorderFactory.createLineBorder(Color.white));
+        atras.setBorder(BorderFactory.createLineBorder(WHITE));
         atras.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(atras);
     }

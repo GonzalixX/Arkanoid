@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Observer;
 
+import static assets.constantes.*;
+
 public class VistaRanking extends JPanel implements Observer {
     private final Font letra2 = new Font("Arial", Font.BOLD, 32);
     private final Font letra = new Font("Arial", Font.BOLD, 16);
@@ -19,11 +21,12 @@ public class VistaRanking extends JPanel implements Observer {
     private final ArrayList<Usuario> usuarios;
     private final int y_COMIENZA_CONTENIDO = 240;
     private final int x_COMIENZA_CONTENIDO = 80;
+
     private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../assets/imagenes/trofeo.png"));
     private final Image trofeoImg = icon1.getImage();
     private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(200, 200, 100));
-    private JLabel imagen;
 
+    private JLabel imagen;
 
     public VistaRanking(Ranking controlador, ModeloAjustes modeloAjustes, ArrayList<Usuario> usuarios) {
         setLayout(null);
@@ -36,12 +39,16 @@ public class VistaRanking extends JPanel implements Observer {
 
         Color DARK_BLUE = new Color(0, 0, 50);
         setBackground(DARK_BLUE);
-        setSize(410, 675);
+        setSize(ANCHO, ALTO);
         setVisible(true);
 
     }
 
-    // Método para ordenar los usuarios por edad de mayor a menor
+    /**
+     * Método que ordena los usuarios por puntuación
+     *
+     * @param usuarios ArrayList de usuarios
+     */
     private static void ordenarPorPuntos(ArrayList<Usuario> usuarios) {
         usuarios.sort(new Comparator<Usuario>() {
             @Override
@@ -53,14 +60,13 @@ public class VistaRanking extends JPanel implements Observer {
 
     public void setImages() {
         imagen = new JLabel(trofeoIcon);
-        imagen.setBounds(100, 30, 200, 200);
-        // back = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/fondo_login2.jpg")));
-        // back.setBounds(0, 0, 410, 675);
-        // back.add(imagen);
-        //add(back);
+        imagen.setBounds(x_EMPIEZA_LOGO_GRANDE, y_EMPIEZA_LOGO_GRANDE, ANCHO_LOGO_GRANDE, ALTO_LOGO_GRANDE);
         add(imagen);
     }
 
+    /**
+     * Método que añade las puntuaciones al panel
+     */
     public void aniadirEtiquetas() {
 
         JLabel tituloRanking = new JLabel("RANKING");

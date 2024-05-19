@@ -8,13 +8,13 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 
+import static assets.constantes.*;
+
 public class Ladrillo {
+
     public static int BlqWidth;
-
     public static int BlqHeight;
-
     public static int posYinicial = 50;
-
     public static int Immortales = 0;
     private final ModeloAjustes modeloAjustes;
     private int posX;
@@ -24,7 +24,6 @@ public class Ladrillo {
     private Image fondo = null;
     private int premio = 0;
 
-
     public Ladrillo(int posX, int posY, int life, int anchoVentana, int altoVentana, ModeloAjustes modeloAjustes) {
         Ladrillo.BlqWidth = anchoVentana * 30 / 277;
         Ladrillo.BlqHeight = altoVentana * 15 / 450;
@@ -33,14 +32,13 @@ public class Ladrillo {
         this.setLifes(life);
         this.modeloAjustes = modeloAjustes;
 
-//this.fondo = new ImageIcon(this.getClass().getResource("/assets.imagenes/ladrillo.png")).getImage();  ya no nos hace falta
         BufferedImage img = null;
         //con esto conseguiremos reescalar la imagen, se utiliza un código similar al usado en los fondos
         try {
             InputStream imgStream = getClass().getResourceAsStream("/assets/imagenes/ladrillo.png");
             img = ImageIO.read(imgStream);
         } catch (IOException e) {
-            //podemos poner una excepción, da igual
+            e.printStackTrace();
         }
         if (img != null) {
             Image dimg = img.getScaledInstance(Ladrillo.BlqWidth, Ladrillo.BlqHeight, Image.SCALE_SMOOTH);
@@ -94,31 +92,31 @@ public class Ladrillo {
         if (this.getLifes() != 0) {
             switch (this.getLifes()) {
                 case -1:
-                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.BLACK, modeloAjustes.getModoDaltonico()));
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(BLACK, modeloAjustes.getModoDaltonico()));
                     break;
                 case 1:
-                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.GREEN, modeloAjustes.getModoDaltonico()));
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(GREEN, modeloAjustes.getModoDaltonico()));
                     break;
                 case 2:
-                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.YELLOW, modeloAjustes.getModoDaltonico()));
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(YELLOW, modeloAjustes.getModoDaltonico()));
                     break;
                 case 3:
-                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.CYAN, modeloAjustes.getModoDaltonico()));
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(CYAN, modeloAjustes.getModoDaltonico()));
                     break;
                 case 4:
-                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.ORANGE, modeloAjustes.getModoDaltonico()));
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(ORANGE, modeloAjustes.getModoDaltonico()));
                     break;
                 case 5:
-                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.MAGENTA, modeloAjustes.getModoDaltonico()));
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(MAGENTA, modeloAjustes.getModoDaltonico()));
                     break;
                 case 6:
-                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.PINK, modeloAjustes.getModoDaltonico()));
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(PINK, modeloAjustes.getModoDaltonico()));
                     break;
                 case 7:
-                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.WHITE, modeloAjustes.getModoDaltonico()));
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(WHITE, modeloAjustes.getModoDaltonico()));
                     break;
                 case 8:
-                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.RED, modeloAjustes.getModoDaltonico()));
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(RED, modeloAjustes.getModoDaltonico()));
                     break;
                 default:
                     break;

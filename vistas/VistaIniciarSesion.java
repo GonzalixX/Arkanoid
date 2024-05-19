@@ -4,18 +4,16 @@ import controladores.InicioSesion;
 import modelos.ModeloInicio;
 
 import javax.swing.*;
-import java.awt.*;
 import java.util.Observable;
 import java.util.Observer;
+
+import static assets.constantes.*;
 
 public class VistaIniciarSesion extends JPanel implements Observer {
 
     private final InicioSesion controlador;
     private final ModeloInicio modeloInicio;
-    private final Font letra = new Font("Tahome", Font.BOLD, 32);
-    private final int i = 0;
-    private JLabel texto, imagen, back;
-    private ImageIcon icon;
+    private JLabel imagen, back;
 
     public VistaIniciarSesion(InicioSesion controlador, ModeloInicio modeloInicio) {
 
@@ -23,8 +21,7 @@ public class VistaIniciarSesion extends JPanel implements Observer {
         this.controlador = controlador;
         this.modeloInicio = modeloInicio;
 
-
-        setSize(410, 675);
+        setSize(ANCHO, ALTO);
         setVisible(true);
         setImages();
 
@@ -32,15 +29,16 @@ public class VistaIniciarSesion extends JPanel implements Observer {
 
     @Override
     public void update(Observable o, Object arg) {
-
     }
 
-
+    /**
+     * Método que añade las imágenes a la vista
+     */
     public void setImages() {
         imagen = new JLabel(new ImageIcon(getClass().getResource("../assets/imagenes/bloockcrusher_sinFondo.png")));
-        imagen.setBounds(0, 30, 400, 246);
+        imagen.setBounds(x_EMPIEZA_IMAGEN, y_EMPIEZA_IMAGEN, ANCHO_LOGO, ALTO_LOGO);
         back = new JLabel(new ImageIcon(getClass().getResource("../assets/imagenes/fondo_login2.jpg")));
-        back.setBounds(0, 0, 410, 675);
+        back.setBounds(0, 0, ANCHO, ALTO);
         back.add(imagen);
         add(back);
     }

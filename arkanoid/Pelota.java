@@ -13,17 +13,15 @@ import java.io.InputStream;
 
 public class Pelota {
 
-    //--------------- Valores constantes ---------------
-
     /**
      * La anchura de la pelota
      */
-    public static int BW = 15;
+    public static int ANCHO_PELOTA = 15;
 
     /**
      * La altura de la pelota
      */
-    public static int BH = 15;
+    public static int ALTO_PELOTA = 15;
 
     //--------------- Atributos ---------------
     private final ModeloAjustes modeloAjustes;
@@ -50,8 +48,8 @@ public class Pelota {
     private Clip bounceSound;
 
     public Pelota(double posX, double posY, int anchoVentana, int altoVentana, ModeloAjustes modeloAjustes) {
-        Pelota.BW = 10 + anchoVentana * 5 / 300;
-        Pelota.BH = Pelota.BW;
+        Pelota.ANCHO_PELOTA = 10 + anchoVentana * 5 / 300;
+        Pelota.ALTO_PELOTA = Pelota.ANCHO_PELOTA;
         this.bx = posX;
         this.by = posY;
         this.bdx = 0;
@@ -61,7 +59,7 @@ public class Pelota {
             InputStream imgStream = getClass().getResourceAsStream("/assets/imagenes/bola_trans.png");
             BufferedImage img = ImageIO.read(imgStream);
             if (img != null) {
-                Image dimg = img.getScaledInstance(BW, BH, Image.SCALE_SMOOTH);
+                Image dimg = img.getScaledInstance(ANCHO_PELOTA, ALTO_PELOTA, Image.SCALE_SMOOTH);
                 this.fondo = dimg;
             }
         } catch (IOException e) {
@@ -140,10 +138,10 @@ public class Pelota {
     public void move(int width, int height) throws IOException {
         this.bx += this.bdx;
         this.by += this.bdy;
-        if ((this.bx + BW > width && this.bdx > 0) || (this.bx < 0 && this.bdx < 0)) {
+        if ((this.bx + ANCHO_PELOTA > width && this.bdx > 0) || (this.bx < 0 && this.bdx < 0)) {
             this.bdx = -this.bdx;
         }
-        if (this.by + BH >= height || this.by <= 30) {
+        if (this.by + ALTO_PELOTA >= height || this.by <= 30) {
             this.bdy = -this.bdy;
         }
         if (this.by <= 30) {
@@ -153,7 +151,7 @@ public class Pelota {
 
     public void paint(Graphics gr) {
         gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.RED, modeloAjustes.getModoDaltonico()));
-        gr.fillOval((int) this.getCoordX(), (int) this.getCoordY(), BW - 1, BH - 1);
+        gr.fillOval((int) this.getCoordX(), (int) this.getCoordY(), ANCHO_PELOTA - 1, ALTO_PELOTA - 1);
         gr.drawImage(fondo, (int) this.getCoordX(), (int) this.getCoordY(), null);
     }
 
@@ -169,7 +167,7 @@ public class Pelota {
     }
 
     private void ajustarMovimientoRaqueta(int posX, int width) {
-        double pelotaCentroX = this.getCoordX() + Pelota.BW / 2;
+        double pelotaCentroX = this.getCoordX() + Pelota.ANCHO_PELOTA / 2;
 
         if (dentroDeRango(pelotaCentroX, posX + 2 * width / 5, posX + 3 * width / 5)) {
             ajustarMovX(defaultBdx / 4);
@@ -237,26 +235,26 @@ public class Pelota {
     }
 
     private boolean colisionHorizontal(int posX, Ladrillo ladrillo) {
-        return (this.getCoordX() + Pelota.BW > posX - 3 && this.getCoordX() + Pelota.BW <= posX + 3 && this.getMovX() > 0) ||
+        return (this.getCoordX() + Pelota.ANCHO_PELOTA > posX - 3 && this.getCoordX() + Pelota.ANCHO_PELOTA <= posX + 3 && this.getMovX() > 0) ||
                 (this.getCoordX() >= posX + Ladrillo.BlqWidth - 3 && this.getCoordX() < posX + Ladrillo.BlqWidth + 3 && this.getMovX() < 0);
     }
 
     private boolean colisionVertical(int posY, Ladrillo ladrillo) {
-        return this.getCoordY() >= posY - 3 * Pelota.BH / 4 && this.getCoordY() <= posY + Ladrillo.BlqHeight - Pelota.BH / 4;
+        return this.getCoordY() >= posY - 3 * Pelota.ALTO_PELOTA / 4 && this.getCoordY() <= posY + Ladrillo.BlqHeight - Pelota.ALTO_PELOTA / 4;
     }
 
     private boolean colisionCompleta(int posX, int posY, Ladrillo ladrillo) {
-        return (this.getCoordX() + Pelota.BW >= posX && this.getCoordX() <= posX + Ladrillo.BlqWidth) &&
-                ((this.getCoordY() + Pelota.BH >= posY && this.getCoordY() < posY + Ladrillo.BlqHeight) ||
-                        (this.getCoordY() <= posY + Ladrillo.BlqHeight && this.getCoordY() + Pelota.BH > posY));
+        return (this.getCoordX() + Pelota.ANCHO_PELOTA >= posX && this.getCoordX() <= posX + Ladrillo.BlqWidth) &&
+                ((this.getCoordY() + Pelota.ALTO_PELOTA >= posY && this.getCoordY() < posY + Ladrillo.BlqHeight) ||
+                        (this.getCoordY() <= posY + Ladrillo.BlqHeight && this.getCoordY() + Pelota.ALTO_PELOTA > posY));
     }
 
     private boolean colisionInferior(int posY, Ladrillo ladrillo) {
-        return this.getCoordY() + Pelota.BH >= posY && this.getCoordY() < posY + Ladrillo.BlqHeight;
+        return this.getCoordY() + Pelota.ALTO_PELOTA >= posY && this.getCoordY() < posY + Ladrillo.BlqHeight;
     }
 
     private boolean colisionSuperior(int posY, Ladrillo ladrillo) {
-        return this.getCoordY() <= posY + Ladrillo.BlqHeight && this.getCoordY() + Pelota.BH > posY;
+        return this.getCoordY() <= posY + Ladrillo.BlqHeight && this.getCoordY() + Pelota.ALTO_PELOTA > posY;
     }
 
     private void reducirVidaLadrillo(Ladrillo ladrillo) {

@@ -4,20 +4,62 @@ import java.awt.*;
 
 public final class constantes {
 
+    // TITULO DEL JUEGO
+    public static final String TITULO = "BloockBraker";
     // CONSTANTES DE LA PANTALLA
     public static final int ANCHO = 410;
-
-    // DEFINIMOS TODAS LAS CONSTANTES QUE VAMOS A USAR EN EL JUEGO
     public static final int ALTO = 675;
+    // PANTALLAS JUEGO
     public static final int x_EMPIEZA_CONTENIDO = 80;
     public static final int x_EMPIEZA_SEGUNDA_COLUMNA = 210;
     // CONSTANTES DE LOS BOTONES
     public static final int ANCHO_BOTON_GRANDE = 240;
     public static final int ALTO_BOTON_GRANDE = 30;
     public static final int longitud_BOTON_AJUSTES = 110;
-    public static final Color DARK_BLUE = new Color(0, 0, 50);
-
+    public static final int ANCHO_BOTON_SALIR = 170;
+    public static final int x_BOTON_SALIR = 115;
+    public static final int y_BOTON_SALIR = 600;
+    public static final int SIZE_BOTON_NIVEL = 50;
+    // CONTANSTES DE LAS IMAGENES
+    public static final int ANCHO_LOGO = 400;
+    public static final int ALTO_LOGO = 246;
+    public static final int x_EMPIEZA_IMAGEN = 0;
+    public static final int y_EMPIEZA_IMAGEN = 30;
+    // CONSTANTES DE LOS LOGOS GRANDES
+    public static final int ANCHO_LOGO_GRANDE = 200;
+    public static final int ALTO_LOGO_GRANDE = 200;
+    public static final int x_EMPIEZA_LOGO_GRANDE = 100;
+    public static final int y_EMPIEZA_LOGO_GRANDE = 30;
     // COLORES
+    public static final Color DARK_BLUE = new Color(0, 0, 50);
+    public static final Color WHITE = new Color(255, 255, 255);
+    public static final Color BLACK = new Color(0, 0, 0);
+    public static final Color RED = new Color(255, 0, 0);
+    public static final Color GREEN = new Color(34, 253, 45);
+    public static final Color YELLOW = new Color(255, 255, 0);
+    public static final Color BLUE_SETTINGS = new Color(4, 57, 143);
+    public static final Color PINK = new Color(248, 91, 161);
+    public static final Color BLUE = new Color(53, 198, 254);
+    public static final Color ORANGE = new Color(2540, 153, 0);
+    public static final Color CYAN = new Color(0, 255, 255);
+    public static final Color MAGENTA = new Color(255, 0, 255);
+    // PELOTA
+    public static final int ANCHO_PELOTA = 15;
+    public static final int ALTO_PELOTA = 15;
+    // ICONOS PEQUÑOS
+    public static final int ANCHO_ICONO_PEQUENO = 30;
+    public static final int ALTO_ICONO_PEQUENO = 30;
+    // DATOS PARA EL FILTRO DE DALTONISMO
+    public static final double[][] PROTANOPIA_MATRIX = {
+            {0.567, 0.433, 0.000},
+            {0.558, 0.442, 0.000},
+            {0.000, 0.242, 0.758}
+    };
+    public static final double[][] DEUTERANOPIA_MATRIX = {
+            {0.625, 0.375, 0.000},
+            {0.700, 0.300, 0.000},
+            {0.000, 0.300, 0.700}
+    };
     // NIVELES
     public static final int[][] nivel1 = {
             {0, 1, 1, 1, 1, 1, 1, 1, 0},
@@ -121,6 +163,14 @@ public final class constantes {
             {-1, -1, -1, -1, -1, -1, -1, -1, 2},
             {2, 2, 2, 2, 2, 2, 2, 2, 2}
     };
+    public static final double[][] TRITANOPIA_MATRIX = {
+            {0.950, 0.050, 0.000},
+            {0.000, 0.433, 0.567},
+            {0.000, 0.475, 0.525}
+    };
+    // POTENCIADORES
+    public static int ANCHO_PREMIO = 20;
+    public static int ALTO_PREMIO = 10;
 
     private constantes() {
         throw new IllegalStateException("Utility class");

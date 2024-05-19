@@ -3,20 +3,27 @@ package premios;
 import javax.swing.*;
 import java.awt.*;
 
+import static assets.constantes.*;
+
 public class MasPelotas extends Premio {
 
-    public static final int BW = 15;
-
-    public static final int BH = 15;
 
     public MasPelotas(int posx, int posy) {
-        super(posx, posy, BW, BH);
+        super(posx, posy, ANCHO_PELOTA, ALTO_PELOTA);
         setFondo(new ImageIcon(this.getClass().getResource("/assets/imagenes/bola_trans.png")).getImage());
     }
 
+    public static int getAncho() {
+        return ANCHO_PELOTA;
+    }
+
+    public static int getAlto() {
+        return ALTO_PELOTA;
+    }
+
     public void pinta(Graphics gr) {
-        gr.setColor(Color.GREEN);
-        gr.fillOval(getPosX(), getPosY(), BW - 1, BH - 1);
+        gr.setColor(GREEN);
+        gr.fillOval(getPosX(), getPosY(), ANCHO_PELOTA - 1, ALTO_PELOTA - 1);
         super.pinta(gr);
     }
 }

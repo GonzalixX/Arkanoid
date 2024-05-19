@@ -31,8 +31,8 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
         setLayout(null);
         setTitle("Bloockcrusher");
-        this.usuario = u;
 
+        this.usuario = u;
         this.modeloAjustes = modeloAjustes;
 
         vista = new VistaOpciones(this, modeloAjustes);
@@ -56,19 +56,19 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         contenedor.setBackground(DARK_BLUE);
 
         atras = new JButton("MENÚ PRINCIPAL");
-        atras.setBounds(115, 600, 170, 30);
-        atras.setForeground(Color.white);
-        atras.setBackground(Color.red);
+        atras.setBounds(x_BOTON_SALIR, y_BOTON_SALIR, ANCHO_BOTON_SALIR, ALTO_BOTON_GRANDE);
+        atras.setForeground(WHITE);
+        atras.setBackground(RED);
         atras.addActionListener(this);
-        atras.setBorder(BorderFactory.createLineBorder(Color.white));
+        atras.setBorder(BorderFactory.createLineBorder(WHITE));
         atras.setCursor(new Cursor(Cursor.HAND_CURSOR));
         contenedor.add(atras);
 
         NoDaltonico = new JButton("No");
         NoDaltonico.setBounds(x_EMPIEZA_CONTENIDO, 315, longitud_BOTON_AJUSTES, ALTO_BOTON_GRANDE);
         NoDaltonico.setFont(new Font("Tahome", Font.BOLD, 12));
-        NoDaltonico.setForeground(Color.white);
-        NoDaltonico.setBackground(Color.decode("#04398f"));
+        NoDaltonico.setForeground(WHITE);
+        NoDaltonico.setBackground(BLUE_SETTINGS);
         NoDaltonico.addActionListener(this);
         NoDaltonico.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(NoDaltonico);
@@ -76,8 +76,8 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         Protanopia = new JButton("Protanopia");
         Protanopia.setBounds(x_EMPIEZA_SEGUNDA_COLUMNA, 315, longitud_BOTON_AJUSTES, ALTO_BOTON_GRANDE);
         Protanopia.setFont(new Font("Tahome", Font.BOLD, 12));
-        Protanopia.setForeground(Color.white);
-        Protanopia.setBackground(Color.decode("#04398f"));
+        Protanopia.setForeground(WHITE);
+        Protanopia.setBackground(BLUE_SETTINGS);
         Protanopia.addActionListener(this);
         Protanopia.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(Protanopia);
@@ -85,8 +85,8 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         Deuteranopia = new JButton("Deuteranopia");
         Deuteranopia.setBounds(x_EMPIEZA_CONTENIDO, 350, longitud_BOTON_AJUSTES, ALTO_BOTON_GRANDE);
         Deuteranopia.setFont(new Font("Tahome", Font.BOLD, 12));
-        Deuteranopia.setForeground(Color.white);
-        Deuteranopia.setBackground(Color.decode("#04398f"));
+        Deuteranopia.setForeground(WHITE);
+        Deuteranopia.setBackground(BLUE_SETTINGS);
         Deuteranopia.addActionListener(this);
         Deuteranopia.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(Deuteranopia);
@@ -94,8 +94,8 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         Tritanopia = new JButton("Tritanopia");
         Tritanopia.setBounds(x_EMPIEZA_SEGUNDA_COLUMNA, 350, longitud_BOTON_AJUSTES, ALTO_BOTON_GRANDE);
         Tritanopia.setFont(new Font("Tahome", Font.BOLD, 12));
-        Tritanopia.setForeground(Color.white);
-        Tritanopia.setBackground(Color.decode("#04398f"));
+        Tritanopia.setForeground(WHITE);
+        Tritanopia.setBackground(BLUE_SETTINGS);
         Tritanopia.addActionListener(this);
         Tritanopia.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(Tritanopia);
@@ -111,9 +111,9 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
         guardar = new JButton(saveIcon);
         guardar.setBounds(290, 600, 30, ALTO_BOTON_GRANDE);
-        guardar.setBackground(Color.decode("#F85BA1"));
+        guardar.setBackground(PINK);
         guardar.addActionListener(this);
-        guardar.setBorder(BorderFactory.createLineBorder(Color.white));
+        guardar.setBorder(BorderFactory.createLineBorder(WHITE));
         guardar.setCursor(new Cursor(Cursor.HAND_CURSOR));
         contenedor.add(guardar);
         vista.add(contenedor);
@@ -169,7 +169,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
     }
 
     public void botonGrandeNo() {
-        NoDaltonico.setBorder(BorderFactory.createLineBorder(Color.white, 2));
+        NoDaltonico.setBorder(BorderFactory.createLineBorder(WHITE, 2));
         Protanopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
         Deuteranopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
         Tritanopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
@@ -178,7 +178,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
     public void botonGrandeProtanopia() {
         NoDaltonico.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
-        Protanopia.setBorder(BorderFactory.createLineBorder(Color.white, 2));
+        Protanopia.setBorder(BorderFactory.createLineBorder(WHITE, 2));
         Deuteranopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
         Tritanopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
 
@@ -186,7 +186,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
     public void botonGrandeDeuteranopia() {
         NoDaltonico.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
-        Deuteranopia.setBorder(BorderFactory.createLineBorder(Color.white, 2));
+        Deuteranopia.setBorder(BorderFactory.createLineBorder(WHITE, 2));
         Protanopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
         Tritanopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
 
@@ -194,7 +194,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
     public void botonGrandeTritanopia() {
         NoDaltonico.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
-        Tritanopia.setBorder(BorderFactory.createLineBorder(Color.white, 2));
+        Tritanopia.setBorder(BorderFactory.createLineBorder(WHITE, 2));
         Deuteranopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
         Protanopia.setBorder(BorderFactory.createLineBorder(DARK_BLUE));
 

@@ -4,18 +4,23 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
+import static assets.constantes.ALTO_PREMIO;
+import static assets.constantes.ANCHO_PREMIO;
+
 public class Acelerador extends Premio {
 
-    public static final int PW = 20;
-
-    public static final int PH = 10;
-
     public Acelerador(int posx, int posy) {
-        super(posx, posy, PW, PH);
-        //setFondo(new ImageIcon(this.getClass().getResource("/assets.imagenes/acelerar.png")).getImage());
+        super(posx, posy, ANCHO_PREMIO, ALTO_PREMIO);
         redimensionarImagen();
     }
 
+    public static int getAncho() {
+        return ANCHO_PREMIO;
+    }
+
+    /**
+     * Redimensiona la imagen del premio
+     */
     public void redimensionarImagen() {
         // Cargar la imagen original
         Image imagenOriginal = new ImageIcon(this.getClass().getResource("/assets/imagenes/acelerar.png")).getImage();
@@ -31,5 +36,9 @@ public class Acelerador extends Premio {
         // Establecer la imagen redimensionada como fondo del premio
         setFondo(imagenRedimensionada);
 
+    }
+
+    public int getAlto() {
+        return ALTO_PREMIO;
     }
 }

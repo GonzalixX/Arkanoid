@@ -4,18 +4,27 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
+import static assets.constantes.ALTO_PREMIO;
+import static assets.constantes.ANCHO_PREMIO;
+
 public class Freno extends Premio {
 
-    public static final int PW = 20;
-
-    public static final int PH = 10;
-
     public Freno(int posx, int posy) {
-        super(posx, posy, PW, PH);
-        //setFondo(new ImageIcon(this.getClass().getResource("/assets.imagenes/frenar.png")).getImage());
+        super(posx, posy, ANCHO_PREMIO, ALTO_PREMIO);
         redimensionarImagen();
     }
 
+    public static int getAncho() {
+        return ANCHO_PREMIO;
+    }
+
+    public static int getAlto() {
+        return ALTO_PREMIO;
+    }
+
+    /**
+     * Redimensiona la imagen del premio
+     */
     public void redimensionarImagen() {
         // Cargar la imagen original
         Image imagenOriginal = new ImageIcon(this.getClass().getResource("/assets/imagenes/frenar.png")).getImage();

@@ -3,24 +3,20 @@ package arkanoid;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-public class FiltroModoDaltonico {
-    // Matrices de transformación https://gist.github.com/Lokno/df7c3bfdc9ad32558bb7
-    private static final double[][] PROTANOPIA_MATRIX = {
-            {0.567, 0.433, 0.000},
-            {0.558, 0.442, 0.000},
-            {0.000, 0.242, 0.758}
-    };
-    private static final double[][] DEUTERANOPIA_MATRIX = {
-            {0.625, 0.375, 0.000},
-            {0.700, 0.300, 0.000},
-            {0.000, 0.300, 0.700}
-    };
-    private static final double[][] TRITANOPIA_MATRIX = {
-            {0.950, 0.050, 0.000},
-            {0.000, 0.433, 0.567},
-            {0.000, 0.475, 0.525}
-    };
+import static assets.constantes.*;
 
+/**
+ * Clase que aplica un filtro de daltonismo a una imagen.
+ */
+public class FiltroModoDaltonico {
+
+    /**
+     * Aplica un filtro de daltonismo a un color.
+     *
+     * @param color         Color original
+     * @param modoDaltonico Modo de daltonismo a aplicar
+     * @return Color modificado
+     */
     public static Color aplicarModoDaltonico(Color color, String modoDaltonico) {
         switch (modoDaltonico) {
             case "No":
@@ -36,6 +32,13 @@ public class FiltroModoDaltonico {
         }
     }
 
+    /**
+     * Aplica una transformación de color a un color utilizando una matriz de transformación.
+     *
+     * @param color  Color original
+     * @param matrix Matriz de transformación
+     * @return Color modificado
+     */
     private static Color aplicarTransformacion(Color color, double[][] matrix) {
         // Obtener los componentes RGB del color original
         int r = color.getRed();
@@ -55,6 +58,13 @@ public class FiltroModoDaltonico {
         return new Color(newR, newG, newB);
     }
 
+    /**
+     * Aplica un filtro de daltonismo a una imagen.
+     *
+     * @param image         Imagen original
+     * @param modoDaltonico Modo de daltonismo a aplicar
+     * @return Imagen modificada
+     */
     public static BufferedImage aplicarModoDaltonico(BufferedImage image, String modoDaltonico) {
         int width = image.getWidth();
         int height = image.getHeight();

@@ -8,7 +8,6 @@ package controladores;
 import arkanoid.Usuario;
 import modelos.ModeloAjustes;
 import modelos.ModeloInicio;
-import modelos.ModeloRanking;
 import vistas.VistaInicio;
 
 import javax.swing.*;
@@ -22,25 +21,19 @@ import static assets.constantes.*;
 
 public class MenuBienvenida extends JFrame implements ActionListener {
 
-
-    private final String nombre = "/Sonidos/mInicio.aiff";
     private final ModeloInicio modeloInicio;
     private final String archivo = "Usuarios.dat";
-    // crear los iconos para los botones
+
     private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../assets/imagenes/trofeo.png"));
     private final Image trofeoImg = icon1.getImage();
     private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(20, 20, 100));
     private final ImageIcon icon2 = new ImageIcon(getClass().getResource("../assets/imagenes/ajustes.png"));
     private final Image ajustesImg = icon2.getImage();
     private final ImageIcon ajustesIcon = new ImageIcon(ajustesImg.getScaledInstance(20, 20, 100));
-    private final ImageIcon icon3 = new ImageIcon(getClass().getResource("../assets/imagenes/powerOff.png"));
-    private final Image poweroffImg = icon3.getImage();
-    private final ImageIcon poweroffIcon = new ImageIcon(poweroffImg.getScaledInstance(20, 20, 100));
     JLabel welcome, uName;
-    Color DARK_BLUE = new Color(0, 0, 50);
+
     private VistaInicio vista;
     private ModeloAjustes modeloAjustes;
-    private ModeloRanking modeloRanking;
     private Usuario usuario;
     private ArrayList<Usuario> usuarios = new ArrayList<>();
     private JButton jugar, opciones, ranking, salir, cambiarUsuario;
@@ -137,57 +130,51 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
         contenedor = new JPanel();
         contenedor.setLayout(null);
-        contenedor.setBounds(0, 0, 410, 675);
-        // contenedor.setOpaque(false);
         contenedor.setBackground(DARK_BLUE);
         contenedor.setVisible(true);
 
         jugar = new JButton("JUGAR");
         jugar.setBounds(x_EMPIEZA_CONTENIDO, 400, ANCHO_BOTON_GRANDE, ALTO_BOTON_GRANDE * 4);
-        //jugar.setFont(modeloAjustes.getLetra());
-        jugar.setForeground(Color.black);
-        jugar.setBackground(Color.decode("#22FD2D"));
+        jugar.setForeground(BLACK);
+        jugar.setBackground(GREEN);
         jugar.setFont(new Font("Arial", Font.BOLD, 30));
         jugar.addActionListener(this);
-        jugar.setBorder(BorderFactory.createLineBorder(Color.white));
+        jugar.setBorder(BorderFactory.createLineBorder(WHITE));
         jugar.setCursor(new Cursor(Cursor.HAND_CURSOR));
         contenedor.add(jugar);
 
         ranking = new JButton(trofeoIcon);
-        ranking.setBounds(x_EMPIEZA_CONTENIDO, 600, 30, 30);
-        ranking.setBackground(Color.decode("#F85BA1"));
+        ranking.setBounds(x_EMPIEZA_CONTENIDO, 600, ANCHO_ICONO_PEQUENO, ALTO_ICONO_PEQUENO);
+        ranking.setBackground(PINK);
         ranking.addActionListener(this);
-        ranking.setBorder(BorderFactory.createLineBorder(Color.white));
+        ranking.setBorder(BorderFactory.createLineBorder(WHITE));
         ranking.setCursor(new Cursor(Cursor.HAND_CURSOR));
         contenedor.add(ranking);
 
         opciones = new JButton(ajustesIcon);
-        opciones.setBounds(290, 600, 30, 30);
-        //opciones.setFont(modeloAjustes.getLetra());
-        opciones.setBackground(Color.decode("#F85BA1"));
+        opciones.setBounds(290, 600, ANCHO_ICONO_PEQUENO, ALTO_ICONO_PEQUENO);
+        opciones.setBackground(PINK);
         opciones.addActionListener(this);
-        opciones.setBorder(BorderFactory.createLineBorder(Color.white));
+        opciones.setBorder(BorderFactory.createLineBorder(WHITE));
         opciones.setCursor(new Cursor(Cursor.HAND_CURSOR));
         contenedor.add(opciones);
 
         salir = new JButton("SALIR");
-        salir.setBounds(115, 600, 170, 30);
-        //opciones.setFont(modeloAjustes.getLetra());
-        salir.setForeground(Color.white);
-        salir.setBackground(Color.red);
+        salir.setBounds(x_BOTON_SALIR, y_BOTON_SALIR, ANCHO_BOTON_SALIR, ALTO_BOTON_GRANDE);
+        salir.setForeground(WHITE);
+        salir.setBackground(RED);
         salir.addActionListener(this);
-        salir.setBorder(BorderFactory.createLineBorder(Color.white));
+        salir.setBorder(BorderFactory.createLineBorder(WHITE));
         salir.setCursor(new Cursor(Cursor.HAND_CURSOR));
         contenedor.add(salir);
 
         cambiarUsuario = new JButton("CAMBIAR USUARIO");
-        cambiarUsuario.setBounds(x_EMPIEZA_CONTENIDO, 565, 240, 30);
-        //opciones.setFont(modeloAjustes.getLetra());
-        cambiarUsuario.setForeground(Color.black);
-        cambiarUsuario.setBackground(Color.decode("#35C6FE"));
+        cambiarUsuario.setBounds(x_EMPIEZA_CONTENIDO, 565, ANCHO_BOTON_GRANDE, ALTO_BOTON_GRANDE);
+        cambiarUsuario.setForeground(BLACK);
+        cambiarUsuario.setBackground(BLUE);
         cambiarUsuario.setFont(new Font("Arial", Font.BOLD, 14));
         cambiarUsuario.addActionListener(this);
-        cambiarUsuario.setBorder(BorderFactory.createLineBorder(Color.white));
+        cambiarUsuario.setBorder(BorderFactory.createLineBorder(WHITE));
         cambiarUsuario.setCursor(new Cursor(Cursor.HAND_CURSOR));
         contenedor.add(cambiarUsuario);
 
@@ -234,6 +221,9 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
     }
 
+    /**
+     * Método para buscar un usuario en la lista de usuarios
+     */
     private void buscarUsuario() {
 
         boolean usuarioEncontrado = false;
@@ -247,10 +237,6 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         if (!usuarioEncontrado) {
             usuarios.add(usuario);
         }
-    }
-
-    public void cycleColors() {
-
     }
 
 }
