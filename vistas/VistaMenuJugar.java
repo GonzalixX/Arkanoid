@@ -7,15 +7,15 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.Observer;
 
-/**
- * @author Celia
- */
 public class VistaMenuJugar extends JPanel implements Observer {
 
-    private JLabel imagen, titulo, imagen2, texto;
-    private Font letra = new Font("Tahome", Font.BOLD, 16);
-    private MenuJugar controlador;
-    private ModeloAjustes modeloAjustes;
+    private JLabel imagen;
+    private JLabel titulo;
+    //private final JLabel imagen2;
+    private JLabel texto;
+    private final Font letra = new Font("Tahome", Font.BOLD, 16);
+    private final MenuJugar controlador;
+    private final ModeloAjustes modeloAjustes;
 
 
     public VistaMenuJugar(MenuJugar controlador, ModeloAjustes modeloAjustes) {
@@ -23,26 +23,30 @@ public class VistaMenuJugar extends JPanel implements Observer {
         this.controlador = controlador;
         this.modeloAjustes = modeloAjustes;
 
-        imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
+        // imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
 
 
-        anadirImagen();
+        setImages();
         aniadirEtiquetas();
 
-        cambiarModo();
+        //cambiarModo();
 
 
-        setSize(700, 740);
+        setSize(410, 675);
         setVisible(true);
 
     }
 
-    public void anadirImagen() {
-        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher.png")));
-        imagen.setBounds(171, 60, 357, 246);
+    public void setImages() {
+        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher_sinFondo.png")));
+        imagen.setBounds(0, 30, 400, 246);
+        // back = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/fondo_login2.jpg")));
+        // back.setBounds(0, 0, 410, 675);
+        // back.add(imagen);
+        //add(back);
         add(imagen);
-
     }
+
 
     public void aniadirEtiquetas() {
         /*texto = new JLabel(modeloAjustes.getTexto()[22]);
@@ -68,39 +72,40 @@ public class VistaMenuJugar extends JPanel implements Observer {
 
     }
 
+    /*
     public void cambiarModo() {
         if (modeloAjustes.getModo()) {
             setBackground(Color.white);
         } else {
             setBackground(Color.darkGray);
         }
-    }
+     */
 
     @Override
     public void update(java.util.Observable o, Object arg) {
 
     }
-
-    public void mover() {
-        int i = 0;
-        while (i < 6) {
-            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
-            try {
-                // Wait for 0.5 second.
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-            }
-            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
-            try {
-                // Wait for 0.5 second.
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-            }
-            i++;
-        }
-        this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
-
-    }
+//
+//    public void mover() {
+//        int i = 0;
+//        while (i < 6) {
+//            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
+//            try {
+//                // Wait for 0.5 second.
+//                Thread.sleep(500);
+//            } catch (InterruptedException ex) {
+//            }
+//            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
+//            try {
+//                // Wait for 0.5 second.
+//                Thread.sleep(500);
+//            } catch (InterruptedException ex) {
+//            }
+//            i++;
+//        }
+//        this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
+//
+//    }
 }
 
 

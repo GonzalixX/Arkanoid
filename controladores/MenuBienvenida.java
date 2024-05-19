@@ -7,10 +7,10 @@ package controladores;
 
 import arkanoid.Usuario;
 import modelos.ModeloAjustes;
+import modelos.ModeloInicio;
 import modelos.ModeloRanking;
 import vistas.VistaInicio;
 
-import javax.sound.sampled.Clip;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -18,23 +18,38 @@ import java.awt.event.ActionListener;
 import java.io.*;
 import java.util.ArrayList;
 
-/**
- * @author Celia
- */
 public class MenuBienvenida extends JFrame implements ActionListener {
 
-    private String nombre = "/Sonidos/mInicio.aiff";
+    private static final int x_COMIENZA_COMPONENTE = 80;
+    private final String nombre = "/Sonidos/mInicio.aiff";
     private VistaInicio vista;
     private ModeloAjustes modeloAjustes;
     private ModeloRanking modeloRanking;
-    private JButton jugar, tutorial, opciones, ranking;
+    JLabel welcome, uName;
+    private final ModeloInicio modeloInicio;
     private Usuario usuario;
     private ArrayList<Usuario> usuarios = new ArrayList<>();
-    private String archivo = "Usuarios.dat";
+    private final String archivo = "Usuarios.dat";
+    private JButton jugar, opciones, ranking, salir, cambiarUsuario;
+    private JPanel contenedor;
+    // crear los iconos para los botones
+    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/trofeo.png"));
+    private final Image trofeoImg = icon1.getImage();
+    private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(20, 20, 100));
 
+    private final ImageIcon icon2 = new ImageIcon(getClass().getResource("../Imagenes/ajustes.png"));
+    private final Image ajustesImg = icon2.getImage();
+    private final ImageIcon ajustesIcon = new ImageIcon(ajustesImg.getScaledInstance(20, 20, 100));
+
+    private final ImageIcon icon3 = new ImageIcon(getClass().getResource("../Imagenes/powerOff.png"));
+    private final Image poweroffImg = icon3.getImage();
+    private final ImageIcon poweroffIcon = new ImageIcon(poweroffImg.getScaledInstance(20, 20, 100));
+    Color DARK_BLUE = new Color(0, 0, 50);
 
     public MenuBienvenida(Usuario usuario) {
         this.usuario = usuario;
+        usuarios.add(usuario);
+        this.modeloInicio = new ModeloInicio();
     }
 
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
@@ -46,17 +61,18 @@ public class MenuBienvenida extends JFrame implements ActionListener {
             usuarios = deserializarUsuarios(archivo);
         }
 
+        //serializarUsuarios(usuarios, archivo);
+
         this.modeloAjustes = modeloAjustes;
-
-        modeloAjustes.playmusica(nombre);
-
 
         vista = new VistaInicio(this, modeloAjustes);
 
-        iniciarBotones();
 
         add(vista);
-        modeloAjustes.addObserver(vista);
+        //modeloAjustes.addObserver(vista);
+
+        loadWelcomeMessage();
+        iniciarBotones();
 
 
         setSize(vista.getSize());
@@ -67,48 +83,78 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
     }
 
+    public void loadWelcomeMessage() {
+        welcome = new JLabel("Bienvenido,");
+        uName = new JLabel(usuario.getNombre());
+        welcome.setBounds(x_COMIENZA_COMPONENTE, 280, 240, 60);
+        uName.setBounds(x_COMIENZA_COMPONENTE, 310, 240, 60);
+        welcome.setFont(new Font("Arial", Font.BOLD, 30));
+        welcome.setForeground(Color.white);
+        uName.setForeground(Color.yellow);
+        uName.setFont(new Font("Arial", Font.BOLD, 30));
+        vista.add(welcome);
+        vista.add(uName);
+    }
+
     public void iniciarBotones() {
 
-        jugar = new JButton(modeloAjustes.getTexto()[0]);
-        jugar.setBounds(230, 300, 240, 60);
-        jugar.setFont(modeloAjustes.getLetra());
-        jugar.setForeground(Color.white);
-        jugar.setBackground(Color.decode("#04398f"));
+        contenedor = new JPanel();
+        contenedor.setLayout(null);
+        contenedor.setBounds(0, 0, 410, 675);
+        // contenedor.setOpaque(false);
+        contenedor.setBackground(DARK_BLUE);
+        contenedor.setVisible(true);
+
+        jugar = new JButton("JUGAR");
+        jugar.setBounds(x_COMIENZA_COMPONENTE, 400, 240, 120);
+        //jugar.setFont(modeloAjustes.getLetra());
+        jugar.setForeground(Color.black);
+        jugar.setBackground(Color.decode("#22FD2D"));
+        jugar.setFont(new Font("Arial", Font.BOLD, 30));
         jugar.addActionListener(this);
-        jugar.setBorder(BorderFactory.createLineBorder(Color.black));
+        jugar.setBorder(BorderFactory.createLineBorder(Color.white));
         jugar.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(jugar);
+        contenedor.add(jugar);
 
-        tutorial = new JButton(modeloAjustes.getTexto()[1]);
-        tutorial.setBounds(230, 400, 240, 60);
-        tutorial.setFont(modeloAjustes.getLetra());
-        tutorial.setForeground(Color.white);
-        tutorial.setBackground(Color.decode("#04398f"));
-        tutorial.addActionListener(this);
-        tutorial.setBorder(BorderFactory.createLineBorder(Color.black));
-        tutorial.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(tutorial);
-
-        opciones = new JButton(modeloAjustes.getTexto()[2]);
-        opciones.setBounds(230, 500, 240, 60);
-        opciones.setFont(modeloAjustes.getLetra());
-        opciones.setForeground(Color.white);
-        opciones.setBackground(Color.decode("#04398f"));
-        opciones.addActionListener(this);
-        opciones.setBorder(BorderFactory.createLineBorder(Color.black));
-        opciones.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(opciones);
-
-        ranking = new JButton("RANKING");
-        ranking.setBounds(230, 600, 240, 60);
-        ranking.setFont(modeloAjustes.getLetra());
-        ranking.setForeground(Color.white);
-        ranking.setBackground(Color.decode("#04398f"));
+        ranking = new JButton(trofeoIcon);
+        ranking.setBounds(x_COMIENZA_COMPONENTE, 600, 30, 30);
+        ranking.setBackground(Color.decode("#F85BA1"));
         ranking.addActionListener(this);
-        ranking.setBorder(BorderFactory.createLineBorder(Color.black));
+        ranking.setBorder(BorderFactory.createLineBorder(Color.white));
         ranking.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(ranking);
+        contenedor.add(ranking);
 
+        opciones = new JButton(ajustesIcon);
+        opciones.setBounds(290, 600, 30, 30);
+        //opciones.setFont(modeloAjustes.getLetra());
+        opciones.setBackground(Color.decode("#F85BA1"));
+        opciones.addActionListener(this);
+        opciones.setBorder(BorderFactory.createLineBorder(Color.white));
+        opciones.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(opciones);
+
+        salir = new JButton("SALIR");
+        salir.setBounds(115, 600, 170, 30);
+        //opciones.setFont(modeloAjustes.getLetra());
+        salir.setForeground(Color.white);
+        salir.setBackground(Color.red);
+        salir.addActionListener(this);
+        salir.setBorder(BorderFactory.createLineBorder(Color.white));
+        salir.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(salir);
+
+        cambiarUsuario = new JButton("CAMBIAR USUARIO");
+        cambiarUsuario.setBounds(x_COMIENZA_COMPONENTE, 565, 240, 30);
+        //opciones.setFont(modeloAjustes.getLetra());
+        cambiarUsuario.setForeground(Color.black);
+        cambiarUsuario.setBackground(Color.decode("#35C6FE"));
+        cambiarUsuario.setFont(new Font("Arial", Font.BOLD, 14));
+        cambiarUsuario.addActionListener(this);
+        cambiarUsuario.setBorder(BorderFactory.createLineBorder(Color.white));
+        cambiarUsuario.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(cambiarUsuario);
+
+        vista.add(contenedor);
     }
 
 
@@ -116,14 +162,8 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == jugar) {
-
-            //Usuario Manuel = new Usuario("Manuel");
-            //Manuel.niveles= new boolean[]{true, true, false, false, false, false, false, false, false};
-
-            //usuarios.add(Manuel);
-            //serializarUsuarios(usuarios,archivo);
             buscarUsuario();
-            MenuJugar menuJugar = new MenuJugar(usuario, usuarios);
+            MenuJugar menuJugar = new MenuJugar(usuario, usuarios, this);
             menuJugar.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);
@@ -131,15 +171,8 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
         if (e.getSource() == opciones) {
 
-            MenuAjustes opcion = new MenuAjustes();
-            opcion.iniciarControlador(modeloAjustes);
-            this.dispose();
-            setVisible(false);
-        }
-        if (e.getSource() == tutorial) {
-
-            MenuTutorial tutorial = new MenuTutorial();
-            tutorial.iniciarControlador(modeloAjustes);
+            MenuAjustes opciones = new MenuAjustes();
+            opciones.iniciarControlador(modeloAjustes, usuario);
             this.dispose();
             setVisible(false);
         }
@@ -147,6 +180,17 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
             Ranking ranking1 = new Ranking(usuario, usuarios);
             ranking1.iniciarControlador(modeloAjustes);
+            this.dispose();
+            setVisible(false);
+        }
+
+        if (e.getSource() == salir) {
+            System.exit(0);
+        }
+
+        if (e.getSource() == cambiarUsuario) {
+            InicioSesion inicioSesion = new InicioSesion();
+            inicioSesion.iniciarControlador(modeloInicio);
             this.dispose();
             setVisible(false);
         }
@@ -169,6 +213,10 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
     private static void serializarUsuarios(ArrayList<Usuario> usuarios, String archivo) {
         try {
+            if (!archivoNoEstaVacio(archivo)) {
+                File file = new File(archivo);
+                file.createNewFile();
+            }
             FileOutputStream fos = new FileOutputStream(archivo);
             ObjectOutputStream oos = new ObjectOutputStream(fos);
             oos.writeObject(usuarios);
@@ -197,6 +245,10 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     private static boolean archivoNoEstaVacio(String archivo) {
         File file = new File(archivo);
         return file.exists() && file.length() > 0;
+    }
+
+    public void cycleColors() {
+
     }
 
 }

@@ -1,6 +1,5 @@
 package controladores;
 
-import arkanoid.Juego;
 import arkanoid.Usuario;
 import modelos.ModeloAjustes;
 import vistas.VistaMenuJugar;
@@ -11,25 +10,40 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-/**
- * @author Celia
- */
 public class MenuJugar extends JFrame implements ActionListener {
     private VistaMenuJugar vista;
-    private JButton jugar, juego1, juego2, atras2;
+    private final MenuBienvenida bienvenida; //Para que no se creen nuevas instancias
+    private static final int x_COMIENZA_COMPONENTE = 80;
     private JMenuBar menu;
     private JMenu atras;
-    private JMenuItem volver;
     private ModeloAjustes modeloAjustes;
-    private ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
-    private Image atrasImg = icon13.getImage();
-    private ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
-    private Usuario usuario;
-    private ArrayList<Usuario> usuarios;
 
-    public MenuJugar(Usuario usuario, ArrayList<Usuario> usuarios) {
+    private final Usuario usuario;
+    private final ArrayList<Usuario> usuarios;
+
+    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/trofeo.png"));
+    private final Image trofeoImg = icon1.getImage();
+    private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(20, 20, 100));
+
+    private final ImageIcon icon2 = new ImageIcon(getClass().getResource("../Imagenes/ajustes.png"));
+    private final Image ajustesImg = icon2.getImage();
+    private final ImageIcon ajustesIcon = new ImageIcon(ajustesImg.getScaledInstance(20, 20, 100));
+
+//    private final ImageIcon icon3 = new ImageIcon(getClass().getResource("../Imagenes/infinity.png"));
+//    private final Image infinityImg = icon3.getImage();
+//    private final ImageIcon infinityIcon = new ImageIcon(infinityImg.getScaledInstance(80, 20, 100));
+
+    private JButton jugar, juego1, juego2, atras2, ranking, opciones, volver, infinito;
+    private JMenuItem salir;
+    private JPanel contenedor;
+    private JLabel welcome, uName;
+    private final Font letra = new Font("Arial", Font.BOLD, 20);
+
+    public MenuJugar(Usuario usuario, ArrayList<Usuario> usuarios, MenuBienvenida bienvenida){
         this.usuario = usuario;
         this.usuarios = usuarios;
+        this.bienvenida = new MenuBienvenida(usuario); // Create MenuBienvenida instance here
+
     }
 
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
@@ -41,8 +55,8 @@ public class MenuJugar extends JFrame implements ActionListener {
 
         vista = new VistaMenuJugar(this, modeloAjustes);
 
+        loadWelcomeMessage();
         iniciarBotones();
-        iniciarMenu();
 
         add(vista);
 
@@ -54,91 +68,108 @@ public class MenuJugar extends JFrame implements ActionListener {
 
     }
 
+    public void loadWelcomeMessage() {
+        welcome = new JLabel("Elige un");
+        uName = new JLabel("modo de juego:");
+        welcome.setBounds(x_COMIENZA_COMPONENTE, 280, 240, 60);
+        uName.setBounds(x_COMIENZA_COMPONENTE, 310, 240, 60);
+        welcome.setFont(new Font("Arial", Font.BOLD, 30));
+        welcome.setForeground(Color.white);
+        uName.setForeground(Color.yellow);
+        uName.setFont(new Font("Arial", Font.BOLD, 30));
+        vista.add(welcome);
+        vista.add(uName);
+    }
+
     public void iniciarBotones() {
-        jugar = new JButton(modeloAjustes.getTexto()[3]);
-        jugar.setBounds(230, 350, 240, 60);
-        jugar.setFont(modeloAjustes.getLetra());
-        jugar.setForeground(Color.white);
-        jugar.setBackground(Color.decode("#04398f"));
+
+        contenedor = new JPanel();
+        contenedor.setLayout(null);
+        contenedor.setBounds(0, 0, 410, 675);
+        Color DARK_BLUE = new Color(0, 0, 50);
+
+        // contenedor.setOpaque(false);
+        contenedor.setBackground(DARK_BLUE);
+        contenedor.setVisible(true);
+
+        jugar = new JButton("JUEGO NORMAL");
+        jugar.setBounds(x_COMIENZA_COMPONENTE, 400, 240, 120);
+        //jugar.setFont(modeloAjustes.getLetra());
+        jugar.setForeground(Color.black);
+        jugar.setBackground(Color.decode("#22FD2D"));
+        jugar.setFont(letra);
         jugar.addActionListener(this);
-        jugar.setBorder(BorderFactory.createLineBorder(Color.black));
+        jugar.setBorder(BorderFactory.createLineBorder(Color.white));
         jugar.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(jugar);
+        contenedor.add(jugar);
 
+        infinito = new JButton("INFINITY");
+        infinito.setBounds(x_COMIENZA_COMPONENTE, 530, 240, 60);
+        infinito.setEnabled(false);
+        //jugar.setFont(modeloAjustes.getLetra());
+        infinito.setForeground(Color.black);
+        infinito.setBackground(Color.decode("#FE9900"));
+        infinito.setFont(letra);
+        infinito.addActionListener(this);
+        infinito.setBorder(BorderFactory.createLineBorder(Color.white));
+        infinito.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(infinito);
 
-        juego1 = new JButton(modeloAjustes.getTexto()[4]);
-        juego1.setBounds(230, 450, 240, 60);
-        juego1.setFont(modeloAjustes.getLetra());
-        juego1.setForeground(Color.white);
-        juego1.setBackground(Color.decode("#04398f"));
-        juego1.addActionListener(this);
-        juego1.setBorder(BorderFactory.createLineBorder(Color.black));
-        juego1.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(juego1);
-        
-        /*juego2 = new JButton(modeloAjustes.getTexto()[5]);
-        juego2.setBounds(125, 500, 240, 60);
-        juego2.setFont(modeloAjustes.getLetra());
-        juego2.setForeground(Color.white);
-        juego2.setBackground(Color.decode("#04398f"));
-        juego2.addActionListener(this);
-        juego2.setBorder(BorderFactory.createLineBorder(Color.black));
-        juego2.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        vista.add(juego2);*/
+        ranking = new JButton(trofeoIcon);
+        ranking.setBounds(x_COMIENZA_COMPONENTE, 600, 30, 30);
+        ranking.setBackground(Color.decode("#F85BA1"));
+        ranking.addActionListener(this);
+        ranking.setBorder(BorderFactory.createLineBorder(Color.white));
+        ranking.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(ranking);
 
-        atras2 = new JButton(atrasIcon);
-        atras2.setBounds(40, 60, atrasIcon.getIconWidth(), atrasIcon.getIconHeight());
-        atras2.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        atras2.setBorder(BorderFactory.createEmptyBorder());
-        atras2.setContentAreaFilled(false);
-        atras2.addActionListener(this);
-        vista.add(atras2);
+        opciones = new JButton(ajustesIcon);
+        opciones.setBounds(290, 600, 30, 30);
+        //opciones.setFont(modeloAjustes.getLetra());
+        opciones.setBackground(Color.decode("#F85BA1"));
+        opciones.addActionListener(this);
+        opciones.setBorder(BorderFactory.createLineBorder(Color.white));
+        opciones.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(opciones);
 
-    }
-
-
-    public void iniciarMenu() {
-
-        menu = new JMenuBar();
-        menu.setBounds(0, 0, 700, 25);
-        add(menu);
-
-        atras = new JMenu(modeloAjustes.getTexto()[6]);
-        atras.setFont(modeloAjustes.getLetra());
-        menu.add(atras);
-
-
-        volver = new JMenuItem(modeloAjustes.getTexto()[7]);
-        volver.setFont(modeloAjustes.getLetra());
+        volver = new JButton("VOLVER");
+        volver.setBounds(115, 600, 170, 30);
+        //opciones.setFont(modeloAjustes.getLetra());
+        volver.setForeground(Color.white);
+        volver.setBackground(Color.red);
         volver.addActionListener(this);
+        volver.setBorder(BorderFactory.createLineBorder(Color.white));
+        volver.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        contenedor.add(volver);
 
-        atras.add(volver);
+        vista.add(contenedor);
 
     }
+
 
 
     @Override
     public void actionPerformed(ActionEvent e) {
 
-        if (e.getSource() == atras2) {
-            MenuBienvenida bienvenida = new MenuBienvenida(usuario);
-            bienvenida.iniciarControlador(modeloAjustes);
+        if (e.getSource() == opciones) {
+            MenuAjustes opciones = new MenuAjustes();
+            opciones.iniciarControlador(modeloAjustes, usuario);
             this.dispose();
             setVisible(false);
         }
 
-        if (e.getSource() == juego1) {
-            Juego juego = new Juego(usuario, usuarios);
-            juego.setModelo(modeloAjustes);
-            Thread hiloJuego = new Thread(juego);
-            hiloJuego.start();
+        if (e.getSource() == ranking) {
+            Ranking ranking1 = new Ranking(usuario, usuarios);
+            ranking1.iniciarControlador(modeloAjustes);
+            this.dispose();
+            setVisible(false);
         }
 
         if (e.getSource() == jugar) {
             try {
-                SeleccionarNivel sn = new SeleccionarNivel(usuario, usuarios);
+                SeleccionarNivel sn = new SeleccionarNivel(usuario, usuarios, this);
                 sn.iniciarControlador(modeloAjustes);
-                this.dispose();
+                //this.dispose();
                 setVisible(false);
 
             } catch (Exception e1) {
@@ -148,7 +179,6 @@ public class MenuJugar extends JFrame implements ActionListener {
 
 
         if (e.getSource() == volver) {
-            MenuBienvenida bienvenida = new MenuBienvenida(usuario);
             bienvenida.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);

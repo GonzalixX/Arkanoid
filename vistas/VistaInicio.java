@@ -10,47 +10,53 @@ import modelos.ModeloAjustes;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Observable;
-import java.util.Observer;
+
 
 /**
  * @author Celia
  */
-public class VistaInicio extends JPanel implements Observer {
-    private JLabel imagen, titulo, imagen2, texto, label;
-    private Font letra = new Font("Tahome", Font.BOLD, 16);
-    private MenuBienvenida controlador;
-    private ModeloAjustes modeloAjustes = new ModeloAjustes(false, 1, false, false);
+public class VistaInicio extends JPanel {
+    ImageIcon img;
+    private final Font letra = new Font("Tahome", Font.BOLD, 16);
+    private final MenuBienvenida controlador;
+    //private ModeloAjustes modeloAjustes = new ModeloAjustes(false, 1, false, false);
     private Graphics g;
     private boolean modo;
-    private int i = 0;
+    private final int i = 0;
+    private JLabel imagen, titulo, imagen2, texto, label, back;
 
     public VistaInicio(MenuBienvenida controlador, ModeloAjustes modeloAjustes) {
 
         setLayout(null);
         this.controlador = controlador;
-        this.modeloAjustes = modeloAjustes;
+        //this.modeloAjustes = modeloAjustes;
 
-        setSize(700, 700);
+        setSize(410, 675);
         setVisible(true);
 
         //imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
 
-        anadirImagen();
+        setImages();
         aniadirEtiquetas();
 
 
-        cambiarModo();
+        //cambiarModo();
 
     }
 
-    public void anadirImagen() {
-        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher.png")));
-        imagen.setBounds(171, 30, 357, 246);
+    public void setImages() {
+        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher_sinFondo.png")));
+        imagen.setBounds(0, 30, 400, 246);
+        // back = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/fondo_login2.jpg")));
+        // back.setBounds(0, 0, 410, 675);
+        // back.add(imagen);
+        //add(back);
         add(imagen);
-
     }
 
+
+
+    /*
     public void cambiarModo() {
         if (modeloAjustes.getModo()) {
             setBackground(Color.white);
@@ -58,6 +64,8 @@ public class VistaInicio extends JPanel implements Observer {
             setBackground(Color.darkGray);
         }
     }
+
+     */
 
     public void aniadirEtiquetas() {
         /*texto = new JLabel(modeloAjustes.getTexto()[20]);
@@ -82,6 +90,7 @@ public class VistaInicio extends JPanel implements Observer {
 
     }
 
+    /*
     @Override
     public void update(Observable o, Object arg) {
 
@@ -109,5 +118,8 @@ public class VistaInicio extends JPanel implements Observer {
         this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
 
     }
+
+     */
+
 
 }

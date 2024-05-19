@@ -1,29 +1,28 @@
 package vistas;
 
 import arkanoid.Usuario;
-import controladores.MenuJugar;
 import controladores.Ranking;
 import modelos.ModeloAjustes;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.Observer;
 
-/**
- * @author Celia
- */
 public class VistaRanking extends JPanel implements Observer {
+    private final Font letra2 = new Font("Arial", Font.BOLD, 32);
+    private final Font letra = new Font("Arial", Font.BOLD, 16);
 
-    private JLabel imagen, imagen2, texto;
-    private Font letra = new Font("Tahome", Font.BOLD, 16);
-    private Font letra2 = new Font("Tahome", Font.BOLD, 32);
-    private Ranking controlador;
-    private ModeloAjustes modeloAjustes;
-    private ArrayList<Usuario> usuarios;
-
+    private final Ranking controlador;
+    private final ModeloAjustes modeloAjustes;
+    private final ArrayList<Usuario> usuarios;
+    private final int y_COMIENZA_CONTENIDO = 240;
+    private final int x_COMIENZA_CONTENIDO = 80;
+    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/trofeo.png"));
+    private final Image trofeoImg = icon1.getImage();
+    private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(200, 200, 100));
+    private JLabel imagen;
 
 
     public VistaRanking(Ranking controlador, ModeloAjustes modeloAjustes, ArrayList<Usuario> usuarios) {
@@ -32,32 +31,32 @@ public class VistaRanking extends JPanel implements Observer {
         this.modeloAjustes = modeloAjustes;
         this.usuarios = usuarios;
 
-        imagen2 = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
-
-
-        anadirImagen();
+        setImages();
         aniadirEtiquetas();
 
-        cambiarModo();
-
-
-        setSize(700, 740);
+        Color DARK_BLUE = new Color(0, 0, 50);
+        setBackground(DARK_BLUE);
+        setSize(410, 675);
         setVisible(true);
 
     }
 
-    public void anadirImagen() {
-        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/Arkanoid.png")));
-        imagen.setBounds(171, 60, 357, 246);
+    public void setImages() {
+        imagen = new JLabel(trofeoIcon);
+        imagen.setBounds(100, 30, 200, 200);
+        // back = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/fondo_login2.jpg")));
+        // back.setBounds(0, 0, 410, 675);
+        // back.add(imagen);
+        //add(back);
         add(imagen);
-
     }
 
     public void aniadirEtiquetas() {
 
         JLabel tituloRanking = new JLabel("RANKING");
         tituloRanking.setFont(letra2);
-        tituloRanking.setBounds(270,320,250,40);
+        tituloRanking.setBounds(x_COMIENZA_CONTENIDO, y_COMIENZA_CONTENIDO, 250, 40);
+        tituloRanking.setForeground(Color.yellow);
         add(tituloRanking);
 
         ordenarPorPuntos(usuarios);
@@ -67,47 +66,17 @@ public class VistaRanking extends JPanel implements Observer {
 
         // Iterar sobre los usuarios y crear un JLabel para cada uno
         int i =0;
-        for (Usuario user : usuarios) {
-            JLabel nombreLabel = new JLabel("Nombre: " + user.getNombre() + " Puntuación: " + user.getPuntuacion());
-            //JLabel edadLabel = new JLabel("Edad: " + user.getPuntuacion());
-
+        for (Usuario user : top10) {
+            JLabel nombreLabel = new JLabel((i+1) +". " +user.getNombre() + " : " + user.getPuntuacion() + " puntos");
             // Agregar los JLabels al JPanel
-            nombreLabel.setBounds(250,(360 +(i*30)),250,30);
+            nombreLabel.setBounds(x_COMIENZA_CONTENIDO, (y_COMIENZA_CONTENIDO + 40 + (i * 30)), 250, 30);
+            nombreLabel.setFont(letra);
+            nombreLabel.setForeground(Color.white);
             add(nombreLabel);
             i++;
         }
-
-        /*
-        texto = new JLabel(modeloAjustes.getTexto()[22]);
-        texto.setFont(modeloAjustes.getLetra());
-        if (!modeloAjustes.getModo()) {
-            texto.setForeground(Color.white);
-        } else {
-            texto.setForeground(Color.black);
-        }
-
-        texto.setBounds(250, 300, 250, 320);
-        texto.setBackground(Color.red);
-        add(texto);
-
-        imagen2.setBounds(500, 430, 100, 246);
-        add(imagen2);
-        Runnable r = new Runnable() {
-            public void run() {
-                mover();
-            }
-        };
-        new Thread(r).start();*/
-
     }
 
-    public void cambiarModo() {
-        if (modeloAjustes.getModo()) {
-            setBackground(Color.white);
-        } else {
-            setBackground(Color.darkGray);
-        }
-    }
 
     @Override
     public void update(java.util.Observable o, Object arg) {
@@ -122,27 +91,6 @@ public class VistaRanking extends JPanel implements Observer {
                 return Integer.compare(usuario2.getPuntuacion(), usuario1.getPuntuacion());
             }
         });
-    }
-
-    public void mover() {
-        int i = 0;
-        while (i < 6) {
-            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza.png")));
-            try {
-                // Wait for 0.5 second.
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-            }
-            this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
-            try {
-                // Wait for 0.5 second.
-                Thread.sleep(500);
-            } catch (InterruptedException ex) {
-            }
-            i++;
-        }
-        this.imagen2.setIcon(new ImageIcon(getClass().getResource("../Imagenes/pieza2.png")));
-
     }
 }
 

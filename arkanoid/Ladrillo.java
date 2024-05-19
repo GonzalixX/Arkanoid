@@ -1,5 +1,7 @@
 package arkanoid;
 
+import modelos.ModeloAjustes;
+
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -25,16 +27,19 @@ public class Ladrillo {
 
     private Image fondo = null;
 
-
     private int premio = 0;
 
+    private ModeloAjustes modeloAjustes;
 
-    public Ladrillo(int posX, int posY, int life, int anchoVentana, int altoVentana) {
+
+    public Ladrillo(int posX, int posY, int life, int anchoVentana, int altoVentana, ModeloAjustes modeloAjustes) {
         Ladrillo.BlqWidth = anchoVentana * 30 / 277;
         Ladrillo.BlqHeight = altoVentana * 15 / 450;
         this.setCoordX(posX);
         this.setCoordY(posY);
         this.setLifes(life);
+        this.modeloAjustes = modeloAjustes;
+
 //this.fondo = new ImageIcon(this.getClass().getResource("/imagenes/ladrillo.png")).getImage();  ya no nos hace falta
         BufferedImage img = null;
         //con esto conseguiremos reescalar la imagen, se utiliza un código similar al usado en los fondos
@@ -96,31 +101,31 @@ public class Ladrillo {
         if (this.getLifes() != 0) {
             switch (this.getLifes()) {
                 case -1:
-                    gr.setColor(Color.BLACK);
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.BLACK, modeloAjustes.getModoDaltonico()));
                     break;
                 case 1:
-                    gr.setColor(Color.GREEN);
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.GREEN, modeloAjustes.getModoDaltonico()));
                     break;
                 case 2:
-                    gr.setColor(Color.YELLOW);
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.YELLOW, modeloAjustes.getModoDaltonico()));
                     break;
                 case 3:
-                    gr.setColor(Color.CYAN);
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.CYAN, modeloAjustes.getModoDaltonico()));
                     break;
                 case 4:
-                    gr.setColor(Color.ORANGE);
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.ORANGE, modeloAjustes.getModoDaltonico()));
                     break;
                 case 5:
-                    gr.setColor(Color.MAGENTA);
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.MAGENTA, modeloAjustes.getModoDaltonico()));
                     break;
                 case 6:
-                    gr.setColor(Color.PINK);
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.PINK, modeloAjustes.getModoDaltonico()));
                     break;
                 case 7:
-                    gr.setColor(Color.WHITE);
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.WHITE, modeloAjustes.getModoDaltonico()));
                     break;
                 case 8:
-                    gr.setColor(Color.RED);
+                    gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.RED, modeloAjustes.getModoDaltonico()));
                     break;
                 default:
                     break;
@@ -133,11 +138,7 @@ public class Ladrillo {
     }
 
     public boolean destruido(Pelota pelota) throws IOException {
-        if (pelota.rebota(this.getCoordX(), this.getCoordY(), Ladrillo.BlqWidth, Ladrillo.BlqHeight, this)) {
-            return true;
-        } else {
-            return false;
-        }
+        return pelota.rebota(this.getCoordX(), this.getCoordY(), Ladrillo.BlqWidth, Ladrillo.BlqHeight, this);
     }
 
 }
