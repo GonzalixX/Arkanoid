@@ -1,5 +1,4 @@
 import controladores.InicioSesion;
-import modelos.ModeloInicio;
 
 import javax.swing.*;
 
@@ -9,7 +8,7 @@ public class Main {
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
                 InicioSesion controlador = new InicioSesion();
-                controlador.iniciarControlador(new ModeloInicio());
+                controlador.iniciarControlador();
             }
         });
     }

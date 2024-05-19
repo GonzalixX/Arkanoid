@@ -1,9 +1,9 @@
 package vistas;
 
 import controladores.InicioSesion;
-import modelos.ModeloInicio;
 
 import javax.swing.*;
+import java.awt.*;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -12,14 +12,14 @@ import static assets.constantes.*;
 public class VistaIniciarSesion extends JPanel implements Observer {
 
     private final InicioSesion controlador;
-    private final ModeloInicio modeloInicio;
     private JLabel imagen, back;
+    private final Font letra = new Font("Tahoma", Font.BOLD, 16);
 
-    public VistaIniciarSesion(InicioSesion controlador, ModeloInicio modeloInicio) {
+
+    public VistaIniciarSesion(InicioSesion controlador) {
 
         setLayout(null);
         this.controlador = controlador;
-        this.modeloInicio = modeloInicio;
 
         setSize(ANCHO, ALTO);
         setVisible(true);
@@ -42,6 +42,10 @@ public class VistaIniciarSesion extends JPanel implements Observer {
         back.add(imagen);
         add(back);
     }
-
-
+    /**
+     * Método que devuelve la fuente de la letra
+     */
+    public Font getLetra() {
+        return letra;
+    }
 }

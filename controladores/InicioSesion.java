@@ -2,7 +2,6 @@ package controladores;
 
 import arkanoid.Usuario;
 import modelos.ModeloAjustes;
-import modelos.ModeloInicio;
 import vistas.VistaIniciarSesion;
 
 import javax.swing.*;
@@ -20,23 +19,19 @@ public class InicioSesion extends JFrame implements ActionListener {
     private JButton iniciar, salir;
     private JTextField introNombre;
     private VistaIniciarSesion vista;
-    private ModeloInicio modeloInicio;
     private Usuario usuario;
 
-    public void iniciarControlador(ModeloInicio modeloInicio) {
+    public void iniciarControlador() {
 
         setLayout(null);
         setTitle("Bloockcrusher");
 
-        this.modeloInicio = modeloInicio;
-
-        vista = new VistaIniciarSesion(this, modeloInicio);
+        vista = new VistaIniciarSesion(this);
 
         addLoginPanel();
         addButton();
 
         add(vista);
-        modeloInicio.addObserver(vista);
 
         setSize(vista.getSize());
         setResizable(false);
@@ -71,7 +66,7 @@ public class InicioSesion extends JFrame implements ActionListener {
 
         salir = new JButton("Salir");
         salir.setBounds(x_EMPIEZA_CONTENIDO, 600, ANCHO_BOTON_GRANDE, ALTO_BOTON_GRANDE);
-        salir.setFont(modeloInicio.getLetra());
+        salir.setFont(vista.getLetra());
         salir.setForeground(WHITE);
         salir.setBackground(RED);
         salir.addActionListener(this);
@@ -85,12 +80,12 @@ public class InicioSesion extends JFrame implements ActionListener {
         // texto de inicio de sesión
         JLabel texto = new JLabel("Nombre de usuario");
         texto.setBounds(x_EMPIEZA_CONTENIDO, 270, ANCHO_BOTON_GRANDE, ALTO_BOTON_GRANDE);
-        texto.setFont(modeloInicio.getLetra());
+        texto.setFont(vista.getLetra());
         texto.setForeground(WHITE);
         // boton de inciar sesion
         iniciar = new JButton(enterIcon);
         iniciar.setBounds(171, 300, 10, 10);
-        iniciar.setFont(modeloInicio.getLetra());
+        iniciar.setFont(vista.getLetra());
         iniciar.setForeground(WHITE);
         iniciar.addActionListener(this);
         iniciar.setCursor(new Cursor(Cursor.HAND_CURSOR));

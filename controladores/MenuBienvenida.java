@@ -7,7 +7,6 @@ package controladores;
 
 import arkanoid.Usuario;
 import modelos.ModeloAjustes;
-import modelos.ModeloInicio;
 import vistas.VistaInicio;
 
 import javax.swing.*;
@@ -21,7 +20,6 @@ import static assets.constantes.*;
 
 public class MenuBienvenida extends JFrame implements ActionListener {
 
-    private final ModeloInicio modeloInicio;
     private final String archivo = "Usuarios.dat";
 
     private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../assets/imagenes/trofeo.png"));
@@ -42,7 +40,6 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     public MenuBienvenida(Usuario usuario) {
         this.usuario = usuario;
         usuarios.add(usuario);
-        this.modeloInicio = new ModeloInicio();
     }
 
     private static void serializarUsuarios(ArrayList<Usuario> usuarios, String archivo) {
@@ -214,7 +211,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
         if (e.getSource() == cambiarUsuario) {
             InicioSesion inicioSesion = new InicioSesion();
-            inicioSesion.iniciarControlador(modeloInicio);
+            inicioSesion.iniciarControlador();
             this.dispose();
             setVisible(false);
         }
