@@ -66,7 +66,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         contenedor.add(atras);
 
         NoDaltonico = new JButton("No");
-        NoDaltonico.setBounds(x_EMPIEZA_CONTENIDO, 315, longitud_BOTON_AJUSTES, ANCHO_BOTON_GRANDE);
+        NoDaltonico.setBounds(x_EMPIEZA_CONTENIDO, 315, longitud_BOTON_AJUSTES, ALTO_BOTON_GRANDE);
         NoDaltonico.setFont(new Font("Tahome", Font.BOLD, 12));
         NoDaltonico.setForeground(Color.white);
         NoDaltonico.setBackground(Color.decode("#04398f"));
