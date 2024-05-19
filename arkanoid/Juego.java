@@ -201,9 +201,10 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
         // Configurar propiedades de la ventana
         frame.setResizable(false);
-        frame.setSize(ANCHO, ALTO);
+        //frame.setSize(ANCHO, ALTO);
+        frame.setBounds(0,0,ANCHO,ALTO);
         Dimension screenResolution = Toolkit.getDefaultToolkit().getScreenSize();
-        frame.setLocation((screenResolution.width - ANCHO) / 2, (screenResolution.height - ALTO) / 2);
+        frame.setLocation((screenResolution.width - ANCHO)/2, 0);
 
         // Configurar el comportamiento al cerrar la ventana
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);

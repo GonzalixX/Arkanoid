@@ -130,6 +130,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
         contenedor = new JPanel();
         contenedor.setLayout(null);
+        contenedor.setBounds(0, 0, ANCHO, ALTO);
         contenedor.setBackground(DARK_BLUE);
         contenedor.setVisible(true);
 

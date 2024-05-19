@@ -40,7 +40,7 @@ public final class constantes {
     public static final Color BLUE_SETTINGS = new Color(4, 57, 143);
     public static final Color PINK = new Color(248, 91, 161);
     public static final Color BLUE = new Color(53, 198, 254);
-    public static final Color ORANGE = new Color(2540, 153, 0);
+    public static final Color ORANGE = new Color(254, 153, 0);
     public static final Color CYAN = new Color(0, 255, 255);
     public static final Color MAGENTA = new Color(255, 0, 255);
     // PELOTA
