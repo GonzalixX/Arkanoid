@@ -1,5 +1,7 @@
 package arkanoid;
 
+import modelos.ModeloAjustes;
+
 import javax.imageio.ImageIO;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -39,19 +41,19 @@ public class Pelota {
 
     private double defaultBdx = 2;
 
-    /** la distancia que se desplaza cada vez que se pulsan las flechas dcha e izda del teclado */
-    public static int DESPL = 5;
+    private ModeloAjustes modeloAjustes;
 
     // Declaración de clips de sonido
     private Clip bounceSound;
 
-    public Pelota(double posX, double posY, int anchoVentana, int altoVentana){
+    public Pelota(double posX, double posY, int anchoVentana, int altoVentana, ModeloAjustes modeloAjustes){
         Pelota.BW = 10 + anchoVentana*5/300;
         Pelota.BH = Pelota.BW;
         this.bx = posX;
         this.by = posY;
         this.bdx = 0;
         this.bdy = 0;
+        this.modeloAjustes = modeloAjustes;
         try {
             InputStream imgStream = getClass().getResourceAsStream("/assets/imagenes/bola_trans.png");
             BufferedImage img = ImageIO.read(imgStream);
@@ -147,7 +149,7 @@ public class Pelota {
     }
 
     public void paint(Graphics gr){
-        gr.setColor(Color.red);
+        gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.RED, modeloAjustes.getModoDaltonico()));
         gr.fillOval((int)this.getCoordX(),(int)this.getCoordY(),BW-1,BH-1);
         gr.drawImage(fondo,(int)this.getCoordX(),(int)this.getCoordY(),null);
     }

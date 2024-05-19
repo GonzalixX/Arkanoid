@@ -127,7 +127,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     public void run() {
         BufferedImage img = null;
         frame = new JFrame("Bloockcrusher");
-        Pelota pelota = new Pelota(0, 0, FRAME_W, FRAME_H);
+        Pelota pelota = new Pelota(0, 0, FRAME_W, FRAME_H, modeloAjustes);
         try {
             InputStream imgStream = getClass().getResourceAsStream("/assets/imagenes/corazon.png");
             img = ImageIO.read(imgStream);
@@ -352,7 +352,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     private void inicializarPelotas() {
         if (pelotas.isEmpty()) {
-            pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H));
+            pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H, modeloAjustes));
         }
     }
 
@@ -529,7 +529,8 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             // Manejo de excepciones
         }
         if (img != null) {
-            Image dimg = img.getScaledInstance(FRAME_W, FRAME_H, Image.SCALE_SMOOTH);
+            BufferedImage filteredImg = FiltroModoDaltonico.aplicarModoDaltonico(img, modeloAjustes.getModoDaltonico());
+            Image dimg = filteredImg.getScaledInstance(FRAME_W, FRAME_H, Image.SCALE_SMOOTH);
             setImage(dimg);
         }
     }
@@ -639,7 +640,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         if (premio instanceof Expansor) {
             raqueta.ampliar();
         } else if (premio instanceof MasPelotas) {
-            pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H));
+            pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H, modeloAjustes));
         } else if (premio instanceof Reductor) {
             raqueta.reducir();
         } else if (premio instanceof Acelerador) {
@@ -713,7 +714,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     private void inicializarNuevoNivel() {
         this.pelotas.clear();
-        this.pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H));
+        this.pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H, modeloAjustes));
         this.level += 1;
         this.ladrillos = null;
         try {
@@ -773,7 +774,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                         this.vidas--;
                     }
                     if (vidas >= 0 && pelotas.isEmpty()) {
-                        pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H));
+                        pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H, modeloAjustes));
                     }
                     break;
                 }
