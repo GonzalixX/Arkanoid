@@ -1,5 +1,7 @@
 package bloockbreaker;
 
+import controladores.MenuBienvenida;
+import controladores.SeleccionarNivel;
 import modelos.ModeloAjustes;
 import premios.*;
 
@@ -16,6 +18,9 @@ import java.io.*;
 import java.sql.Time;
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.Timer;
+import java.util.TimerTask;
+import java.util.*;
 
 import static assets.constantes.*;
 
@@ -78,16 +83,19 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private ArrayList<Usuario> usuarios;
     private Clip clipMusica;
 
+    private SeleccionarNivel seleccionarNivel;;
+
+    private Timer timer;
     /**
      * Constructor de la clase Juego
      *
      * @param usuario  el usuario que está jugando
      * @param usuarios la lista de usuarios
      */
-    public Juego(Usuario usuario, ArrayList<Usuario> usuarios) {
+    public Juego(Usuario usuario, ArrayList<Usuario> usuarios, SeleccionarNivel seleccionarNivel) {
         this.usuario = usuario;
         this.usuarios = usuarios;
-
+    this.seleccionarNivel = seleccionarNivel;
     }
 
     /**
@@ -145,7 +153,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     @Override
     public void run() {
         BufferedImage img = null;
-        frame = new JFrame("Bloockcrusher");
+        frame = new JFrame(TITULO);
         Pelota pelota = new Pelota(0, 0, ANCHO, ALTO, modeloAjustes);
         try {
             InputStream imgStream = getClass().getResourceAsStream("/assets/imagenes/corazon.png");
@@ -272,7 +280,11 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     public void paint(Graphics gr) {
         prepararPanel();
         if (this.vidas < 0 && !victoria) {
-            mostrarGameOver(gr);
+            try {
+                mostrarGameOver(gr);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         } else {
             actualizarComponentes(gr);
         }
@@ -288,11 +300,13 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
-    private void mostrarGameOver(Graphics gr) {
+    private void mostrarGameOver(Graphics gr) throws InterruptedException {
         gr.setColor(BLACK);
         gr.fillRect(0, 0, panelW, panelH);
         this.setImage("/assets/imagenes/Game-over-Transparent.Image.png");
-        gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 20, null);
+        this.setBounds(0,0, ANCHO, ALTO);
+        //gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 20, null);
+        gr.drawImage(image, 0,0, ANCHO, ALTO, null);
 
         Font alerta = new Font("Sans Serif", Font.BOLD, 30);
         gr.setFont(alerta);
@@ -301,8 +315,18 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         actualizarMejorPuntuacion();
         int alturaTexto = 20 + image.getHeight(null) + 20;
         dibujarTextoCentrado(gr, mensaje, alturaTexto);
-
         mostrarPuntuacion(gr, alturaTexto);
+
+        timer = new Timer();
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                frame.dispose();
+                seleccionarNivel.setVisible(true);
+            }
+        }, 2000);
+
+
     }
 
     private void actualizarMejorPuntuacion() {
@@ -313,7 +337,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         serializarUsuarios(usuarios, archivo);
     }
 
-    private void mostrarPuntuacion(Graphics gr, int alturaInicial) {
+    private void mostrarPuntuacion(Graphics gr, int alturaInicial) throws InterruptedException {
         Font alerta = new Font("Sans Serif", Font.BOLD, 20);
         gr.setFont(alerta);
         gr.setColor(WHITE);
@@ -328,6 +352,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         alerta = new Font("Sans Serif", Font.BOLD, 10);
         gr.setFont(alerta);
         dibujarTextoCentrado(gr, mensaje, alturaInicial);
+
     }
 
     private void actualizarComponentes(Graphics gr) {
@@ -389,7 +414,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         gr.setColor(WHITE);
         Font contador = new Font("Sans Serif", Font.BOLD, 13);
         gr.setFont(contador);
-        gr.drawString("Puntuación: " + puntuacion, (panelW - (gr.getFontMetrics().stringWidth("Score: " + puntuacion)) - 10), (ALTO - panelH - 10) - (gr.getFontMetrics().getHeight() / 2));
+        gr.drawString("Score: " + puntuacion, (panelW - (gr.getFontMetrics().stringWidth("Score: " + puntuacion)) - 10), (ALTO - panelH - 10) - (gr.getFontMetrics().getHeight() / 2));
         gr.drawString("Nivel: " + level, 10, (panelH - 10));
 
         if (this.ladrillos != null && this.startTime > 0) {
@@ -426,7 +451,10 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         actualizarUsuario();
         serializarUsuarios(usuarios, archivo);
         this.setImage("../assets/imagenes/imagen_victoria.jpeg");
-        gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 0, null);
+        this.setBounds(0,0, ANCHO, ALTO);
+        //gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 20, null);
+        gr.drawImage(image, 0,0, ANCHO, ALTO, null);
+
 
         gr.setColor(WHITE);
         Font alerta = new Font("Sans Serif", Font.BOLD, 30);
@@ -434,6 +462,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         int alturaTexto = 20 + image.getHeight(null) + 20;
         String mensaje = "YOU WIN!!";
         dibujarTextoCentrado(gr, mensaje, alturaTexto);
+
     }
 
     private void dibujarTextoCentrado(Graphics gr, String texto, int y) {
@@ -697,7 +726,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             try {
                 Thread.sleep(1000);
             } catch (Exception e) {
-                // Manejo de excepciones
+                e.printStackTrace();
             }
         }
     }
