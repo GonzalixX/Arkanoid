@@ -184,8 +184,8 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
         if (e.getSource() == jugar) {
             buscarUsuario();
-            MenuJugar menuJugar = new MenuJugar(usuario, usuarios, this);
-            menuJugar.iniciarControlador(modeloAjustes);
+            SeleccionarNivel SeleccionarNivel = new SeleccionarNivel(usuario, usuarios,this);
+            SeleccionarNivel.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);
         }

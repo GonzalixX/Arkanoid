@@ -28,7 +28,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     private static final int y_COMIENZA_SEGUNDA_FILA = 400;
     private static final int y_COMIENZA_TERCERA_FILA = 500;
 
-    private final MenuJugar menuJugar;
+    private final MenuBienvenida menuBienvenida;
 
     private final ImageIcon icon = new ImageIcon(getClass().getResource("../assets/imagenes/candado.png"));
     private final Image lockImg = icon.getImage();
@@ -45,10 +45,10 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
     private ModeloAjustes modeloAjustes;
 
-    public SeleccionarNivel(Usuario usuario, ArrayList<Usuario> usuarios, MenuJugar menuJugar) {
+    public SeleccionarNivel(Usuario usuario, ArrayList<Usuario> usuarios, MenuBienvenida menuBienvenida) {
         this.usuario = usuario;
         this.usuarios = usuarios;
-        this.menuJugar = menuJugar;
+        this.menuBienvenida = menuBienvenida;
     }
 
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
@@ -224,7 +224,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == volver) {
-            menuJugar.setVisible(true);
+            menuBienvenida.setVisible(true);
             this.dispose();
             setVisible(false);
         }
