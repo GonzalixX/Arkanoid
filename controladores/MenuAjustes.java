@@ -21,7 +21,6 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
     private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../assets/imagenes/save.png"));
     private JSlider sliderDificultad;
     private ModeloAjustes modeloAjustes;
-    //private final ImageIcon atrasIcon = new ImageIcon(new ImageIcon(getClass().getResource("../Imagenes/atras.png")).getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
     private final Image saveImg = icon1.getImage();
     private final ImageIcon saveIcon = new ImageIcon(saveImg.getScaledInstance(20, 20, 100));
     private JButton atras, NoDaltonico, Protanopia, Deuteranopia, Tritanopia, guardar;
@@ -57,7 +56,6 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
         atras = new JButton("MENÚ PRINCIPAL");
         atras.setBounds(115, 600, 170, 30);
-        //opciones.setFont(modeloAjustes.getLetra());
         atras.setForeground(Color.white);
         atras.setBackground(Color.red);
         atras.addActionListener(this);
@@ -102,6 +100,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         vista.add(Tritanopia);
 
         sliderDificultad = new JSlider(JSlider.HORIZONTAL, 1, 5, modeloAjustes.getDificultad());
+        sliderDificultad.setBackground(DARK_BLUE);
         sliderDificultad.setMajorTickSpacing(1);
         sliderDificultad.setPaintTicks(true);
         sliderDificultad.setSnapToTicks(true);
