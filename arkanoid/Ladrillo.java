@@ -122,7 +122,7 @@ public class Ladrillo {
                     break;
             }
             gr.fillRect(this.getCoordX(), this.getCoordY(), BlqWidth, BlqHeight);
-            gr.setColor(Color.GRAY);
+            gr.setColor(GRAY);
             gr.drawRect(this.getCoordX(), this.getCoordY(), BlqWidth, BlqHeight);
             gr.drawImage(fondo, this.getCoordX(), this.getCoordY(), null);
         }

@@ -43,6 +43,7 @@ public final class constantes {
     public static final Color ORANGE = new Color(254, 153, 0);
     public static final Color CYAN = new Color(0, 255, 255);
     public static final Color MAGENTA = new Color(255, 0, 255);
+    public static final Color GRAY = new Color(128, 128, 128);
     // PELOTA
     public static final int ANCHO_PELOTA = 15;
     public static final int ALTO_PELOTA = 15;

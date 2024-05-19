@@ -119,8 +119,8 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         welcome.setBounds(x_EMPIEZA_CONTENIDO, 280, ANCHO_BOTON_GRANDE, ALTO_BOTON_GRANDE * 2);
         uName.setBounds(x_EMPIEZA_CONTENIDO, 310, ANCHO_BOTON_GRANDE, ALTO_BOTON_GRANDE * 2);
         welcome.setFont(new Font("Arial", Font.BOLD, 30));
-        welcome.setForeground(Color.white);
-        uName.setForeground(Color.yellow);
+        welcome.setForeground(WHITE);
+        uName.setForeground(YELLOW);
         uName.setFont(new Font("Arial", Font.BOLD, 30));
         vista.add(welcome);
         vista.add(uName);

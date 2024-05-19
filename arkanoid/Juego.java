@@ -288,14 +288,14 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     }
 
     private void mostrarGameOver(Graphics gr) {
-        gr.setColor(Color.black);
+        gr.setColor(BLACK);
         gr.fillRect(0, 0, panelW, panelH);
         this.setImage("/assets/imagenes/Game-over-Transparent.Image.png");
         gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 20, null);
 
         Font alerta = new Font("Sans Serif", Font.BOLD, 30);
         gr.setFont(alerta);
-        gr.setColor(Color.red);
+        gr.setColor(RED);
         String mensaje = "GAME OVER...";
         actualizarMejorPuntuacion();
         int alturaTexto = 20 + image.getHeight(null) + 20;
@@ -315,7 +315,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private void mostrarPuntuacion(Graphics gr, int alturaInicial) {
         Font alerta = new Font("Sans Serif", Font.BOLD, 20);
         gr.setFont(alerta);
-        gr.setColor(Color.white);
+        gr.setColor(WHITE);
         String mensaje = "Su puntuacion fue de " + puntuacion + " pts";
         alturaInicial = panelH - 100;
         dibujarTextoCentrado(gr, mensaje, alturaInicial);
@@ -333,7 +333,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         raqueta.setCoordY(panelH - Raqueta.RACKET_H * 5);
         inicializarPelotas();
 
-        gr.setColor(Color.white);
+        gr.setColor(WHITE);
         gr.fillRect(0, 0, panelW, panelH);
         gr.drawImage(image, 0, 0, null);
 
@@ -377,7 +377,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     }
 
     private void pintarFondoYTextos(Graphics gr) {
-        gr.setColor(Color.black);
+        gr.setColor(BLACK);
         gr.fillRect(0, raqueta.getCoordY() + Raqueta.RACKET_H, panelW, raqueta.getCoordY() + Raqueta.RACKET_H);
         gr.fillRect(0, 0, panelW, 60 - Ladrillo.BlqWidth);
 
@@ -385,7 +385,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             gr.drawImage(fondoVidas, 10 + (x * (Pelota.ANCHO_PELOTA + 2)), 15 - (Pelota.ALTO_PELOTA / 2), null);
         }
 
-        gr.setColor(Color.white);
+        gr.setColor(WHITE);
         Font contador = new Font("Sans Serif", Font.BOLD, 13);
         gr.setFont(contador);
         gr.drawString("Score: " + puntuacion, (panelW - (gr.getFontMetrics().stringWidth("Score: " + puntuacion)) - 10), (ALTO - panelH - 10) - (gr.getFontMetrics().getHeight() / 2));
@@ -402,7 +402,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private void mostrarNivelCompleto(Graphics gr) {
         Font alerta = new Font("Sans Serif", Font.BOLD, 30);
         gr.setFont(alerta);
-        gr.setColor(Color.RED);
+        gr.setColor(RED);
         if (this.level < this.numLevels) {
             String mensaje = "Completado!";
             dibujarTextoCentrado(gr, mensaje, 100);
@@ -427,7 +427,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         this.setImage("/assets/imagenes/imagen_victoria.jpeg.png");
         gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 0, null);
 
-        gr.setColor(Color.white);
+        gr.setColor(WHITE);
         Font alerta = new Font("Sans Serif", Font.BOLD, 30);
         gr.setFont(alerta);
         int alturaTexto = 20 + image.getHeight(null) + 20;

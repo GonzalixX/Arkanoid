@@ -3,6 +3,8 @@ package arkanoid;
 import javax.swing.*;
 import java.awt.*;
 
+import static assets.constantes.BLUE;
+
 public class Raqueta {
 
 
@@ -99,7 +101,7 @@ public class Raqueta {
     }
 
     public void paint(Graphics gr) {
-        gr.setColor(Color.blue);
+        gr.setColor(BLUE);
         int tamanyLaterals = Raqueta.RACKET_W - fondo_izq.getWidth(null) - fondo_der.getWidth(null);
         gr.drawImage(fondo_izq, this.getCoordX(), this.getCoordY(), null);
         for (int x = 0; x < tamanyLaterals; x++) {

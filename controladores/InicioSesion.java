@@ -75,7 +75,7 @@ public class InicioSesion extends JFrame implements ActionListener {
         salir.setForeground(WHITE);
         salir.setBackground(RED);
         salir.addActionListener(this);
-        salir.setBorder(BorderFactory.createLineBorder(Color.black));
+        salir.setBorder(BorderFactory.createLineBorder(BLACK));
         salir.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(salir);
     }
@@ -92,7 +92,6 @@ public class InicioSesion extends JFrame implements ActionListener {
         iniciar.setBounds(171, 300, 10, 10);
         iniciar.setFont(modeloInicio.getLetra());
         iniciar.setForeground(WHITE);
-        //iniciar.setBackground(Color.decode("#04398f"));
         iniciar.addActionListener(this);
         iniciar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 

@@ -107,7 +107,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         n2.setForeground(WHITE);
         n2.setBackground(BLUE_SETTINGS);
         n2.addActionListener(this);
-        n2.setBorder(BorderFactory.createLineBorder(Color.black));
+        n2.setBorder(BorderFactory.createLineBorder(BLACK));
         n2.setCursor(new Cursor(Cursor.HAND_CURSOR));
         vista.add(n2);
 

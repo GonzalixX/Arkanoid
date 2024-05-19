@@ -11,6 +11,8 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 
+import static assets.constantes.RED;
+
 public class Pelota {
 
     /**
@@ -150,7 +152,7 @@ public class Pelota {
     }
 
     public void paint(Graphics gr) {
-        gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.RED, modeloAjustes.getModoDaltonico()));
+        gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(RED, modeloAjustes.getModoDaltonico()));
         gr.fillOval((int) this.getCoordX(), (int) this.getCoordY(), ANCHO_PELOTA - 1, ALTO_PELOTA - 1);
         gr.drawImage(fondo, (int) this.getCoordX(), (int) this.getCoordY(), null);
     }
