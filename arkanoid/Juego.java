@@ -111,7 +111,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     private boolean isGamePaused = false;
     private ModeloAjustes modeloAjustes;
-
     private Usuario usuario;
     private ArrayList<Usuario> usuarios = new ArrayList<>();
     private String archivo = "Usuarios.dat";
@@ -120,6 +119,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         this.usuarios = usuarios;
 
     }
+
 
     @Override
     public void run() {
@@ -1052,11 +1052,11 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         if (constBloques != null) {
             this.ladrillos = new ArrayList<Ladrillo>();
             Ladrillo.Immortales = 0;
-            Ladrillo ladrillo = new Ladrillo(0, Ladrillo.posYinicial, 1, FRAME_W, FRAME_H); //Inicializamos un ladrillo para que se calcule BlqHeight y BlqWidth
+            Ladrillo ladrillo = new Ladrillo(0, Ladrillo.posYinicial, 1, FRAME_W, FRAME_H, modeloAjustes); //Inicializamos un ladrillo para que se calcule BlqHeight y BlqWidth
             for (int x = 0; x < constBloques.length; x++) {
                 for (int y = 0; y < constBloques[x].length; y++) {
                     if (constBloques[x][y] != 0) {
-                        this.ladrillos.add(new Ladrillo((Ladrillo.BlqWidth * y), (Ladrillo.BlqHeight * x) + Ladrillo.posYinicial, constBloques[x][y], FRAME_W, FRAME_H));
+                        this.ladrillos.add(new Ladrillo((Ladrillo.BlqWidth * y), (Ladrillo.BlqHeight * x) + Ladrillo.posYinicial, constBloques[x][y], FRAME_W, FRAME_H, modeloAjustes));
                     }
                     if (constBloques[x][y] < 0) {
                         Ladrillo.Immortales++;
