@@ -843,13 +843,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
 
     }
-    // Función para mostrar el cursor
-       /* public void showMouse() {
-            Cursor defaultCursor = Cursor.getDefaultCursor();
-            Toolkit toolkit = Toolkit.getDefaultToolkit();
-            toolkit.getSystemEventQueue().getMostRecentEventTime();  // Solución de tiempo de ejecución para actualizar el cursor
-            toolkit.getSystemEventQueue().postEvent(new CursorEvent(defaultCursor, toolkit.getSystemEventQueue().getMostRecentEventTime(), 0, 0, 0, null, 0));
-        }*/
 
     /**
      *  Métodos del manejo de eventos de teclas

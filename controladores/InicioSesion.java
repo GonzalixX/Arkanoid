@@ -13,8 +13,8 @@ import static assets.constantes.*;
 
 public class InicioSesion extends JFrame implements ActionListener {
 
-    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../assets/imagenes/arrow_enter.png"));
-    private final Image enterImg = icon13.getImage();
+    private final ImageIcon icon = new ImageIcon(getClass().getResource("../assets/imagenes/arrow_enter.png"));
+    private final Image enterImg = icon.getImage();
     private final ImageIcon enterIcon = new ImageIcon(enterImg.getScaledInstance(20, 20, 100));
     private JButton iniciar, salir;
     private JTextField introNombre;
