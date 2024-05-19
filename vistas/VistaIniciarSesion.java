@@ -11,15 +11,13 @@ import static assets.constantes.*;
 
 public class VistaIniciarSesion extends JPanel implements Observer {
 
-    private final InicioSesion controlador;
     private JLabel imagen, back;
     private final Font letra = new Font("Tahoma", Font.BOLD, 16);
 
 
-    public VistaIniciarSesion(InicioSesion controlador) {
+    public VistaIniciarSesion() {
 
         setLayout(null);
-        this.controlador = controlador;
 
         setSize(ANCHO, ALTO);
         setVisible(true);

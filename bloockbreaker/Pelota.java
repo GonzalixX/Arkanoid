@@ -71,7 +71,7 @@ public class Pelota {
         // Inicializar el sonido de rebote
         try {
             AudioInputStream bounceInputStream = AudioSystem.getAudioInputStream(
-                    getClass().getResourceAsStream("../sonidos/weakball2.wav"));
+                    getClass().getResourceAsStream("../assets/sonidos/weakball2.wav"));
             bounceSound = AudioSystem.getClip();
             bounceSound.open(bounceInputStream);
         } catch (Exception ex) {

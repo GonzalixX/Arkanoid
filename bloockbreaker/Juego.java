@@ -75,7 +75,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private JFrame frame;
     private boolean isGamePaused = false;
     private ModeloAjustes modeloAjustes;
-    private ArrayList<Usuario> usuarios = new ArrayList<>();
+    private ArrayList<Usuario> usuarios;
     private Clip clipMusica;
 
     /**
@@ -117,7 +117,30 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     }
 
     /**
-     * Método para jugar
+     * Método para cargar los ladrillos del nivel
+     */
+    public void setImage(String img) {
+        this.image = new ImageIcon(this.getClass().getResource(img)).getImage();
+    }
+
+    /**
+     * Creamos nueva función setImage que tenga como parámetro un objeto de tipo Image para facilitar los reescalados
+     */
+    public void setImage(Image img) {
+        this.image = img;
+    }
+
+    public void setLevel(int level) {
+        this.level = level;
+        this.numLevels = level;
+    }
+
+    public void setModelo(modelos.ModeloAjustes modeloAjustes) {
+        this.modeloAjustes = modeloAjustes;
+    }
+
+    /**
+     * Método donde inicializan el frame y variables del juego y se llama a playGame()
      */
     @Override
     public void run() {
@@ -141,42 +164,8 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             }
         });
 
-        iniciarJuego();
-    }
-
-    /**
-     * Método para cargar los ladrillos del nivel
-     */
-    public void setImage(String img) {
-        this.image = new ImageIcon(this.getClass().getResource(img)).getImage();
-    }
-
-    /**
-     * Creamos nueva función setImage que tenga como parámetro un objeto de tipo Image para facilitar los reescalados
-     */
-    public void setImage(Image img) {
-        this.image = img;
-    }
-
-    public void setLevel(int level) {
-        this.level = level;
-        this.numLevels = level;
-    }
-
-    public void setModelo(modelos.ModeloAjustes modeloAjustes) {
-        this.modeloAjustes = modeloAjustes;
-    }
-
-    public void iniciarJuego() {
         // Crear una instancia de este panel de juego
         Juego panel = this;
-
-        // Crear archivos necesarios para el juego
-        try {
-            panel.crearFicheros();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
 
         // Configurar la ventana del juego
         configurarVentana();
@@ -195,6 +184,56 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
+    /**
+    *  Función donde se carga y ejecuta el juego
+    */
+    public int playGame() throws IOException {
+        cargarImagenNivel();
+        reproducirMusicaNivel();
+        this.generarBloques();
+
+        long nextTime = System.currentTimeMillis();
+        int fpsOverflow = 0;
+        int contador = 0;
+        paint(this.getGraphics());
+
+        while (true) {
+            if (!isGamePaused) {
+                manejarEntrada();
+
+                long currTime = System.currentTimeMillis();
+                if (currTime < nextTime)
+                    try {
+                        Thread.sleep(nextTime - currTime);
+                    } catch (Exception e) {
+                    }
+                else fpsOverflow++;
+                nextTime = currTime + WAIT_TIME;
+
+
+                actualizarPelotas();
+                actualizarPremios();
+
+                repaint();
+
+                if (esFinDelNivel()) {
+                    guardarTiempoNivel();
+                    break;
+                }
+            } else {
+                if (!manejarPausa()) break;
+            }
+        }
+
+        prepararSiguienteNivel();
+        detenerMusica();
+
+        return 0;
+    }
+
+    /**
+     *  Configuración de la ventana
+     */
     private void configurarVentana() {
         // Ocultar el ratón dentro de la ventana
         hideMouse(frame);
@@ -227,44 +266,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         panel.addMouseMotionListener(panel);
         panel.addMouseListener(panel);
         frame.addKeyListener(panel);
-    }
-
-    public void crearFicheros() throws IOException {
-        String[] directorios = {"sonidos"};
-        String[][] archivos = {
-                {"weak_ball.mp3", "click.mp3", "fondo1.mp3", "fondo2.mp3", "fondo3.mp3", "fondo4.mp3", "fondo5.mp3", "fondo5.mp3", "fondo6.mp3", "fondo7.mp3", "fondo8.mp3", "fondo9.mp3"}
-        };
-
-        for (int i = 0; i < directorios.length; i++) {
-            crearDirectorioConArchivos(directorios[i], archivos[i]);
-        }
-    }
-
-    private void crearDirectorioConArchivos(String directorio, String[] archivos) throws IOException {
-        File dir = new File("\\UDP\\Arkanoid\\" + directorio);
-        dir.mkdirs();
-        dir.setWritable(true);
-
-        for (String archivo : archivos) {
-            crearArchivo(dir, archivo);
-        }
-    }
-
-    private void crearArchivo(File directorio, String nombreArchivo) throws IOException {
-        File archivoDestino = new File(directorio, nombreArchivo);
-        try (InputStream is = this.getClass().getResourceAsStream("/" + directorio.getName() + "/" + nombreArchivo);
-             FileOutputStream fos = new FileOutputStream(archivoDestino)) {
-
-            if (is == null) {
-                throw new IOException("Recurso no encontrado: " + nombreArchivo);
-            }
-
-            byte[] buffer = new byte[512 * 1024];
-            int bytesRead;
-            while ((bytesRead = is.read(buffer)) != -1) {
-                fos.write(buffer, 0, bytesRead);
-            }
-        }
     }
 
     @SuppressWarnings("deprecation")
@@ -439,11 +440,13 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         gr.drawString(texto, this.getWidth() / 2 - gr.getFontMetrics().stringWidth(texto) / 2, y);
     }
 
-    // Método para reproducir música
+    /**
+     *  Método donde se carga e inicia la musica de fondo
+     */
     public void reproducirMusica(String nombreArchivo) {
         try {
-            // Cargar el archivo de audio desde la carpeta "sonidos"
-            File archivoMusica = new File("sonidos/" + nombreArchivo);
+            // Cargar el archivo de audio desde la carpeta de assets.sonidos
+            File archivoMusica = new File("assets/sonidos/" + nombreArchivo);
             AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(archivoMusica);
             clipMusica = AudioSystem.getClip();
             clipMusica.open(audioInputStream);
@@ -455,7 +458,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
-    // Método para detener la reproducción de música
+    /**
+     *  Método para detener la reproducción de música
+     */
     public void detenerMusica() {
         if (clipMusica != null && clipMusica.isRunning()) {
             clipMusica.stop();
@@ -463,50 +468,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
-    public int playGame() throws IOException {
-        cargarImagenNivel();
-        reproducirMusicaNivel();
-        this.generarBloques();
-
-        long nextTime = System.currentTimeMillis();
-        int fpsOverflow = 0;
-        int contador = 0;
-        paint(this.getGraphics());
-
-        while (true) {
-            if (!isGamePaused) {
-                manejarEntrada();
-
-                long currTime = System.currentTimeMillis();
-                if (currTime < nextTime)
-                    try {
-                        Thread.sleep(nextTime - currTime);
-                    } catch (Exception e) {
-                    }
-                else fpsOverflow++;
-                nextTime = currTime + WAIT_TIME;
-
-
-                actualizarPelotas();
-                actualizarPremios();
-
-                repaint();
-
-                if (esFinDelNivel()) {
-                    guardarTiempoNivel();
-                    break;
-                }
-            } else {
-                if (!manejarPausa()) break;
-            }
-        }
-
-        prepararSiguienteNivel();
-        detenerMusica();
-
-        return 0;
-    }
-
+    /**
+     *  Método para cargar la imagen de fondo del nivel
+     */
     private void cargarImagenNivel() throws IOException {
         BufferedImage img = null;
         try {
@@ -527,6 +491,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         reproducirMusica(nombreMusica);
     }
 
+    /**
+     *  Método que maneja la entrada del usuario
+     */
     private void manejarEntrada() {
         int i = 0;
         if (leftKeyPressed) {
@@ -549,6 +516,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
+    /**
+     *  Método que actualiza la ubicación de las pelotas
+     */
     private void actualizarPelotas() {
         for (int i = 0; i < pelotas.size(); i++) {
             Pelota pel = pelotas.get(i);
@@ -600,6 +570,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
+    /**
+     *  Método que maneja la generación de los potenciadores
+     */
     private void generarPremio(Ladrillo ladrillo) {
         int coordX = ladrillo.getCoordX() + Ladrillo.BlqWidth / 2;
         int coordY = ladrillo.getCoordY();
@@ -624,6 +597,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
+    /**
+     *  Método que actualiza la ubicación de los arkanoid.premios y maneja su recepción
+     */
     private void actualizarPremios() {
         for (int i = 0; i < premios.size(); i++) {
             Premio premio = premios.get(i);
@@ -637,6 +613,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
+    /**
+     *  Método que se encarga de aplciar el potenciddor recibido
+     */
     private void aplicarPremio(Premio premio) {
         if (premio instanceof Expansor) {
             raqueta.ampliar();
@@ -662,6 +641,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         this.startTime = 0;
     }
 
+    /**
+     *  Método que se encarga de la función de pausa
+     */
     private boolean manejarPausa() {
         isGamePaused = true;
         int choice = JOptionPane.showOptionDialog(this,
@@ -683,6 +665,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
+    /**
+     *  Método que restaura el movimiento después de una pausa
+     */
     private void restaurarMovimientoPelotas() {
         for (int i = 0; i < pelotas.size(); i++) {
             Pelota pel = pelotas.get(i);
@@ -729,6 +714,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
+    /**
+     *  Función que obtiene la dificultad a partir del modelo de ajustes
+     */
     public double getVelocidadPorDificultad() {
         double velocidad;
         switch (this.modeloAjustes.getDificultad()) {
@@ -753,6 +741,10 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
         return velocidad;
     }
+
+    /**
+     *  Movimientos del ratón
+     */
 
     @Override
     public void mouseDragged(MouseEvent evt) {
@@ -841,6 +833,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     public void mouseReleased(MouseEvent arg0) {
     }
 
+    /**
+     *  Método para actualizar el usuario, lo borra y vuelve a añadirlo con los cambios
+     */
     private void actualizarUsuario() {
 
         for (Usuario user : usuarios) {
@@ -859,6 +854,10 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             toolkit.getSystemEventQueue().getMostRecentEventTime();  // Solución de tiempo de ejecución para actualizar el cursor
             toolkit.getSystemEventQueue().postEvent(new CursorEvent(defaultCursor, toolkit.getSystemEventQueue().getMostRecentEventTime(), 0, 0, 0, null, 0));
         }*/
+
+    /**
+     *  Métodos del manejo de eventos de teclas
+     */
 
     @Override
     public void keyReleased(KeyEvent e) {
@@ -914,6 +913,10 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     }
 
 
+    /**
+     *  Generación de los bloques en función del nivel en el que te encuentras
+     *  También se generan los potenciadores
+     */
     private void generarBloques() {
         int[][] constBloques = null;
         switch (level) {
