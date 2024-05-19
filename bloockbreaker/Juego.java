@@ -140,7 +140,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     public void setLevel(int level) {
         this.level = level;
-        this.numLevels = level;
+        //this.numLevels = level;
     }
 
     public void setModelo(modelos.ModeloAjustes modeloAjustes) {
@@ -225,7 +225,10 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                 repaint();
 
                 if (esFinDelNivel()) {
+                    System.out.println("Fin del nivel");
                     guardarTiempoNivel();
+                    prepararSiguienteNivel();
+                    detenerMusica();
                     break;
                 }
             } else {
@@ -233,8 +236,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             }
         }
 
-        prepararSiguienteNivel();
-        detenerMusica();
+
 
         return 0;
     }
@@ -689,6 +691,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             restaurarMovimientoPelotas();
             return true;
         } else {
+            seleccionarNivel.setVisible(true);
             frame.dispose();
             return false;
         }
@@ -710,10 +713,14 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         premios.clear();
         Raqueta.RACKET_W = 50;
         raqueta = new Raqueta(ANCHO / 2 - Raqueta.RACKET_W / 2, 0, ANCHO, ALTO);
-
+        System.out.println("Nivel " + this.level + " completado");
+        System.out.println(this.numLevels);
+        System.out.println(this.vidas);
         if (this.level < this.numLevels && this.vidas >= 0) {
             esperarSiguienteNivel();
             inicializarNuevoNivel();
+            System.out.println("Siguiente nivel");
+
         } else if (this.level == this.numLevels) {
             repaint();
         }

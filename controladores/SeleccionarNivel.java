@@ -52,6 +52,13 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
     }
 
+    public SeleccionarNivel(Usuario usuario, ArrayList<Usuario> usuarios) {
+        this.usuario = usuario;
+        this.usuarios = usuarios;
+        this.menuBienvenida = new MenuBienvenida(usuario);
+
+    }
+
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
 
         setLayout(null);
@@ -70,6 +77,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     }
+
 
     public void iniciarBotones() {
         contenedor = new JPanel();
