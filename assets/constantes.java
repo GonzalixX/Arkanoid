@@ -61,6 +61,11 @@ public final class constantes {
             {0.700, 0.300, 0.000},
             {0.000, 0.300, 0.700}
     };
+    public static final double[][] TRITANOPIA_MATRIX = {
+            {0.950, 0.050, 0.000},
+            {0.000, 0.433, 0.567},
+            {0.000, 0.475, 0.525}
+    };
     // NIVELES
     public static final int[][] nivel1 = {
             {0, 1, 1, 1, 1, 1, 1, 1, 0},
@@ -164,11 +169,7 @@ public final class constantes {
             {-1, -1, -1, -1, -1, -1, -1, -1, 2},
             {2, 2, 2, 2, 2, 2, 2, 2, 2}
     };
-    public static final double[][] TRITANOPIA_MATRIX = {
-            {0.950, 0.050, 0.000},
-            {0.000, 0.433, 0.567},
-            {0.000, 0.475, 0.525}
-    };
+
     // POTENCIADORES
     public static int ANCHO_PREMIO = 20;
     public static int ALTO_PREMIO = 10;

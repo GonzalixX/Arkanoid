@@ -153,7 +153,8 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         } catch (IOException e) {
         }
         if (img != null) {
-            Image dimg = img.getScaledInstance(Pelota.ANCHO_PELOTA, Pelota.ALTO_PELOTA, Image.SCALE_SMOOTH);
+            BufferedImage filteredImg = FiltroModoDaltonico.aplicarModoDaltonico(img, modeloAjustes.getModoDaltonico());
+            Image dimg = filteredImg.getScaledInstance(Pelota.ANCHO_PELOTA, Pelota.ALTO_PELOTA, Image.SCALE_SMOOTH);
             this.fondoVidas = dimg;
         }
         frame.addWindowListener(new WindowAdapter() {
@@ -225,7 +226,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             }
         }
 
-        prepararSiguienteNivel();
         detenerMusica();
 
         return 0;
@@ -241,9 +241,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         // Configurar propiedades de la ventana
         frame.setResizable(false);
         //frame.setSize(ANCHO, ALTO);
-        frame.setBounds(0,0,ANCHO,ALTO);
+        frame.setBounds(0,0, ANCHO, ALTO);
         Dimension screenResolution = Toolkit.getDefaultToolkit().getScreenSize();
-        frame.setLocation((screenResolution.width - ANCHO)/2, 0);
+        frame.setLocation((screenResolution.width - ANCHO)/2, screenResolution.height/2 - ALTO/2);
 
         // Configurar el comportamiento al cerrar la ventana
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
@@ -362,10 +362,14 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     }
 
     private void pintarLadrillos(Graphics gr) {
-        if (this.ladrillos != null) {
-            for (Ladrillo ladrillo : this.ladrillos) {
-                ladrillo.paint(gr);
+        try {
+            if (this.ladrillos != null) {
+                for (Ladrillo ladrillo : this.ladrillos) {
+                    ladrillo.paint(gr);
+                }
             }
+        } catch (Exception e) {
+
         }
     }
 
@@ -677,42 +681,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
-    private void prepararSiguienteNivel() {
-        premios.clear();
-        Raqueta.RACKET_W = 50;
-        raqueta = new Raqueta(ANCHO / 2 - Raqueta.RACKET_W / 2, 0, ANCHO, ALTO);
-
-        if (this.level < this.numLevels && this.vidas >= 0) {
-            esperarSiguienteNivel();
-            inicializarNuevoNivel();
-        } else if (this.level == this.numLevels) {
-            repaint();
-        }
-    }
-
-    private void esperarSiguienteNivel() {
-        for (int y = 0; y < 5; y++) {
-            timeNextLevel = 5 - y;
-            repaint();
-            try {
-                Thread.sleep(1000);
-            } catch (Exception e) {
-                // Manejo de excepciones
-            }
-        }
-    }
-
-    private void inicializarNuevoNivel() {
-        this.pelotas.clear();
-        this.pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.ANCHO_PELOTA / 2, raqueta.getCoordY() - Raqueta.RACKET_H, ANCHO, ALTO, modeloAjustes));
-        this.level += 1;
-        this.ladrillos = null;
-        try {
-            this.playGame();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 
     /**
      *  Función que obtiene la dificultad a partir del modelo de ajustes
