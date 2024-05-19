@@ -1,6 +1,5 @@
 package bloockbreaker;
 
-import controladores.MenuBienvenida;
 import controladores.SeleccionarNivel;
 import modelos.ModeloAjustes;
 import premios.*;
@@ -20,7 +19,6 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
-import java.util.*;
 
 import static assets.constantes.*;
 
@@ -317,7 +315,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         actualizarMejorPuntuacion();
         int alturaTexto = 20 + image.getHeight(null) + 20;
         dibujarTextoCentrado(gr, mensaje, alturaTexto);
-        mostrarPuntuacion(gr, alturaTexto);
+        mostrarPuntuacion(gr);
 
         timer = new Timer();
         timer.schedule(new TimerTask() {
@@ -339,22 +337,13 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         serializarUsuarios(usuarios, archivo);
     }
 
-    private void mostrarPuntuacion(Graphics gr, int alturaInicial) throws InterruptedException {
+    private void mostrarPuntuacion(Graphics gr) throws InterruptedException {
         Font alerta = new Font("Sans Serif", Font.BOLD, 20);
         gr.setFont(alerta);
         gr.setColor(WHITE);
         String mensaje = "Su puntuacion fue de " + puntuacion + " pts";
-        alturaInicial = panelH - 100;
+        int alturaInicial = panelH - 70;
         dibujarTextoCentrado(gr, mensaje, alturaInicial);
-        mensaje = "vuelva a intentarlo";
-        alturaInicial += gr.getFontMetrics().getHeight();
-        dibujarTextoCentrado(gr, mensaje, alturaInicial);
-        mensaje = "quizas a la proxima campeon";
-        alturaInicial += gr.getFontMetrics().getHeight();
-        alerta = new Font("Sans Serif", Font.BOLD, 10);
-        gr.setFont(alerta);
-        dibujarTextoCentrado(gr, mensaje, alturaInicial);
-
     }
 
     private void actualizarComponentes(Graphics gr) {
