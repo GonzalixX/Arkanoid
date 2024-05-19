@@ -82,7 +82,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
 
         setLayout(null);
-        setTitle("Bloockcrusher");
+        setTitle(TITULO);
 
         if (archivoNoEstaVacio(archivo)) {
             usuarios = deserializarUsuarios(archivo);
@@ -186,7 +186,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
             buscarUsuario();
             SeleccionarNivel SeleccionarNivel = new SeleccionarNivel(usuario, usuarios,this);
             SeleccionarNivel.iniciarControlador(modeloAjustes);
-            this.dispose();
+            //this.dispose();
             setVisible(false);
         }
 
@@ -194,14 +194,14 @@ public class MenuBienvenida extends JFrame implements ActionListener {
 
             MenuAjustes opciones = new MenuAjustes();
             opciones.iniciarControlador(modeloAjustes, usuario);
-            this.dispose();
+            //this.dispose();
             setVisible(false);
         }
         if (e.getSource() == ranking) {
 
             Ranking ranking1 = new Ranking(usuario, usuarios);
             ranking1.iniciarControlador(modeloAjustes);
-            this.dispose();
+            //this.dispose();
             setVisible(false);
         }
 
@@ -212,7 +212,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         if (e.getSource() == cambiarUsuario) {
             InicioSesion inicioSesion = new InicioSesion();
             inicioSesion.iniciarControlador();
-            this.dispose();
+            //this.dispose();
             setVisible(false);
         }
 
