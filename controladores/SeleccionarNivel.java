@@ -62,7 +62,6 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         vista = new VistaSeleccionarNivel(this, modeloAjustes);
 
         iniciarBotones();
-        loadLevels();
         add(vista);
 
         setSize(vista.getSize());
@@ -94,7 +93,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
         n1 = new JButton("1");
         n1.setBounds(x_COMIENZA_PRIMERA_COLUMNA, y_COMIENZA_PRIMERA_FILA, 50, 50);
-        //n1.setFont(modeloAjustes.getLetra());
+        n1.setFont(new Font("Arial", Font.BOLD, 20));
         n1.setForeground(Color.white);
         n1.setBackground(Color.decode("#04398f"));
         n1.addActionListener(this);
@@ -224,51 +223,6 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
 
         vista.add(contenedor);
 
-    }
-
-    public void loadLevels() {
-        for (int i = 0; i < 9; i++) {
-            int x;
-            int y;
-            x = calculaColumna(i);
-            y = calculaFila(i);
-            System.out.println(x);
-            System.out.println(y);
-            boolean enabled = this.usuario.niveles[i];
-            if (enabled) {
-                JButton button = new JButton(String.valueOf(i + 1));
-                button.setBounds(x, y, 50, 50);
-                button.setForeground(Color.white);
-                button.setBackground(Color.decode("#04398f"));
-                button.addActionListener(this);
-                button.setBorder(BorderFactory.createLineBorder(Color.black));
-                button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-                vista.add(button);
-            } else {
-                JButton button = new JButton(lockIcon);
-                button.setBounds(x, y, 50, 50);
-                button.setForeground(Color.white);
-                button.setBackground(Color.decode("#04398f"));
-                button.addActionListener(this);
-                button.setBorder(BorderFactory.createLineBorder(Color.black));
-                button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-                vista.add(button);
-            }
-        }
-
-
-    }
-
-    public int calculaColumna(int i) {
-        if (i % NUMERO_NIVELES == 0) return x_COMIENZA_PRIMERA_COLUMNA;
-        else if (i % NUMERO_NIVELES == 1) return x_COMIENZA_SEGUNDA_COLUMNA;
-        else return x_COMIENZA_TERCERA_COLUMNA;
-    }
-
-    public int calculaFila(int i) {
-        if (i % NUMERO_NIVELES == 0) return y_COMIENZA_PRIMERA_FILA;
-        else if (i % NUMERO_NIVELES == 1) return y_COMIENZA_SEGUNDA_FILA;
-        else return y_COMIENZA_TERCERA_FILA;
     }
 
     @Override

@@ -1,25 +1,28 @@
 package vistas;
 
 import arkanoid.Usuario;
-import controladores.MenuJugar;
 import controladores.Ranking;
 import modelos.ModeloAjustes;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.Observer;
 
 public class VistaRanking extends JPanel implements Observer {
-    private Font letra2 = new Font("Arial", Font.BOLD, 32);
-    private Font letra = new Font("Arial", Font.BOLD, 16);
+    private final Font letra2 = new Font("Arial", Font.BOLD, 32);
+    private final Font letra = new Font("Arial", Font.BOLD, 16);
 
-    private Ranking controlador;
-    private ModeloAjustes modeloAjustes;
-    private ArrayList<Usuario> usuarios;
-
+    private final Ranking controlador;
+    private final ModeloAjustes modeloAjustes;
+    private final ArrayList<Usuario> usuarios;
+    private final int y_COMIENZA_CONTENIDO = 240;
+    private final int x_COMIENZA_CONTENIDO = 80;
+    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/trofeo.png"));
+    private final Image trofeoImg = icon1.getImage();
+    private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(200, 200, 100));
+    private JLabel imagen;
 
 
     public VistaRanking(Ranking controlador, ModeloAjustes modeloAjustes, ArrayList<Usuario> usuarios) {
@@ -28,6 +31,7 @@ public class VistaRanking extends JPanel implements Observer {
         this.modeloAjustes = modeloAjustes;
         this.usuarios = usuarios;
 
+        setImages();
         aniadirEtiquetas();
 
         Color DARK_BLUE = new Color(0, 0, 50);
@@ -37,11 +41,21 @@ public class VistaRanking extends JPanel implements Observer {
 
     }
 
+    public void setImages() {
+        imagen = new JLabel(trofeoIcon);
+        imagen.setBounds(100, 30, 200, 200);
+        // back = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/fondo_login2.jpg")));
+        // back.setBounds(0, 0, 410, 675);
+        // back.add(imagen);
+        //add(back);
+        add(imagen);
+    }
+
     public void aniadirEtiquetas() {
 
         JLabel tituloRanking = new JLabel("RANKING");
         tituloRanking.setFont(letra2);
-        tituloRanking.setBounds(130,30,250,40);
+        tituloRanking.setBounds(x_COMIENZA_CONTENIDO, y_COMIENZA_CONTENIDO, 250, 40);
         tituloRanking.setForeground(Color.yellow);
         add(tituloRanking);
 
@@ -55,7 +69,7 @@ public class VistaRanking extends JPanel implements Observer {
         for (Usuario user : top10) {
             JLabel nombreLabel = new JLabel((i+1) +". " +user.getNombre() + " : " + user.getPuntuacion() + " puntos");
             // Agregar los JLabels al JPanel
-            nombreLabel.setBounds(100,(150 +(i*30)),250,30);
+            nombreLabel.setBounds(x_COMIENZA_CONTENIDO, (y_COMIENZA_CONTENIDO + 40 + (i * 30)), 250, 30);
             nombreLabel.setFont(letra);
             nombreLabel.setForeground(Color.white);
             add(nombreLabel);
