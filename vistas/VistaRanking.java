@@ -19,7 +19,7 @@ public class VistaRanking extends JPanel implements Observer {
     private final ArrayList<Usuario> usuarios;
     private final int y_COMIENZA_CONTENIDO = 240;
     private final int x_COMIENZA_CONTENIDO = 80;
-    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/trofeo.png"));
+    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../assets/imagenes/trofeo.png"));
     private final Image trofeoImg = icon1.getImage();
     private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(200, 200, 100));
     private JLabel imagen;

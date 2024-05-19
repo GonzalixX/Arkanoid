@@ -39,7 +39,7 @@ public class VistaSeleccionarNivel extends JPanel implements Observer {
     }
 
     public void setImages() {
-        imagen = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/bloockcrusher_sinFondo.png")));
+        imagen = new JLabel(new ImageIcon(getClass().getResource("../assets/imagenes/bloockcrusher_sinFondo.png")));
         imagen.setBounds(0, 30, 400, 246);
         // back = new JLabel(new ImageIcon(getClass().getResource("../Imagenes/fondo_login2.jpg")));
         // back.setBounds(0, 0, 410, 675);

@@ -10,6 +10,8 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import static assets.constantes.*;
+
 public class InicioSesion extends JFrame implements ActionListener {
 
     private JButton iniciar, salir;
@@ -17,7 +19,7 @@ public class InicioSesion extends JFrame implements ActionListener {
     private VistaIniciarSesion vista;
     private ModeloInicio modeloInicio;
     private Usuario usuario;
-    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/arrow_enter.png"));
+    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../assets/imagenes/arrow_enter.png"));
     private final Image enterImg = icon13.getImage();
     private final ImageIcon enterIcon = new ImageIcon(enterImg.getScaledInstance(20, 20, 100));
 
@@ -69,7 +71,7 @@ public class InicioSesion extends JFrame implements ActionListener {
     public void addButton() {
 
         salir = new JButton("Salir");
-        salir.setBounds(90, 600, 240, 30);
+        salir.setBounds(x_EMPIEZA_CONTENIDO, 600, ANCHO_BOTON_GRANDE, ALTO_BOTON_GRANDE);
         salir.setFont(modeloInicio.getLetra());
         salir.setForeground(Color.white);
         salir.setBackground(Color.red);
@@ -83,7 +85,7 @@ public class InicioSesion extends JFrame implements ActionListener {
 
         // texto de inicio de sesión
         JLabel texto = new JLabel("Nombre de usuario");
-        texto.setBounds(90, 270, 240, 30);
+        texto.setBounds(x_EMPIEZA_CONTENIDO, 270, ANCHO_BOTON_GRANDE, ALTO_BOTON_GRANDE);
         texto.setFont(modeloInicio.getLetra());
         texto.setForeground(Color.white);
         // boton de inciar sesion

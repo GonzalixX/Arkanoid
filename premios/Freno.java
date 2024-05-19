@@ -12,7 +12,7 @@ public class Freno extends Premio {
 
     public Freno(int posx, int posy) {
         super(posx, posy, PW, PH);
-        //setFondo(new ImageIcon(this.getClass().getResource("/imagenes/frenar.png")).getImage());
+        //setFondo(new ImageIcon(this.getClass().getResource("/assets.imagenes/frenar.png")).getImage());
         redimensionarImagen();
     }
 

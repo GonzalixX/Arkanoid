@@ -14,7 +14,7 @@ public class Reductor extends Premio {
         super(posx, posy, PW, PH);
         redimensionarImagen();
 
-        //setFondo(new ImageIcon(this.getClass().getResource("/imagenes/reducir.png")).getImage());
+        //setFondo(new ImageIcon(this.getClass().getResource("/assets.imagenes/reducir.png")).getImage());
     }
 
     public void redimensionarImagen() {

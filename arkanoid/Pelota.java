@@ -1,13 +1,13 @@
 package arkanoid;
 
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Image;
+import javax.imageio.ImageIO;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
-import javax.imageio.ImageIO;
-import javax.sound.sampled.*;
 
 public class Pelota {
 
@@ -53,10 +53,10 @@ public class Pelota {
         this.bdx = 0;
         this.bdy = 0;
         try {
-            InputStream imgStream = getClass().getResourceAsStream("/imagenes/bola_trans.png");
+            InputStream imgStream = getClass().getResourceAsStream("/assets/imagenes/bola_trans.png");
             BufferedImage img = ImageIO.read(imgStream);
             if (img != null) {
-                Image dimg = img.getScaledInstance(this.BW, this.BH, Image.SCALE_SMOOTH);
+                Image dimg = img.getScaledInstance(BW, BH, Image.SCALE_SMOOTH);
                 this.fondo = dimg;
             }
         } catch (IOException e) {
@@ -200,11 +200,7 @@ public class Pelota {
     }
 
     private boolean manejarReboteConLadrillo(int posX, int posY, Ladrillo ladrillo) {
-        boolean rebote = false;
-
-        if (colisionHorizontal(posX, ladrillo)) {
-            rebote = true;
-        }
+        boolean rebote = colisionHorizontal(posX, ladrillo);
 
         if (colisionVertical(posY, ladrillo)) {
             if (rebote) {

@@ -45,9 +45,9 @@ public class Raqueta {
         Raqueta.RACKET_H = 10 + 5 * altoVentana / 450;
         this.racketX = coordX;
         this.racketY = coordY;
-        this.fondo_der = new ImageIcon(this.getClass().getResource("/imagenes/raq_r.png")).getImage();
-        this.fondo_cen = new ImageIcon(this.getClass().getResource("/imagenes/raq_c.png")).getImage();
-        this.fondo_izq = new ImageIcon(this.getClass().getResource("/imagenes/raq_l.png")).getImage();
+        this.fondo_der = new ImageIcon(this.getClass().getResource("/assets/imagenes/raq_r.png")).getImage();
+        this.fondo_cen = new ImageIcon(this.getClass().getResource("/assets/imagenes/raq_c.png")).getImage();
+        this.fondo_izq = new ImageIcon(this.getClass().getResource("/assets/imagenes/raq_l.png")).getImage();
     }
 
     public int getCoordX() {
@@ -64,15 +64,15 @@ public class Raqueta {
 
 
     public double getDesplazamiento() {
-        return this.DESPL;
+        return DESPL;
     }
 
     public void moverDcha() {
-        this.racketX = this.racketX + this.DESPL;
+        this.racketX = this.racketX + DESPL;
     }
 
     public void moverIzda() {
-        this.racketX = this.racketX - this.DESPL;
+        this.racketX = this.racketX - DESPL;
     }
 
     public double[] calcularCentroRaqueta() {

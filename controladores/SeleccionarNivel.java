@@ -31,12 +31,12 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     private VistaSeleccionarNivel vista;
     private final MenuJugar menuJugar;
     private boolean controlSonido;
-    private final ImageIcon icon = new ImageIcon(getClass().getResource("../Imagenes/candado.png"));
+    private final ImageIcon icon = new ImageIcon(getClass().getResource("../assets/imagenes/candado.png"));
     private JMenuBar menu;
     private JMenu atras;
     private final Image lockImg = icon.getImage();
     private final ImageIcon lockIcon = new ImageIcon(lockImg.getScaledInstance(20, 20, 100));
-    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
+    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../assets/imagenes/atras.png"));
     private final Image atrasImg = icon13.getImage();
     private final ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
     private final Usuario usuario;

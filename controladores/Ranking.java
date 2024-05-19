@@ -17,7 +17,7 @@ public class Ranking extends JFrame implements ActionListener {
     private JMenu atras2;
     private JMenuItem volver;
     private ModeloAjustes modeloAjustes;
-    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
+    private final ImageIcon icon13 = new ImageIcon(getClass().getResource("../assets/imagenes/atras.png"));
     private final Image atrasImg = icon13.getImage();
     private final ImageIcon atrasIcon = new ImageIcon(atrasImg.getScaledInstance(50, 50, 100));
     private final Usuario usuario;

@@ -4,6 +4,9 @@ import modelos.ModeloAjustes;
 import premios.*;
 
 import javax.imageio.ImageIO;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 import javax.swing.*;
 import javax.swing.event.MouseInputListener;
 import java.awt.*;
@@ -13,9 +16,8 @@ import java.io.*;
 import java.sql.Time;
 import java.util.ArrayList;
 import java.util.Random;
-import javax.sound.sampled.*;
-import java.awt.event.WindowEvent;
 
+import static assets.constantes.*;
 
 public class Juego extends JPanel implements MouseInputListener, KeyListener, Runnable {
 
@@ -62,21 +64,21 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     /**
      * ArrayList contenedor de las pelotas
      */
-    private ArrayList<Pelota> pelotas = new ArrayList<Pelota>();
+    private final ArrayList<Pelota> pelotas = new ArrayList<Pelota>();
 
-    private ArrayList<Premio> premios = new ArrayList<Premio>();
+    private final ArrayList<Premio> premios = new ArrayList<Premio>();
 
     public Raqueta raqueta;
 
     public boolean victoria = false;
 
-    private ArrayList<Object> pauseX = new ArrayList<Object>();
+    private final ArrayList<Object> pauseX = new ArrayList<Object>();
 
-    private ArrayList<Object> pauseY = new ArrayList<Object>();
+    private final ArrayList<Object> pauseY = new ArrayList<Object>();
 
     private ArrayList<Ladrillo> ladrillos = null;
 
-    private ArrayList<Time> timeLevels = new ArrayList<Time>();
+    private final ArrayList<Time> timeLevels = new ArrayList<Time>();
 
 
     private long startTime = 0;
@@ -111,9 +113,9 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     private boolean isGamePaused = false;
     private ModeloAjustes modeloAjustes;
-    private Usuario usuario;
+    private final Usuario usuario;
     private ArrayList<Usuario> usuarios = new ArrayList<>();
-    private String archivo = "Usuarios.dat";
+    private final String archivo = "Usuarios.dat";
     public Juego(Usuario usuario, ArrayList<Usuario> usuarios){
         this.usuario = usuario;
         this.usuarios = usuarios;
@@ -127,7 +129,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         frame = new JFrame("Bloockcrusher");
         Pelota pelota = new Pelota(0, 0, FRAME_W, FRAME_H);
         try {
-            InputStream imgStream = getClass().getResourceAsStream("/imagenes/corazon.png");
+            InputStream imgStream = getClass().getResourceAsStream("/assets/imagenes/corazon.png");
             img = ImageIO.read(imgStream);
         } catch (IOException e) {
         }
@@ -290,7 +292,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private void mostrarGameOver(Graphics gr) {
         gr.setColor(Color.black);
         gr.fillRect(0, 0, panelW, panelH);
-        this.setImage("/imagenes/Game-over-Transparent-Image.png");
+        this.setImage("/assets/imagenes/Game-over-Transparent-Image.png");
         gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 20, null);
 
         Font alerta = new Font("Sans Serif", Font.BOLD, 30);
@@ -424,7 +426,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         usuario.niveles[level] = true;
         actualizarUsuario();
         serializarUsuarios(usuarios, archivo);
-        this.setImage("/imagenes/imagen_victoria.jpeg");
+        this.setImage("/assets/imagenes/imagen_victoria.jpeg");
         gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 0, null);
 
         gr.setColor(Color.white);
@@ -521,7 +523,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private void cargarImagenNivel() throws IOException {
         BufferedImage img = null;
         try {
-            InputStream imgStream = getClass().getResourceAsStream("../imagenes/nivel" + this.level + ".png");
+            InputStream imgStream = getClass().getResourceAsStream("../assets/imagenes/nivel" + this.level + ".png");
             img = ImageIO.read(imgStream);
         } catch (IOException e) {
             // Manejo de excepciones
@@ -902,7 +904,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         if (e.getKeyCode() == KeyEvent.VK_LEFT) {
             leftKeyPressed = true;
         }
-        ;
         int keyCode = e.getKeyCode();
         if (keyCode == KeyEvent.VK_ESCAPE) {
             pauseX.removeAll(pauseX);
@@ -928,133 +929,34 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
 
     private void generarBloques() {
-        int constBloques[][] = null;
+        int[][] constBloques = null;
         switch (level) {
             case 1:
-                constBloques = new int[][]{
-                        /*{0,0,0,0,0,0,0,0,0},
-                        {0,0,0,0,0,0,0,0,0},
-                        {0,0,0,0,0,0,0,0,0},
-        {0,0,0,0,0,0,1,0,0}
-                        */
-                        {0, 1, 1, 1, 1, 1, 1, 1, 0},
-                        {0, 1, 1, 1, 1, 1, 1, 1, 0},
-                        {0, 0, 0, 0, 0, 0, 0, 0, 0},
-                        {0, 1, 1, 1, 1, 1, 1, 1, 0},
-                        {0, 1, 1, 1, 1, 1, 1, 1, 0}
-
-                };
+                constBloques = nivel1;
                 break;
             case 2:
-                constBloques = new int[][]{
-                        {0, 1, 1, 1, 0, 1, 1, 1, 0},
-                        {0, 0, 0, 0, 0, 0, 0, 0, 0},
-                        {0, 0, 2, 0, 0, 0, 2, 0, 0},
-                        {0, 0, 0, 0, 0, 0, 0, 0, 0},
-                        {0, 0, 0, 0, 2, 0, 0, 0, 0},
-                        {0, 0, 1, 0, 0, 0, 1, 0, 0},
-                        {0, 0, 1, 1, 1, 1, 1, 0, 0},
-                        {0, 0, 0, 0, 0, 0, 0, 0, 0}
-                };
+                constBloques = nivel2;
                 break;
             case 3:
-                constBloques = new int[][]{
-                        {3, 0, 3, 0, 3, 0, 3, 0, 3},
-                        {3, 0, 3, 0, 3, 0, 3, 0, 3},
-                        {3, 0, 3, 0, 3, 0, 3, 0, 3},
-                        {3, 0, 3, 0, 3, 0, 3, 0, 3},
-                        {3, 0, 3, 0, 3, 0, 3, 0, 3},
-                        {3, 0, 3, 0, 3, 0, 3, 0, 3},
-                        {3, 0, 3, 0, 3, 0, 3, 0, 3},
-                        {3, 0, 3, 0, 3, 0, 3, 0, 3},
-                        {3, 0, 3, 0, 3, 0, 3, 0, 3}
-                };
+                constBloques = nivel3;
                 break;
             case 4:
-                constBloques = new int[][]{
-                        {0, 0, 0, 2, 2, 2, 0, 0, 0},
-                        {0, 2, 2, 2, 4, 2, 2, 2, 0},
-                        {2, 2, 2, 2, 2, 2, 2, 2, 2},
-                        {0, 0, 0, 0, 0, 0, 0, 0, 0},
-                        {0, 0, 0, 0, 0, 0, 0, 0, 0},
-                        {0, 0, 0, 0, 0, 0, 0, 0, 0},
-                        {-1, -1, -1, 3, 3, 3, -1, -1, -1},
-                        {0, 0, 0, 1, 1, 1, 0, 0, 0},
-                        {0, 0, 0, 1, 1, 1, 0, 0, 0},
-                        {0, 0, 0, 1, 1, 1, 0, 0, 0}
-                };
+                constBloques = nivel4;
                 break;
             case 5:
-                constBloques = new int[][]{
-                        {0, 0, 0, 0, 0, 0, 0, 0, 0},
-                        {0, 0, 0, 5, 5, 5, 0, 0, 0},
-                        {0, 0, 5, 0, 0, 0, 5, 0, 0},
-                        {0, 0, 5, 0, 4, 0, 5, 0, 0},
-                        {0, 0, 5, 0, 0, 0, 5, 0, 0},
-                        {0, 0, 0, 5, 5, 5, 0, 0, 0},
-                        {0, 0, 0, 0, 0, 0, 0, 0, 0},
-                        {0, 0, 0, 0, 0, 0, 0, 0, 0},
-                        {1, 2, 3, 4, 5, 4, 3, 2, 1},
-                        {2, 2, 2, 2, 2, 2, 2, 2, 2},
-                        {2, 2, 2, 2, 2, 2, 2, 2, 2}
-                };
+                constBloques = nivel5;
                 break;
             case 6:
-                constBloques = new int[][]{
-                        {4, 0, 0, 0, -1, 0, 0, 0, 4},
-                        {0, 5, 0, 0, -1, 0, 0, 5, 0},
-                        {0, 0, 4, 0, -1, 0, 4, 0, 0},
-                        {0, 0, 0, 3, -1, 3, 0, 0, 0},
-                        {0, 0, 4, 0, -1, 0, 4, 0, 0},
-                        {0, 5, 0, 0, -1, 0, 0, 5, 0},
-                        {6, 0, 0, 0, -1, 0, 0, 0, 6},
-                        {0, 5, 0, 0, -1, 0, 0, 5, 0},
-                        {0, 0, 4, 0, -1, 0, 4, 0, 0},
-                        {0, 0, 0, 3, -1, 3, 0, 0, 0},
-                        {0, 0, 4, 0, -1, 0, 4, 0, 0},
-                        {0, 5, 0, 0, -1, 0, 0, 5, 0},
-                        {6, 0, 0, 0, -1, 0, 0, 0, 6}
-                };
+                constBloques = nivel6;
                 break;
             case 7:
-                constBloques = new int[][]{
-                        {2, 0, 0, 0, 3, 0, 0, 0, 2},
-                        {0, 2, 0, 0, 3, 0, 0, 2, 0},
-                        {0, 0, 2, 0, 3, 0, 2, 0, 0},
-                        {0, 0, 0, 2, 3, 2, 0, 0, 0},
-                        {5, 5, 5, 5, 7, 5, 5, 5, 5},
-                        {0, 0, 0, 2, 3, 2, 0, 0, 0},
-                        {0, 0, 2, 0, 3, 0, 2, 0, 0},
-                        {0, 2, 0, 0, 3, 0, 0, 2, 0},
-                        {2, 0, 0, 0, 3, 0, 0, 0, 2}
-                };
+                constBloques = nivel7;
                 break;
             case 8:
-                constBloques = new int[][]{
-                        {0, 0, 0, 0, 3, 0, 0, 0, 0},
-                        {0, 0, 0, 3, 4, 3, 0, 0, 0},
-                        {0, 0, 3, 4, 6, 4, 3, 0, 0},
-                        {0, 3, 4, 6, 8, 6, 4, 3, 0},
-                        {0, 0, 3, 4, 6, 4, 3, 0, 0},
-                        {-1, 0, 0, 3, 4, 3, 0, 0, -1},
-                        {-1, -1, 0, 0, 3, 0, 0, -1, -1},
-                        {-1, 0, 0, 3, 4, 3, 0, 0, -1},
-                        {0, 0, 3, 4, 6, 4, 3, 0, 0},
-                        {0, 3, 4, 6, 8, 6, 4, 3, 0},
-                        {0, 0, 3, 4, 6, 4, 3, 0, 0},
-                        {0, 0, 0, 3, 4, 3, 0, 0, 0},
-                        {0, 0, 0, 0, 3, 0, 0, 0, 0}
-                };
+                constBloques = nivel8;
                 break;
             case 9:
-                constBloques = new int[][]{
-                        {0, 0, 8, 7, 8, 7, 8, 7, 8},
-                        {0, 0, 7, 8, 7, 8, 7, 8, 7},
-                        {0, -1, -1, -1, -1, -1, -1, -1, 0},
-                        {0, 0, 0, 0, 0, 0, 0, 0, 0},
-                        {-1, -1, -1, -1, -1, -1, -1, -1, 2},
-                        {2, 2, 2, 2, 2, 2, 2, 2, 2}
-                };
+                constBloques = nivel9;
                 break;
             default:
                 break;

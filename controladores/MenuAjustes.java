@@ -11,15 +11,14 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import static assets.constantes.*;
+
 public class MenuAjustes extends JFrame implements ActionListener, ChangeListener {
 
-    private final Color DARK_BLUE = new Color(0, 0, 50);
-    private final int x_EMPIEZA_CONTENIDO = 80;
-    private final int x_EMPIEZA_SEGUNDA_COLUMNA = 210;
-    private final int longitud_BOTON = 110;
+
     private Usuario usuario;
     private VistaOpciones vista;
-    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/save.png"));
+    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../assets/imagenes/save.png"));
     private JSlider sliderDificultad;
     private ModeloAjustes modeloAjustes;
     //private final ImageIcon atrasIcon = new ImageIcon(new ImageIcon(getClass().getResource("../Imagenes/atras.png")).getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH));
@@ -53,7 +52,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
 
         contenedor = new JPanel();
         contenedor.setLayout(null);
-        contenedor.setBounds(0, 0, 410, 675);
+        contenedor.setBounds(0, 0, ANCHO, ALTO);
         contenedor.setBackground(DARK_BLUE);
 
         atras = new JButton("MENÚ PRINCIPAL");
@@ -67,7 +66,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         contenedor.add(atras);
 
         NoDaltonico = new JButton("No");
-        NoDaltonico.setBounds(x_EMPIEZA_CONTENIDO, 315, longitud_BOTON, 30);
+        NoDaltonico.setBounds(x_EMPIEZA_CONTENIDO, 315, longitud_BOTON_AJUSTES, ANCHO_BOTON_GRANDE);
         NoDaltonico.setFont(new Font("Tahome", Font.BOLD, 12));
         NoDaltonico.setForeground(Color.white);
         NoDaltonico.setBackground(Color.decode("#04398f"));
@@ -76,7 +75,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         vista.add(NoDaltonico);
 
         Protanopia = new JButton("Protanopia");
-        Protanopia.setBounds(x_EMPIEZA_SEGUNDA_COLUMNA, 315, longitud_BOTON, 30);
+        Protanopia.setBounds(x_EMPIEZA_SEGUNDA_COLUMNA, 315, longitud_BOTON_AJUSTES, ALTO_BOTON_GRANDE);
         Protanopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Protanopia.setForeground(Color.white);
         Protanopia.setBackground(Color.decode("#04398f"));
@@ -85,7 +84,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         vista.add(Protanopia);
 
         Deuteranopia = new JButton("Deuteranopia");
-        Deuteranopia.setBounds(x_EMPIEZA_CONTENIDO, 350, longitud_BOTON, 30);
+        Deuteranopia.setBounds(x_EMPIEZA_CONTENIDO, 350, longitud_BOTON_AJUSTES, ALTO_BOTON_GRANDE);
         Deuteranopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Deuteranopia.setForeground(Color.white);
         Deuteranopia.setBackground(Color.decode("#04398f"));
@@ -94,7 +93,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         vista.add(Deuteranopia);
 
         Tritanopia = new JButton("Tritanopia");
-        Tritanopia.setBounds(x_EMPIEZA_SEGUNDA_COLUMNA, 350, longitud_BOTON, 30);
+        Tritanopia.setBounds(x_EMPIEZA_SEGUNDA_COLUMNA, 350, longitud_BOTON_AJUSTES, ALTO_BOTON_GRANDE);
         Tritanopia.setFont(new Font("Tahome", Font.BOLD, 12));
         Tritanopia.setForeground(Color.white);
         Tritanopia.setBackground(Color.decode("#04398f"));
@@ -111,7 +110,7 @@ public class MenuAjustes extends JFrame implements ActionListener, ChangeListene
         vista.add(sliderDificultad);
 
         guardar = new JButton(saveIcon);
-        guardar.setBounds(290, 600, 30, 30);
+        guardar.setBounds(290, 600, 30, ALTO_BOTON_GRANDE);
         guardar.setBackground(Color.decode("#F85BA1"));
         guardar.addActionListener(this);
         guardar.setBorder(BorderFactory.createLineBorder(Color.white));

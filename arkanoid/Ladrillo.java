@@ -29,7 +29,7 @@ public class Ladrillo {
 
     private int premio = 0;
 
-    private ModeloAjustes modeloAjustes;
+    private final ModeloAjustes modeloAjustes;
 
 
     public Ladrillo(int posX, int posY, int life, int anchoVentana, int altoVentana, ModeloAjustes modeloAjustes) {
@@ -40,11 +40,11 @@ public class Ladrillo {
         this.setLifes(life);
         this.modeloAjustes = modeloAjustes;
 
-//this.fondo = new ImageIcon(this.getClass().getResource("/imagenes/ladrillo.png")).getImage();  ya no nos hace falta
+//this.fondo = new ImageIcon(this.getClass().getResource("/assets.imagenes/ladrillo.png")).getImage();  ya no nos hace falta
         BufferedImage img = null;
         //con esto conseguiremos reescalar la imagen, se utiliza un código similar al usado en los fondos
         try {
-            InputStream imgStream = getClass().getResourceAsStream("/imagenes/ladrillo.png");
+            InputStream imgStream = getClass().getResourceAsStream("/assets/imagenes/ladrillo.png");
             img = ImageIO.read(imgStream);
         } catch (IOException e) {
             //podemos poner una excepción, da igual

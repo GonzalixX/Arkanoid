@@ -18,9 +18,11 @@ import java.awt.event.ActionListener;
 import java.io.*;
 import java.util.ArrayList;
 
+import static assets.constantes.*;
+
 public class MenuBienvenida extends JFrame implements ActionListener {
 
-    private static final int x_COMIENZA_COMPONENTE = 80;
+
     private final String nombre = "/Sonidos/mInicio.aiff";
     private VistaInicio vista;
     private ModeloAjustes modeloAjustes;
@@ -33,15 +35,15 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     private JButton jugar, opciones, ranking, salir, cambiarUsuario;
     private JPanel contenedor;
     // crear los iconos para los botones
-    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/trofeo.png"));
+    private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../assets/imagenes/trofeo.png"));
     private final Image trofeoImg = icon1.getImage();
     private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(20, 20, 100));
 
-    private final ImageIcon icon2 = new ImageIcon(getClass().getResource("../Imagenes/ajustes.png"));
+    private final ImageIcon icon2 = new ImageIcon(getClass().getResource("../assets/imagenes/ajustes.png"));
     private final Image ajustesImg = icon2.getImage();
     private final ImageIcon ajustesIcon = new ImageIcon(ajustesImg.getScaledInstance(20, 20, 100));
 
-    private final ImageIcon icon3 = new ImageIcon(getClass().getResource("../Imagenes/powerOff.png"));
+    private final ImageIcon icon3 = new ImageIcon(getClass().getResource("../assets/imagenes/powerOff.png"));
     private final Image poweroffImg = icon3.getImage();
     private final ImageIcon poweroffIcon = new ImageIcon(poweroffImg.getScaledInstance(20, 20, 100));
     Color DARK_BLUE = new Color(0, 0, 50);
@@ -86,8 +88,8 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     public void loadWelcomeMessage() {
         welcome = new JLabel("Bienvenido,");
         uName = new JLabel(usuario.getNombre());
-        welcome.setBounds(x_COMIENZA_COMPONENTE, 280, 240, 60);
-        uName.setBounds(x_COMIENZA_COMPONENTE, 310, 240, 60);
+        welcome.setBounds(x_EMPIEZA_CONTENIDO, 280, ANCHO_BOTON_GRANDE, ALTO_BOTON_GRANDE * 2);
+        uName.setBounds(x_EMPIEZA_CONTENIDO, 310, ANCHO_BOTON_GRANDE, ALTO_BOTON_GRANDE * 2);
         welcome.setFont(new Font("Arial", Font.BOLD, 30));
         welcome.setForeground(Color.white);
         uName.setForeground(Color.yellow);
@@ -106,7 +108,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         contenedor.setVisible(true);
 
         jugar = new JButton("JUGAR");
-        jugar.setBounds(x_COMIENZA_COMPONENTE, 400, 240, 120);
+        jugar.setBounds(x_EMPIEZA_CONTENIDO, 400, ANCHO_BOTON_GRANDE, ALTO_BOTON_GRANDE * 4);
         //jugar.setFont(modeloAjustes.getLetra());
         jugar.setForeground(Color.black);
         jugar.setBackground(Color.decode("#22FD2D"));
@@ -117,7 +119,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         contenedor.add(jugar);
 
         ranking = new JButton(trofeoIcon);
-        ranking.setBounds(x_COMIENZA_COMPONENTE, 600, 30, 30);
+        ranking.setBounds(x_EMPIEZA_CONTENIDO, 600, 30, 30);
         ranking.setBackground(Color.decode("#F85BA1"));
         ranking.addActionListener(this);
         ranking.setBorder(BorderFactory.createLineBorder(Color.white));
@@ -144,7 +146,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         contenedor.add(salir);
 
         cambiarUsuario = new JButton("CAMBIAR USUARIO");
-        cambiarUsuario.setBounds(x_COMIENZA_COMPONENTE, 565, 240, 30);
+        cambiarUsuario.setBounds(x_EMPIEZA_CONTENIDO, 565, 240, 30);
         //opciones.setFont(modeloAjustes.getLetra());
         cambiarUsuario.setForeground(Color.black);
         cambiarUsuario.setBackground(Color.decode("#35C6FE"));

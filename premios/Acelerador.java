@@ -12,7 +12,7 @@ public class Acelerador extends Premio {
 
     public Acelerador(int posx, int posy) {
         super(posx, posy, PW, PH);
-        //setFondo(new ImageIcon(this.getClass().getResource("/imagenes/acelerar.png")).getImage());
+        //setFondo(new ImageIcon(this.getClass().getResource("/assets.imagenes/acelerar.png")).getImage());
         redimensionarImagen();
     }
 

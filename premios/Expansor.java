@@ -13,7 +13,7 @@ public class Expansor extends Premio {
     public Expansor(int posx, int posy) {
         super(posx, posy, PW, PH);
         redimensionarImagen();
-        //setFondo(new ImageIcon(this.getClass().getResource("/imagenes/expandir.png")).getImage());
+        //setFondo(new ImageIcon(this.getClass().getResource("/assets.imagenes/expandir.png")).getImage());
     }
 
     public void redimensionarImagen() {
