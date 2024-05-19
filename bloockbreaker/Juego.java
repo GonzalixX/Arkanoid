@@ -1,6 +1,5 @@
 package bloockbreaker;
 
-import controladores.MenuBienvenida;
 import controladores.SeleccionarNivel;
 import modelos.ModeloAjustes;
 import premios.*;
@@ -20,7 +19,6 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Timer;
 import java.util.TimerTask;
-import java.util.*;
 
 import static assets.constantes.*;
 
@@ -140,7 +138,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     public void setLevel(int level) {
         this.level = level;
-        this.numLevels = level;
+        //this.numLevels = level;
     }
 
     public void setModelo(modelos.ModeloAjustes modeloAjustes) {
@@ -226,15 +224,16 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                 repaint();
 
                 if (esFinDelNivel()) {
+                    System.out.println("Fin del nivel");
                     guardarTiempoNivel();
+                    prepararSiguienteNivel();
+                    detenerMusica();
                     break;
                 }
             } else {
                 if (!manejarPausa()) break;
             }
         }
-
-        detenerMusica();
 
         return 0;
     }
@@ -315,7 +314,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         actualizarMejorPuntuacion();
         int alturaTexto = 20 + image.getHeight(null) + 20;
         dibujarTextoCentrado(gr, mensaje, alturaTexto);
-        mostrarPuntuacion(gr, alturaTexto);
+        mostrarPuntuacion(gr);
 
         timer = new Timer();
         timer.schedule(new TimerTask() {
@@ -337,22 +336,13 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         serializarUsuarios(usuarios, archivo);
     }
 
-    private void mostrarPuntuacion(Graphics gr, int alturaInicial) throws InterruptedException {
+    private void mostrarPuntuacion(Graphics gr) throws InterruptedException {
         Font alerta = new Font("Sans Serif", Font.BOLD, 20);
         gr.setFont(alerta);
         gr.setColor(WHITE);
         String mensaje = "Su puntuacion fue de " + puntuacion + " pts";
-        alturaInicial = panelH - 100;
+        int alturaInicial = panelH - 70;
         dibujarTextoCentrado(gr, mensaje, alturaInicial);
-        mensaje = "vuelva a intentarlo";
-        alturaInicial += gr.getFontMetrics().getHeight();
-        dibujarTextoCentrado(gr, mensaje, alturaInicial);
-        mensaje = "quizas a la proxima campeon";
-        alturaInicial += gr.getFontMetrics().getHeight();
-        alerta = new Font("Sans Serif", Font.BOLD, 10);
-        gr.setFont(alerta);
-        dibujarTextoCentrado(gr, mensaje, alturaInicial);
-
     }
 
     private void actualizarComponentes(Graphics gr) {
@@ -693,6 +683,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             restaurarMovimientoPelotas();
             return true;
         } else {
+            seleccionarNivel.setVisible(true);
             frame.dispose();
             return false;
         }
@@ -707,6 +698,48 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             if (pel.getMovX() == 0 && pel.getMovY() == 0) {
                 pelotas.remove(i);
             }
+        }
+    }
+
+
+    private void prepararSiguienteNivel() {
+        premios.clear();
+        Raqueta.RACKET_W = 50;
+        raqueta = new Raqueta(ANCHO / 2 - Raqueta.RACKET_W / 2, 0, ANCHO, ALTO);
+        System.out.println("Nivel " + this.level + " completado");
+        System.out.println(this.numLevels);
+        System.out.println(this.vidas);
+        if (this.level < this.numLevels && this.vidas >= 0) {
+            esperarSiguienteNivel();
+            inicializarNuevoNivel();
+            System.out.println("Siguiente nivel");
+
+        } else if (this.level == this.numLevels) {
+            repaint();
+        }
+    }
+
+    private void esperarSiguienteNivel() {
+        for (int y = 0; y < 5; y++) {
+            timeNextLevel = 5 - y;
+            repaint();
+            try {
+                Thread.sleep(1000);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    private void inicializarNuevoNivel() {
+        this.pelotas.clear();
+        this.pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.ANCHO_PELOTA / 2, raqueta.getCoordY() - Raqueta.RACKET_H, ANCHO, ALTO, modeloAjustes));
+        this.level += 1;
+        this.ladrillos = null;
+        try {
+            this.playGame();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
