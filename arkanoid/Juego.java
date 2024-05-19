@@ -292,7 +292,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private void mostrarGameOver(Graphics gr) {
         gr.setColor(Color.black);
         gr.fillRect(0, 0, panelW, panelH);
-        this.setImage("/assets/imagenes/Game-over-Transparent-Image.png");
+        this.setImage("/assets/imagenes/Game-over-Transparent.Image.png");
         gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 20, null);
 
         Font alerta = new Font("Sans Serif", Font.BOLD, 30);
@@ -426,7 +426,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         usuario.niveles[level] = true;
         actualizarUsuario();
         serializarUsuarios(usuarios, archivo);
-        this.setImage("/assets/imagenes/imagen_victoria.jpeg");
+        this.setImage("/assets/imagenes/imagen_victoria.jpeg.png");
         gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 0, null);
 
         gr.setColor(Color.white);
