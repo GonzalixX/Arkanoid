@@ -108,7 +108,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
         n2.setEnabled(usuario.niveles[1]);
         n2.setBounds(x_COMIENZA_SEGUNDA_COLUMNA, y_COMIENZA_PRIMERA_FILA, 50, 50);
-        //n2.setFont(modeloAjustes.getLetra());
+        n2.setFont(new Font("Arial", Font.BOLD, 20));
         n2.setForeground(Color.white);
         n2.setBackground(Color.decode("#04398f"));
         n2.addActionListener(this);
@@ -123,7 +123,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
         n3.setEnabled(usuario.niveles[2]);
         n3.setBounds(x_COMIENZA_TERCERA_COLUMNA, y_COMIENZA_PRIMERA_FILA, 50, 50);
-        //n3.setFont(modeloAjustes.getLetra());
+        n3.setFont(new Font("Arial", Font.BOLD, 20));
         n3.setForeground(Color.white);
         n3.setBackground(Color.decode("#04398f"));
         n3.addActionListener(this);
@@ -138,7 +138,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
         n4.setEnabled(usuario.niveles[3]);
         n4.setBounds(x_COMIENZA_PRIMERA_COLUMNA, y_COMIENZA_SEGUNDA_FILA, 50, 50);
-        //n4.setFont(modeloAjustes.getLetra());
+        n4.setFont(new Font("Arial", Font.BOLD, 20));
         n4.setForeground(Color.white);
         n4.setBackground(Color.decode("#04398f"));
         n4.addActionListener(this);
@@ -153,7 +153,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
         n5.setEnabled(usuario.niveles[4]);
         n5.setBounds(x_COMIENZA_SEGUNDA_COLUMNA, y_COMIENZA_SEGUNDA_FILA, 50, 50);
-        //n5.setFont(modeloAjustes.getLetra());
+        n5.setFont(new Font("Arial", Font.BOLD, 20));
         n5.setForeground(Color.white);
         n5.setBackground(Color.decode("#04398f"));
         n5.addActionListener(this);
@@ -168,7 +168,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
         n6.setEnabled(usuario.niveles[5]);
         n6.setBounds(x_COMIENZA_TERCERA_COLUMNA, y_COMIENZA_SEGUNDA_FILA, 50, 50);
-        //n6.setFont(modeloAjustes.getLetra());
+        n6.setFont(new Font("Arial", Font.BOLD, 20));
         n6.setForeground(Color.white);
         n6.setBackground(Color.decode("#04398f"));
         n6.addActionListener(this);
@@ -183,7 +183,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
         n7.setEnabled(usuario.niveles[6]);
         n7.setBounds(x_COMIENZA_PRIMERA_COLUMNA, y_COMIENZA_TERCERA_FILA, 50, 50);
-        //n7.setFont(modeloAjustes.getLetra());
+        n7.setFont(new Font("Arial", Font.BOLD, 20));
         n7.setForeground(Color.white);
         n7.setBackground(Color.decode("#04398f"));
         n7.addActionListener(this);
@@ -198,7 +198,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
         n8.setEnabled(usuario.niveles[7]);
         n8.setBounds(x_COMIENZA_SEGUNDA_COLUMNA, y_COMIENZA_TERCERA_FILA, 50, 50);
-        //n8.setFont(modeloAjustes.getLetra());
+        n8.setFont(new Font("Arial", Font.BOLD, 20));
         n8.setForeground(Color.white);
         n8.setBackground(Color.decode("#04398f"));
         n8.addActionListener(this);
@@ -213,7 +213,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         }
         n9.setEnabled(usuario.niveles[8]);
         n9.setBounds(x_COMIENZA_TERCERA_COLUMNA, y_COMIENZA_TERCERA_FILA, 50, 50);
-        //n9.setFont(modeloAjustes.getLetra());
+        n9.setFont(new Font("Arial", Font.BOLD, 20));
         n9.setForeground(Color.white);
         n9.setBackground(Color.decode("#04398f"));
         n9.addActionListener(this);
