@@ -540,9 +540,19 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private void manejarEntrada() {
         if (leftKeyPressed) {
             raqueta.moverIzda();
+            for (Pelota pel : pelotas) {
+                if (pel.getMovX() == 0 && pel.getMovY() == 0) {
+                    pel.setCoordX(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2);
+                }
+            }
         }
         if (rightKeyPressed) {
             raqueta.moverDcha();
+            for (Pelota pel : pelotas) {
+                if (pel.getMovX() == 0 && pel.getMovY() == 0) {
+                    pel.setCoordX(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2);
+                }
+            }
         }
     }
 
@@ -882,8 +892,8 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     @Override
     public void keyPressed(KeyEvent e) {
         if (raqueta.getCoordX() < 0) raqueta.setCoordX(0);
-        if (raqueta.getCoordX() + Raqueta.RACKET_W >= panelW) raqueta.setCoordX(panelW - Raqueta.RACKET_W);
-
+        if (raqueta.getCoordX() + Raqueta.RACKET_W >= panelW)
+            raqueta.setCoordX(panelW - Raqueta.RACKET_W);
 
         if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
             rightKeyPressed = true;
