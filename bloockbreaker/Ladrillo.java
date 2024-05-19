@@ -1,4 +1,4 @@
-package arkanoid;
+package bloockbreaker;
 
 import modelos.ModeloAjustes;
 

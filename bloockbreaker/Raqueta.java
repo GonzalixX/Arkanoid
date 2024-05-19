@@ -1,4 +1,4 @@
-package arkanoid;
+package bloockbreaker;
 
 import javax.swing.*;
 import java.awt.*;

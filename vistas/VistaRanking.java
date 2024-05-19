@@ -1,6 +1,6 @@
 package vistas;
 
-import arkanoid.Usuario;
+import bloockbreaker.Usuario;
 import controladores.Ranking;
 import modelos.ModeloAjustes;
 

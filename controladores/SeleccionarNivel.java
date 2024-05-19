@@ -5,8 +5,8 @@
  */
 package controladores;
 
-import arkanoid.Juego;
-import arkanoid.Usuario;
+import bloockbreaker.Juego;
+import bloockbreaker.Usuario;
 import modelos.ModeloAjustes;
 import vistas.VistaSeleccionarNivel;
 

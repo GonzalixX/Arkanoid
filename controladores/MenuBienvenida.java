@@ -5,7 +5,7 @@
  */
 package controladores;
 
-import arkanoid.Usuario;
+import bloockbreaker.Usuario;
 import modelos.ModeloAjustes;
 import vistas.VistaInicio;
 

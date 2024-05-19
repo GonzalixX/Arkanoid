@@ -1,6 +1,6 @@
 package premios;
 
-import arkanoid.Raqueta;
+import bloockbreaker.Raqueta;
 
 import java.awt.*;
 

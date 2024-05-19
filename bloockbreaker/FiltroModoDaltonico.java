@@ -1,4 +1,4 @@
-package arkanoid;
+package bloockbreaker;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

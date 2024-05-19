@@ -1,4 +1,4 @@
-package arkanoid;
+package bloockbreaker;
 
 import modelos.ModeloAjustes;
 import premios.*;
@@ -388,7 +388,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         gr.setColor(WHITE);
         Font contador = new Font("Sans Serif", Font.BOLD, 13);
         gr.setFont(contador);
-        gr.drawString("Score: " + puntuacion, (panelW - (gr.getFontMetrics().stringWidth("Score: " + puntuacion)) - 10), (ALTO - panelH - 10) - (gr.getFontMetrics().getHeight() / 2));
+        gr.drawString("Puntuación: " + puntuacion, (panelW - (gr.getFontMetrics().stringWidth("Score: " + puntuacion)) - 10), (ALTO - panelH - 10) - (gr.getFontMetrics().getHeight() / 2));
         gr.drawString("Nivel: " + level, 10, (panelH - 10));
 
         if (this.ladrillos != null && this.startTime > 0) {
