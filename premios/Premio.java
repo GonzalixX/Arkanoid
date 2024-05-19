@@ -70,9 +70,7 @@ public abstract class Premio {
 
     public boolean recibido(Raqueta raqueta) {
         if (this.getPosX() >= raqueta.getCoordX() - this.getWidth() && this.getPosX() + this.getWidth() <= raqueta.getCoordX() + Raqueta.RACKET_W) {
-            if ((this.getPosY() + this.getHeight() >= raqueta.getCoordY()) && (this.getPosY() <= raqueta.getCoordY() + Raqueta.RACKET_H)) {
-                return true;
-            }
+            return (this.getPosY() + this.getHeight() >= raqueta.getCoordY()) && (this.getPosY() <= raqueta.getCoordY() + Raqueta.RACKET_H);
         }
         return false;
     }

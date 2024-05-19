@@ -1,5 +1,7 @@
 package arkanoid;
 
+import modelos.ModeloAjustes;
+
 import javax.imageio.ImageIO;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -13,45 +15,48 @@ public class Pelota {
 
     //--------------- Valores constantes ---------------
 
-    /** La anchura de la pelota */
-    public static int BW=15;
+    /**
+     * La anchura de la pelota
+     */
+    public static int BW = 15;
 
-    /** La altura de la pelota */
-    public static int BH=15;
+    /**
+     * La altura de la pelota
+     */
+    public static int BH = 15;
 
     //--------------- Atributos ---------------
-
-    /** Coordenada X de la pelota */
+    private final ModeloAjustes modeloAjustes;
+    /**
+     * Coordenada X de la pelota
+     */
     private double bx;
-
-    /** Coordenada Y de la pelota */
+    /**
+     * Coordenada Y de la pelota
+     */
     private double by;
-
-    /** Incremento en X de la pelota, tras cada cambio de posición */
+    /**
+     * Incremento en X de la pelota, tras cada cambio de posición
+     */
     private double bdx;
-
-    /** Incremento en Y de la pelota, tras cada cambio de posición */
+    /**
+     * Incremento en Y de la pelota, tras cada cambio de posición
+     */
     private double bdy;
-
     private boolean baixant = false;
-
     private Image fondo = null;
-
     private double defaultBdx = 2;
-
-    /** la distancia que se desplaza cada vez que se pulsan las flechas dcha e izda del teclado */
-    public static int DESPL = 5;
-
     // Declaración de clips de sonido
     private Clip bounceSound;
 
-    public Pelota(double posX, double posY, int anchoVentana, int altoVentana){
-        Pelota.BW = 10 + anchoVentana*5/300;
+    public Pelota(double posX, double posY, int anchoVentana, int altoVentana, ModeloAjustes modeloAjustes) {
+        Pelota.BW = 10 + anchoVentana * 5 / 300;
         Pelota.BH = Pelota.BW;
         this.bx = posX;
         this.by = posY;
         this.bdx = 0;
         this.bdy = 0;
+        this.modeloAjustes = modeloAjustes;
         try {
             InputStream imgStream = getClass().getResourceAsStream("/assets/imagenes/bola_trans.png");
             BufferedImage img = ImageIO.read(imgStream);
@@ -82,52 +87,52 @@ public class Pelota {
         }
     }
 
-    public double getCoordX(){
+    public double getCoordX() {
         return this.bx;
     }
 
-    public void setCoordX(double posX){
+    public void setCoordX(double posX) {
         this.bx = posX;
     }
 
-    public double getCoordY(){
+    public double getCoordY() {
         return this.by;
     }
 
-    public double getMovX(){
+    public double getMovX() {
         return this.bdx;
     }
 
-    public double getMovY(){
-        return this.bdy;
-    }
-
-    public void setMovX(double movX){
+    public void setMovX(double movX) {
         this.bdx = movX;
     }
 
-    public void setMovY(double movY){
+    public double getMovY() {
+        return this.bdy;
+    }
+
+    public void setMovY(double movY) {
         this.bdy = movY;
     }
 
-    public boolean isDown(){
+    public boolean isDown() {
         return this.baixant;
     }
 
-    public void setDown(boolean down){
+    public void setDown(boolean down) {
         this.baixant = down;
     }
 
-    public void acelera(){
-        this.setMovX(this.getMovX()*1.5);
-        this.setMovY(this.getMovY()*1.5);
+    public void acelera() {
+        this.setMovX(this.getMovX() * 1.5);
+        this.setMovY(this.getMovY() * 1.5);
         this.defaultBdx = defaultBdx * 1.5;
     }
 
-    public void frena(){
-        if(this.getMovY() > 1){
-            this.setMovX(this.getMovX()/1.5);
-            this.setMovY(this.getMovY()/1.5);
+    public void frena() {
+        if (this.getMovY() > 1) {
+            this.setMovX(this.getMovX() / 1.5);
+            this.setMovY(this.getMovY() / 1.5);
             this.defaultBdx = defaultBdx / 1.5;
         }
     }
@@ -135,21 +140,21 @@ public class Pelota {
     public void move(int width, int height) throws IOException {
         this.bx += this.bdx;
         this.by += this.bdy;
-        if ((this.bx+BW>width && this.bdx > 0)||(this.bx<0 && this.bdx < 0)){
-            this.bdx=-this.bdx;
+        if ((this.bx + BW > width && this.bdx > 0) || (this.bx < 0 && this.bdx < 0)) {
+            this.bdx = -this.bdx;
         }
-        if (this.by+BH>=height || this.by<=30){
-            this.bdy=-this.bdy;
+        if (this.by + BH >= height || this.by <= 30) {
+            this.bdy = -this.bdy;
         }
-        if (this.by<=30){
+        if (this.by <= 30) {
             this.setDown(true);
         }
     }
 
-    public void paint(Graphics gr){
-        gr.setColor(Color.red);
-        gr.fillOval((int)this.getCoordX(),(int)this.getCoordY(),BW-1,BH-1);
-        gr.drawImage(fondo,(int)this.getCoordX(),(int)this.getCoordY(),null);
+    public void paint(Graphics gr) {
+        gr.setColor(FiltroModoDaltonico.aplicarModoDaltonico(Color.RED, modeloAjustes.getModoDaltonico()));
+        gr.fillOval((int) this.getCoordX(), (int) this.getCoordY(), BW - 1, BH - 1);
+        gr.drawImage(fondo, (int) this.getCoordX(), (int) this.getCoordY(), null);
     }
 
     public boolean rebota(int posX, int posY, int width, int height, Ladrillo ladrillo) {

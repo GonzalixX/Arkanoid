@@ -16,20 +16,13 @@ public class Ladrillo {
     public static int posYinicial = 50;
 
     public static int Immortales = 0;
-
-    private int posX;
-
-    private int posY;
-
-    private int lifes;
-
-    private int points;
-
-    private Image fondo = null;
-
-    private int premio = 0;
-
     private final ModeloAjustes modeloAjustes;
+    private int posX;
+    private int posY;
+    private int lifes;
+    private int points;
+    private Image fondo = null;
+    private int premio = 0;
 
 
     public Ladrillo(int posX, int posY, int life, int anchoVentana, int altoVentana, ModeloAjustes modeloAjustes) {
@@ -57,44 +50,44 @@ public class Ladrillo {
 
     }
 
-    public void setLifes(int life) {
-        this.lifes = life;
-    }
-
     public int getLifes() {
         return this.lifes;
     }
 
-    public void setCoordX(int pos) {
-        this.posX = pos;
+    public void setLifes(int life) {
+        this.lifes = life;
     }
 
     public int getCoordX() {
         return this.posX;
     }
 
-    public void setCoordY(int pos) {
-        this.posY = pos;
+    public void setCoordX(int pos) {
+        this.posX = pos;
     }
 
     public int getCoordY() {
         return this.posY;
     }
 
-    public void setPoints(int puntos) {
-        this.points = puntos;
+    public void setCoordY(int pos) {
+        this.posY = pos;
     }
 
     public int getPoints() {
         return this.points;
     }
 
-    public void setPremio(int prem) {
-        this.premio = prem;
+    public void setPoints(int puntos) {
+        this.points = puntos;
     }
 
     public int getPremio() {
         return this.premio;
+    }
+
+    public void setPremio(int prem) {
+        this.premio = prem;
     }
 
     public void paint(Graphics gr) {

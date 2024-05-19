@@ -11,35 +11,31 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class MenuJugar extends JFrame implements ActionListener {
-    private VistaMenuJugar vista;
-    private final MenuBienvenida bienvenida; //Para que no se creen nuevas instancias
     private static final int x_COMIENZA_COMPONENTE = 80;
-    private JMenuBar menu;
-    private JMenu atras;
-    private ModeloAjustes modeloAjustes;
-
+    private final MenuBienvenida bienvenida; //Para que no se creen nuevas instancias
     private final Usuario usuario;
     private final ArrayList<Usuario> usuarios;
-
     private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../assets/imagenes/trofeo.png"));
     private final Image trofeoImg = icon1.getImage();
     private final ImageIcon trofeoIcon = new ImageIcon(trofeoImg.getScaledInstance(20, 20, 100));
-
     private final ImageIcon icon2 = new ImageIcon(getClass().getResource("../assets/imagenes/ajustes.png"));
     private final Image ajustesImg = icon2.getImage();
     private final ImageIcon ajustesIcon = new ImageIcon(ajustesImg.getScaledInstance(20, 20, 100));
+    private final Font letra = new Font("Arial", Font.BOLD, 20);
+    private VistaMenuJugar vista;
+    private JMenuBar menu;
+    private JMenu atras;
 
 //    private final ImageIcon icon3 = new ImageIcon(getClass().getResource("../Imagenes/infinity.png"));
 //    private final Image infinityImg = icon3.getImage();
 //    private final ImageIcon infinityIcon = new ImageIcon(infinityImg.getScaledInstance(80, 20, 100));
-
+    private ModeloAjustes modeloAjustes;
     private JButton jugar, juego1, juego2, atras2, ranking, opciones, volver, infinito;
     private JMenuItem salir;
     private JPanel contenedor;
     private JLabel welcome, uName;
-    private final Font letra = new Font("Arial", Font.BOLD, 20);
 
-    public MenuJugar(Usuario usuario, ArrayList<Usuario> usuarios, MenuBienvenida bienvenida){
+    public MenuJugar(Usuario usuario, ArrayList<Usuario> usuarios, MenuBienvenida bienvenida) {
         this.usuario = usuario;
         this.usuarios = usuarios;
         this.bienvenida = new MenuBienvenida(usuario); // Create MenuBienvenida instance here
@@ -145,7 +141,6 @@ public class MenuJugar extends JFrame implements ActionListener {
         vista.add(contenedor);
 
     }
-
 
 
     @Override

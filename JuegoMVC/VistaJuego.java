@@ -1,18 +1,16 @@
 package JuegoMVC;
 
 import javax.swing.*;
-import javax.swing.event.MouseInputListener;
-import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
 
-public class VistaJuego extends JFrame{// implements MouseInputListener, KeyListener {
-    private JPanel panelJuego;
-    private JPanel panelInfo;
-    private JLabel puntuacion;
-    private JLabel nivel;
-    private JLabel vidas;
-    private JLabel tiempo;
-    private BufferedImage img = null;
+public class VistaJuego extends JFrame {// implements MouseInputListener, KeyListener {
+    private final JPanel panelJuego;
+    private final JPanel panelInfo;
+    private final JLabel puntuacion;
+    private final JLabel nivel;
+    private final JLabel vidas;
+    private final JLabel tiempo;
+    private final BufferedImage img = null;
 
     public VistaJuego() {
         panelJuego = new JPanel();

@@ -8,12 +8,12 @@ import java.awt.*;
 
 
 public class VistaOpciones extends JPanel {
-    private MenuAjustes controlador = new MenuAjustes();
     private final int x_EMPIEZA_CONTENIDO = 80;
     private final ModeloAjustes modeloAjustes;
     private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../assets/imagenes/ajustes.png"));
     private final Image ajustesImg = icon1.getImage();
     private final ImageIcon ajustesIcon = new ImageIcon(ajustesImg.getScaledInstance(200, 200, 100));
+    private MenuAjustes controlador = new MenuAjustes();
     private JLabel titulo, modoDaltonico, dificultad, imagen;
 
 

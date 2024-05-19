@@ -1,10 +1,10 @@
 package arkanoid;
 
-import java.awt.Color;
-
+import java.awt.*;
+import java.awt.image.BufferedImage;
 
 public class FiltroModoDaltonico {
-    // Matriz de transformación para protanopia https://gist.github.com/Lokno/df7c3bfdc9ad32558bb7
+    // Matrices de transformación https://gist.github.com/Lokno/df7c3bfdc9ad32558bb7
     private static final double[][] PROTANOPIA_MATRIX = {
             {0.567, 0.433, 0.000},
             {0.558, 0.442, 0.000},
@@ -53,5 +53,21 @@ public class FiltroModoDaltonico {
         newB = Math.min(255, Math.max(0, newB));
 
         return new Color(newR, newG, newB);
+    }
+
+    public static BufferedImage aplicarModoDaltonico(BufferedImage image, String modoDaltonico) {
+        int width = image.getWidth();
+        int height = image.getHeight();
+        BufferedImage filteredImage = new BufferedImage(width, height, image.getType());
+
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                int rgb = image.getRGB(x, y);
+                Color color = new Color(rgb, true);
+                Color filteredColor = aplicarModoDaltonico(color, modoDaltonico);
+                filteredImage.setRGB(x, y, filteredColor.getRGB());
+            }
+        }
+        return filteredImage;
     }
 }

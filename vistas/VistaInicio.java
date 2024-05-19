@@ -16,13 +16,13 @@ import java.awt.*;
  * @author Celia
  */
 public class VistaInicio extends JPanel {
-    ImageIcon img;
     private final Font letra = new Font("Tahome", Font.BOLD, 16);
     private final MenuBienvenida controlador;
+    private final int i = 0;
+    ImageIcon img;
     //private ModeloAjustes modeloAjustes = new ModeloAjustes(false, 1, false, false);
     private Graphics g;
     private boolean modo;
-    private final int i = 0;
     private JLabel imagen, titulo, imagen2, texto, label, back;
 
     public VistaInicio(MenuBienvenida controlador, ModeloAjustes modeloAjustes) {

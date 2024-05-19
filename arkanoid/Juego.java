@@ -22,27 +22,23 @@ import static assets.constantes.*;
 public class Juego extends JPanel implements MouseInputListener, KeyListener, Runnable {
 
 
-    private static final long serialVersionUID = 1L;
-
-    //--------------- Valores constantes ---------------
-
     /**
      * La anchura de la ventana principal
      */
     public static final int FRAME_W = 410; //el valor inicial es 277, un buen valor 410
 
+    //--------------- Valores constantes ---------------
     /**
      * La altura de la ventana principal
      */
     public static final int FRAME_H = 675; //el valor inicial es 450, un buen valor 675
-
     /**
      * El número de imágenes por segundo. Puede aumentarse
      * o disminuirse para acelerar o ralentizar, respectivamente,
      * la velocidad del juego.
      */
     public static final int FPS = 60;
-
+    private static final long serialVersionUID = 1L;
     /**
      * El tiempo que debe esperarse tras cada cambio de posición
      * de la bola
@@ -50,84 +46,81 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     public static int WAIT_TIME = 1000 / FPS;
 
     //--------------- Atributos ---------------
-
-    /**
-     * Anchura de la zona interior de la ventana en la que se mueve la pelota
-     */
-    public int panelW;
-
-    /**
-     * Altura de la zona interior de la ventana en la que se mueve la pelota
-     */
-    public int panelH;
-
+    public static int puntuacion = 0;
     /**
      * ArrayList contenedor de las pelotas
      */
     private final ArrayList<Pelota> pelotas = new ArrayList<Pelota>();
-
     private final ArrayList<Premio> premios = new ArrayList<Premio>();
-
-    public Raqueta raqueta;
-
-    public boolean victoria = false;
-
     private final ArrayList<Object> pauseX = new ArrayList<Object>();
-
     private final ArrayList<Object> pauseY = new ArrayList<Object>();
-
-    private ArrayList<Ladrillo> ladrillos = null;
-
     private final ArrayList<Time> timeLevels = new ArrayList<Time>();
-
-
-    private long startTime = 0;
-
-    private long finalTime = 0;
-
+    private final Usuario usuario;
+    private final String archivo = "Usuarios.dat";
+    /**
+     * Anchura de la zona interior de la ventana en la que se mueve la pelota
+     */
+    public int panelW;
+    /**
+     * Altura de la zona interior de la ventana en la que se mueve la pelota
+     */
+    public int panelH;
+    public Raqueta raqueta;
+    public boolean victoria = false;
     public int level = 1;
 
     public int numLevels = 9;
-
-    private int vidas = 3;
-
-    private int timeNextLevel = 0;
-
-    public static int puntuacion = 0;
-
     public Image image = null;
-
+    private ArrayList<Ladrillo> ladrillos = null;
+    private long startTime = 0;
+    private long finalTime = 0;
+    private int vidas = 3;
+    private int timeNextLevel = 0;
     private Image fondoVidas = null;
 
-    private Random random;
-
-    private Random randomPremios;
-
     // variables para manejar el teclado
-
+    private Random random;
+    private Random randomPremios;
     private boolean leftKeyPressed = false;
-
     private boolean rightKeyPressed = false;
-
     private JFrame frame;
-
     private boolean isGamePaused = false;
     private ModeloAjustes modeloAjustes;
-    private final Usuario usuario;
     private ArrayList<Usuario> usuarios = new ArrayList<>();
-    private final String archivo = "Usuarios.dat";
-    public Juego(Usuario usuario, ArrayList<Usuario> usuarios){
+    private Clip clipMusica;
+
+
+    public Juego(Usuario usuario, ArrayList<Usuario> usuarios) {
         this.usuario = usuario;
         this.usuarios = usuarios;
 
     }
 
+    private static void serializarUsuarios(ArrayList<Usuario> usuarios, String archivo) {
+        try {
+            FileOutputStream fos = new FileOutputStream(archivo);
+            ObjectOutputStream oos = new ObjectOutputStream(fos);
+            oos.writeObject(usuarios);
+            oos.close();
+            fos.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static void hideMouse(JFrame frame) {
+        BufferedImage emptyImg = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+        emptyImg.setRGB(0, 0, 0xFFFFFF);
+        Cursor myCursor = Toolkit.getDefaultToolkit().
+                createCustomCursor(emptyImg, new Point(0, 0), "invisible");
+        frame.setCursor(myCursor);
+    }
 
     @Override
     public void run() {
         BufferedImage img = null;
         frame = new JFrame("Bloockcrusher");
-        Pelota pelota = new Pelota(0, 0, FRAME_W, FRAME_H);
+        Pelota pelota = new Pelota(0, 0, FRAME_W, FRAME_H, modeloAjustes);
         try {
             InputStream imgStream = getClass().getResourceAsStream("/assets/imagenes/corazon.png");
             img = ImageIO.read(imgStream);
@@ -137,6 +130,14 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             Image dimg = img.getScaledInstance(Pelota.BW, Pelota.BH, Image.SCALE_SMOOTH);
             this.fondoVidas = dimg;
         }
+        frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                detenerMusica(); // Call the method that stops the music
+                e.getWindow().dispose();
+            }
+        });
+
         iniciarJuego();
     }
 
@@ -157,8 +158,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     public void setModelo(modelos.ModeloAjustes modeloAjustes) {
         this.modeloAjustes = modeloAjustes;
     }
-
-
 
     public void iniciarJuego() {
         // Crear una instancia de este panel de juego
@@ -221,10 +220,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         frame.addKeyListener(panel);
     }
 
-
-
-
-
     public void crearFicheros() throws IOException {
         String[] directorios = {"sonidos"};
         String[][] archivos = {
@@ -263,12 +258,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
-
-
-
-
-
-
     @SuppressWarnings("deprecation")
     public void paint(Graphics gr) {
         prepararPanel();
@@ -292,7 +281,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private void mostrarGameOver(Graphics gr) {
         gr.setColor(Color.black);
         gr.fillRect(0, 0, panelW, panelH);
-        this.setImage("/assets/imagenes/Game-over-Transparent-Image.png");
+        this.setImage("/assets/imagenes/Game-over-Transparent.Image.png");
         gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 20, null);
 
         Font alerta = new Font("Sans Serif", Font.BOLD, 30);
@@ -352,7 +341,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     private void inicializarPelotas() {
         if (pelotas.isEmpty()) {
-            pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H));
+            pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H, modeloAjustes));
         }
     }
 
@@ -426,7 +415,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         usuario.niveles[level] = true;
         actualizarUsuario();
         serializarUsuarios(usuarios, archivo);
-        this.setImage("/assets/imagenes/imagen_victoria.jpeg");
+        this.setImage("/assets/imagenes/imagen_victoria.jpeg.png");
         gr.drawImage(image, (panelW - image.getWidth(null)) / 2, 0, null);
 
         gr.setColor(Color.white);
@@ -440,13 +429,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     private void dibujarTextoCentrado(Graphics gr, String texto, int y) {
         gr.drawString(texto, this.getWidth() / 2 - gr.getFontMetrics().stringWidth(texto) / 2, y);
     }
-
-
-
-
-
-
-    private Clip clipMusica;
 
     // Método para reproducir música
     public void reproducirMusica(String nombreArchivo) {
@@ -471,10 +453,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             clipMusica.close(); // Cerrar el clip para liberar recursos
         }
     }
-
-
-
-
 
     public int playGame() throws IOException {
         cargarImagenNivel();
@@ -510,7 +488,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                     break;
                 }
             } else {
-                if (!manejarPausa()) return 0;
+                if (!manejarPausa()) break;
             }
         }
 
@@ -529,7 +507,8 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             // Manejo de excepciones
         }
         if (img != null) {
-            Image dimg = img.getScaledInstance(FRAME_W, FRAME_H, Image.SCALE_SMOOTH);
+            BufferedImage filteredImg = FiltroModoDaltonico.aplicarModoDaltonico(img, modeloAjustes.getModoDaltonico());
+            Image dimg = filteredImg.getScaledInstance(FRAME_W, FRAME_H, Image.SCALE_SMOOTH);
             setImage(dimg);
         }
     }
@@ -613,12 +592,23 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         int coordX = ladrillo.getCoordX() + Ladrillo.BlqWidth / 2;
         int coordY = ladrillo.getCoordY();
         switch (ladrillo.getPremio()) {
-            case 1: premios.add(new Expansor(coordX - Expansor.PW / 2, coordY)); break;
-            case 2: premios.add(new MasPelotas(coordX - MasPelotas.BW / 2, coordY)); break;
-            case 3: premios.add(new Reductor(coordX - Reductor.PW / 2, coordY)); break;
-            case 4: premios.add(new Acelerador(coordX - Acelerador.PW / 2, coordY)); break;
-            case 5: premios.add(new Freno(coordX - Freno.PW / 2, coordY)); break;
-            default: break;
+            case 1:
+                premios.add(new Expansor(coordX - Expansor.PW / 2, coordY));
+                break;
+            case 2:
+                premios.add(new MasPelotas(coordX - MasPelotas.BW / 2, coordY));
+                break;
+            case 3:
+                premios.add(new Reductor(coordX - Reductor.PW / 2, coordY));
+                break;
+            case 4:
+                premios.add(new Acelerador(coordX - Acelerador.PW / 2, coordY));
+                break;
+            case 5:
+                premios.add(new Freno(coordX - Freno.PW / 2, coordY));
+                break;
+            default:
+                break;
         }
     }
 
@@ -639,7 +629,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         if (premio instanceof Expansor) {
             raqueta.ampliar();
         } else if (premio instanceof MasPelotas) {
-            pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H));
+            pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H, modeloAjustes));
         } else if (premio instanceof Reductor) {
             raqueta.reducir();
         } else if (premio instanceof Acelerador) {
@@ -681,8 +671,10 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     private void restaurarMovimientoPelotas() {
         for (int i = 0; i < pelotas.size(); i++) {
-            pelotas.get(i).setMovX(Float.parseFloat(pauseX.get(i).toString()));
-            pelotas.get(i).setMovY(Float.parseFloat(pauseY.get(i).toString()));
+            Pelota pel = pelotas.get(i);
+            if (pel.getMovX() == 0 && pel.getMovY() == 0) {
+                pelotas.remove(i);
+            }
         }
     }
 
@@ -713,7 +705,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     private void inicializarNuevoNivel() {
         this.pelotas.clear();
-        this.pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H));
+        this.pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H, modeloAjustes));
         this.level += 1;
         this.ladrillos = null;
         try {
@@ -748,7 +740,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         return velocidad;
     }
 
-
     @Override
     public void mouseDragged(MouseEvent evt) {
     }
@@ -773,13 +764,13 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
                         this.vidas--;
                     }
                     if (vidas >= 0 && pelotas.isEmpty()) {
-                        pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H));
+                        pelotas.add(new Pelota(raqueta.getCoordX() + Raqueta.RACKET_W / 2 - Pelota.BW / 2, raqueta.getCoordY() - Raqueta.RACKET_H, FRAME_W, FRAME_H, modeloAjustes));
                     }
                     break;
                 }
                 if (((pel.getCoordX() + Pelota.BW) >= raqueta.getCoordX()) && (pel.getCoordX() <= raqueta.getCoordX() + Raqueta.RACKET_W) && ((pel.getCoordY() + Pelota.BH) >= raqueta.getCoordY()) && (pel.getCoordY() < (raqueta.getCoordY() + Raqueta.RACKET_H))) {
                     pel.setDown(false);
-                        pel.rebota(raqueta.getCoordX(), raqueta.getCoordY(), Raqueta.RACKET_W, Raqueta.RACKET_H, null);
+                    pel.rebota(raqueta.getCoordX(), raqueta.getCoordY(), Raqueta.RACKET_W, Raqueta.RACKET_H, null);
 
 
                 }
@@ -787,7 +778,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             cont++;
         }
     }
-
 
     @Override
     public void mouseClicked(MouseEvent arg0) {
@@ -815,7 +805,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
     }
 
-
     @Override
     public void mouseExited(MouseEvent arg0) {
         pauseX.removeAll(pauseX);
@@ -836,7 +825,7 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
     public void mouseReleased(MouseEvent arg0) {
     }
 
-    private void actualizarUsuario(){
+    private void actualizarUsuario() {
 
         for (Usuario user : usuarios) {
             if (user.getNombre().equals(usuario.getNombre())) {
@@ -847,25 +836,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
         }
 
     }
-    private static void serializarUsuarios(ArrayList<Usuario> usuarios, String archivo) {
-        try {
-            FileOutputStream fos = new FileOutputStream(archivo);
-            ObjectOutputStream oos = new ObjectOutputStream(fos);
-            oos.writeObject(usuarios);
-            oos.close();
-            fos.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    private static void hideMouse(JFrame frame) {
-        BufferedImage emptyImg = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
-        emptyImg.setRGB(0, 0, 0xFFFFFF);
-        Cursor myCursor = Toolkit.getDefaultToolkit().
-                createCustomCursor(emptyImg, new Point(0, 0), "invisible");
-        frame.setCursor(myCursor);
-    }
     // Función para mostrar el cursor
        /* public void showMouse() {
             Cursor defaultCursor = Cursor.getDefaultCursor();
@@ -873,7 +843,6 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
             toolkit.getSystemEventQueue().getMostRecentEventTime();  // Solución de tiempo de ejecución para actualizar el cursor
             toolkit.getSystemEventQueue().postEvent(new CursorEvent(defaultCursor, toolkit.getSystemEventQueue().getMostRecentEventTime(), 0, 0, 0, null, 0));
         }*/
-
 
     @Override
     public void keyReleased(KeyEvent e) {
