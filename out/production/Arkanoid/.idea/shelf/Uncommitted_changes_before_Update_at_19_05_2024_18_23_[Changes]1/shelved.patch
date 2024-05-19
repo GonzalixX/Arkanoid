@@ -1,0 +1,67 @@
+Index: controladores/MenuBienvenida.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>/*\r\n * To change this license header, choose License Headers in Project Properties.\r\n * To change this template file, choose Tools | Templates\r\n * and open the template in the editor.\r\n */\r\npackage controladores;\r\n\r\nimport arkanoid.Usuario;\r\nimport modelos.ModeloAjustes;\r\nimport modelos.ModeloRanking;\r\nimport vistas.VistaInicio;\r\n\r\nimport javax.sound.sampled.Clip;\r\nimport javax.swing.*;\r\nimport java.awt.*;\r\nimport java.awt.event.ActionEvent;\r\nimport java.awt.event.ActionListener;\r\nimport java.io.*;\r\nimport java.util.ArrayList;\r\n\r\n/**\r\n * @author Celia\r\n */\r\npublic class MenuBienvenida extends JFrame implements ActionListener {\r\n\r\n    private String nombre = \"/Sonidos/mInicio.aiff\";\r\n    private VistaInicio vista;\r\n    private ModeloAjustes modeloAjustes;\r\n    private ModeloRanking modeloRanking;\r\n    private JButton jugar, tutorial, opciones, ranking;\r\n    private Usuario usuario;\r\n    private ArrayList<Usuario> usuarios = new ArrayList<>();\r\n    private String archivo = \"Usuarios.dat\";\r\n\r\n\r\n    public MenuBienvenida(Usuario usuario) {\r\n        this.usuario = usuario;\r\n        usuarios.add(usuario);\r\n    }\r\n\r\n    public void iniciarControlador(ModeloAjustes modeloAjustes) {\r\n\r\n        setLayout(null);\r\n        setTitle(\"Bloockcrusher\");\r\n\r\n        if (archivoNoEstaVacio(archivo)) {\r\n            usuarios = deserializarUsuarios(archivo);\r\n        }\r\n\r\n        //serializarUsuarios(usuarios, archivo);\r\n\r\n        this.modeloAjustes = modeloAjustes;\r\n\r\n        vista = new VistaInicio(this, modeloAjustes);\r\n\r\n        iniciarBotones();\r\n\r\n        add(vista);\r\n        //modeloAjustes.addObserver(vista);\r\n\r\n\r\n        setSize(vista.getSize());\r\n        setResizable(false);\r\n        setLocationRelativeTo(null);\r\n        setVisible(true);\r\n        setDefaultCloseOperation(EXIT_ON_CLOSE);\r\n\r\n    }\r\n\r\n    public void iniciarBotones() {\r\n\r\n        jugar = new JButton(\"JUGAR\");\r\n        jugar.setBounds(230, 300, 240, 60);\r\n        //jugar.setFont(modeloAjustes.getLetra());\r\n        jugar.setForeground(Color.white);\r\n        jugar.setBackground(Color.decode(\"#04398f\"));\r\n        jugar.addActionListener(this);\r\n        jugar.setBorder(BorderFactory.createLineBorder(Color.black));\r\n        jugar.setCursor(new Cursor(Cursor.HAND_CURSOR));\r\n        vista.add(jugar);\r\n\r\n        ranking = new JButton(\"RANKING\");\r\n        ranking.setBounds(230, 400, 240, 60);\r\n        //ranking.setFont(modeloAjustes.getLetra());\r\n        ranking.setForeground(Color.white);\r\n        ranking.setBackground(Color.decode(\"#04398f\"));\r\n        ranking.addActionListener(this);\r\n        ranking.setBorder(BorderFactory.createLineBorder(Color.black));\r\n        ranking.setCursor(new Cursor(Cursor.HAND_CURSOR));\r\n        vista.add(ranking);\r\n\r\n        opciones = new JButton(\"OPCIONES\");\r\n        opciones.setBounds(230, 500, 240, 60);\r\n        //opciones.setFont(modeloAjustes.getLetra());\r\n        opciones.setForeground(Color.white);\r\n        opciones.setBackground(Color.decode(\"#04398f\"));\r\n        opciones.addActionListener(this);\r\n        opciones.setBorder(BorderFactory.createLineBorder(Color.black));\r\n        opciones.setCursor(new Cursor(Cursor.HAND_CURSOR));\r\n        vista.add(opciones);\r\n\r\n\r\n\r\n    }\r\n\r\n\r\n    @Override\r\n    public void actionPerformed(ActionEvent e) {\r\n\r\n        if (e.getSource() == jugar) {\r\n\r\n            //Usuario Manuel = new Usuario(\"Manuel\");\r\n            //Manuel.niveles= new boolean[]{true, true, false, false, false, false, false, false, false};\r\n\r\n            //usuarios.add(Manuel);\r\n            //serializarUsuarios(usuarios,archivo);\r\n            buscarUsuario();\r\n            MenuJugar menuJugar = new MenuJugar(usuario, usuarios);\r\n            menuJugar.iniciarControlador(modeloAjustes);\r\n            this.dispose();\r\n            setVisible(false);\r\n        }\r\n\r\n        if (e.getSource() == opciones) {\r\n\r\n            MenuAjustes opciones = new MenuAjustes();\r\n            opciones.iniciarControlador(modeloAjustes);\r\n\r\n            this.dispose();\r\n            setVisible(false);\r\n        }\r\n        if (e.getSource() == tutorial) {\r\n            /*\r\n            MenuTutorial tutorial = new MenuTutorial();\r\n            tutorial.iniciarControlador(modeloAjustes);\r\n            this.dispose();\r\n            setVisible(false);\r\n            */\r\n        }\r\n        if (e.getSource() == ranking) {\r\n\r\n            Ranking ranking1 = new Ranking(usuario, usuarios);\r\n            ranking1.iniciarControlador(modeloAjustes);\r\n            this.dispose();\r\n            setVisible(false);\r\n        }\r\n\r\n\r\n    }\r\n\r\n    private void buscarUsuario(){\r\n\r\n        boolean usuarioEncontrado = false;\r\n        for (Usuario user : usuarios) {\r\n            if (user.getNombre().equals(usuario.getNombre())) {\r\n                usuario = user;\r\n                usuarioEncontrado = true;\r\n                break;\r\n            }\r\n        }\r\n        if(!usuarioEncontrado){usuarios.add(usuario);}\r\n    }\r\n\r\n    private static void serializarUsuarios(ArrayList<Usuario> usuarios, String archivo) {\r\n        try {\r\n            if (!archivoNoEstaVacio(archivo)) {\r\n                File file = new File(archivo);\r\n                file.createNewFile();\r\n            }\r\n            FileOutputStream fos = new FileOutputStream(archivo);\r\n            ObjectOutputStream oos = new ObjectOutputStream(fos);\r\n            oos.writeObject(usuarios);\r\n            oos.close();\r\n            fos.close();\r\n        } catch (IOException e) {\r\n            e.printStackTrace();\r\n        }\r\n    }\r\n\r\n    // Método para deserializar un archivo a un ArrayList de Usuarios\r\n    private static ArrayList<Usuario> deserializarUsuarios(String archivo) {\r\n        ArrayList<Usuario> usuarios = null;\r\n        try {\r\n            FileInputStream fis = new FileInputStream(archivo);\r\n            ObjectInputStream ois = new ObjectInputStream(fis);\r\n            usuarios = (ArrayList<Usuario>) ois.readObject();\r\n            ois.close();\r\n            fis.close();\r\n        } catch (IOException | ClassNotFoundException e) {\r\n            e.printStackTrace();\r\n        }\r\n        return usuarios;\r\n    }\r\n    // Método para verificar si un archivo existe y no está vacío\r\n    private static boolean archivoNoEstaVacio(String archivo) {\r\n        File file = new File(archivo);\r\n        return file.exists() && file.length() > 0;\r\n    }\r\n\r\n}\r\n\r\n\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/controladores/MenuBienvenida.java b/controladores/MenuBienvenida.java
+--- a/controladores/MenuBienvenida.java	
++++ b/controladores/MenuBienvenida.java	
+@@ -124,7 +124,7 @@
+         if (e.getSource() == opciones) {
+ 
+             MenuAjustes opciones = new MenuAjustes();
+-            opciones.iniciarControlador(modeloAjustes);
++            opciones.iniciarControlador(modeloAjustes, usuario);
+ 
+             this.dispose();
+             setVisible(false);
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<project version=\"4\">\r\n  <component name=\"ProjectRootManager\" version=\"2\" languageLevel=\"JDK_21\" default=\"true\" project-jdk-name=\"16\" project-jdk-type=\"JavaSDK\">\r\n    <output url=\"file://$PROJECT_DIR$/out\" />\r\n  </component>\r\n</project>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+--- a/.idea/misc.xml	
++++ b/.idea/misc.xml	
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <project version="4">
+-  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="16" project-jdk-type="JavaSDK">
++  <component name="ProjectRootManager" version="2" languageLevel="JDK_16" default="true" project-jdk-name="16" project-jdk-type="JavaSDK">
+     <output url="file://$PROJECT_DIR$/out" />
+   </component>
+ </project>
+\ No newline at end of file
+Index: controladores/InicioSesion.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>package controladores;\r\n\r\nimport arkanoid.Usuario;\r\nimport modelos.ModeloAjustes;\r\nimport modelos.ModeloInicio;\r\nimport vistas.VistaIniciarSesion;\r\n\r\nimport javax.swing.*;\r\nimport java.awt.*;\r\nimport java.awt.event.ActionEvent;\r\nimport java.awt.event.ActionListener;\r\n\r\npublic class InicioSesion extends JFrame implements ActionListener {\r\n\r\n    private JButton iniciar;\r\n    private JTextField introNombre;\r\n    private VistaIniciarSesion vista;\r\n    private ModeloInicio modeloInicio;\r\n    private Usuario usuario;\r\n\r\n    public void iniciarControlador(ModeloInicio modeloInicio) {\r\n\r\n        setLayout(null);\r\n        setTitle(\"Bloockcrusher\");\r\n\r\n        this.modeloInicio = modeloInicio;\r\n\r\n        //modeloAjustes.playmusica(nombre);\r\n\r\n\r\n        vista = new VistaIniciarSesion(this, modeloInicio);\r\n\r\n        aniadirIntroNombre();\r\n        iniciarBoton();\r\n\r\n        add(vista);\r\n        modeloInicio.addObserver(vista);\r\n\r\n\r\n        setSize(vista.getSize());\r\n        setResizable(false);\r\n        setLocationRelativeTo(null);\r\n        setVisible(true);\r\n        setDefaultCloseOperation(EXIT_ON_CLOSE);\r\n\r\n    }\r\n\r\n    @Override\r\n    public void actionPerformed(ActionEvent e) {\r\n        if (e.getSource() == iniciar) {\r\n            String nombre = introNombre.getText();\r\n            usuario = new Usuario(nombre);\r\n            MenuBienvenida controlador = new MenuBienvenida(usuario);\r\n            controlador.iniciarControlador(new ModeloAjustes(\"No\", 50));\r\n            this.dispose();\r\n            setVisible(false);\r\n        }\r\n    }\r\n\r\n    public void iniciarBoton() {\r\n        iniciar = new JButton(modeloInicio.getTexto());\r\n        iniciar.setBounds(230, 250, 240, 60);\r\n        iniciar.setFont(modeloInicio.getLetra());\r\n        iniciar.setForeground(Color.white);\r\n        iniciar.setBackground(Color.decode(\"#04398f\"));\r\n        iniciar.addActionListener(this);\r\n        iniciar.setBorder(BorderFactory.createLineBorder(Color.black));\r\n        iniciar.setCursor(new Cursor(Cursor.HAND_CURSOR));\r\n        vista.add(iniciar);\r\n    }\r\n\r\n    public void aniadirIntroNombre() {\r\n        JPanel nombrePanel = new JPanel();\r\n        nombrePanel.add(new JLabel(\"Introduce nombre de ususario:\"));\r\n        introNombre = new JTextField(20);\r\n        nombrePanel.add(introNombre);\r\n        nombrePanel.setBounds(171, 180, 357, 70);\r\n        add(nombrePanel);\r\n\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/controladores/InicioSesion.java b/controladores/InicioSesion.java
+--- a/controladores/InicioSesion.java	
++++ b/controladores/InicioSesion.java	
+@@ -49,13 +49,16 @@
+     public void actionPerformed(ActionEvent e) {
+         if (e.getSource() == iniciar) {
+             String nombre = introNombre.getText();
++            if (nombre.equals("")){
++                JOptionPane.showMessageDialog(null, "Introduce un nombre de usuario", "Error", JOptionPane.ERROR_MESSAGE);;
++            } else {
+             usuario = new Usuario(nombre);
+             MenuBienvenida controlador = new MenuBienvenida(usuario);
+             controlador.iniciarControlador(new ModeloAjustes("No", 50));
+             this.dispose();
+-            setVisible(false);
++            setVisible(false);}}
+         }
+-    }
++
+ 
+     public void iniciarBoton() {
+         iniciar = new JButton(modeloInicio.getTexto());
