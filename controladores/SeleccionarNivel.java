@@ -29,6 +29,7 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     private static final int NUMERO_NIVELES = 9;
 
     private VistaSeleccionarNivel vista;
+    private final MenuJugar menuJugar;
     private boolean controlSonido;
     private final ImageIcon icon = new ImageIcon(getClass().getResource("../Imagenes/candado.png"));
     private JMenuBar menu;
@@ -45,9 +46,10 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     // private JMenuItem volver;
     private ModeloAjustes modeloAjustes;
 
-    public SeleccionarNivel(Usuario usuario, ArrayList<Usuario> usuarios) {
+    public SeleccionarNivel(Usuario usuario, ArrayList<Usuario> usuarios, MenuJugar menuJugar){
         this.usuario = usuario;
         this.usuarios = usuarios;
+        this.menuJugar = menuJugar;
     }
 
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
@@ -76,7 +78,8 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
         contenedor.setLayout(null);
         contenedor.setBounds(0, 0, 410, 675);
         // contenedor.setOpaque(false);
-        contenedor.setBackground(Color.black);
+        Color DARK_BLUE = new Color(0, 0, 50);
+        contenedor.setBackground(DARK_BLUE);
         contenedor.setVisible(true);
 
         volver = new JButton("VOLVER");
@@ -272,8 +275,8 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == volver) {
-            MenuJugar tutorial = new MenuJugar(usuario, usuarios);
-            tutorial.iniciarControlador(modeloAjustes);
+            //menuJugar.iniciarControlador(modeloAjustes);
+            menuJugar.setVisible(true);
             this.dispose();
             setVisible(false);
         }
@@ -352,16 +355,8 @@ public class SeleccionarNivel extends JFrame implements ActionListener {
             Thread hiloJuego = new Thread(juego);
             hiloJuego.start();
         }
-
-
-        if (e.getSource() == volver) {
-            MenuJugar jugar = new MenuJugar(usuario, usuarios);
-            jugar.iniciarControlador(modeloAjustes);
-            this.dispose();
-            setVisible(false);
-        }
-
-    }}
+    }
+}
 
 
 

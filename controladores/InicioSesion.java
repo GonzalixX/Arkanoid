@@ -28,9 +28,6 @@ public class InicioSesion extends JFrame implements ActionListener {
 
         this.modeloInicio = modeloInicio;
 
-        //modeloAjustes.playmusica(nombre);
-
-
         vista = new VistaIniciarSesion(this, modeloInicio);
 
         addLoginPanel();
@@ -85,7 +82,7 @@ public class InicioSesion extends JFrame implements ActionListener {
     public void addLoginPanel() {
 
         // texto de inicio de sesión
-        JLabel texto = new JLabel("Introduce tu nombre de usuario");
+        JLabel texto = new JLabel("Nombre de usuario");
         texto.setBounds(90, 270, 240, 30);
         texto.setFont(modeloInicio.getLetra());
         texto.setForeground(Color.white);

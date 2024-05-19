@@ -12,6 +12,7 @@ import java.util.ArrayList;
 
 public class MenuJugar extends JFrame implements ActionListener {
     private VistaMenuJugar vista;
+    private final MenuBienvenida bienvenida; //Para que no se creen nuevas instancias
     private static final int x_COMIENZA_COMPONENTE = 80;
     private JMenuBar menu;
     private JMenu atras;
@@ -36,10 +37,13 @@ public class MenuJugar extends JFrame implements ActionListener {
     private JMenuItem salir;
     private JPanel contenedor;
     private JLabel welcome, uName;
+    private Font letra = new Font("Arial", Font.BOLD, 20);
 
-    public MenuJugar(Usuario usuario, ArrayList<Usuario> usuarios) {
+    public MenuJugar(Usuario usuario, ArrayList<Usuario> usuarios, MenuBienvenida bienvenida){
         this.usuario = usuario;
         this.usuarios = usuarios;
+        this.bienvenida = new MenuBienvenida(usuario); // Create MenuBienvenida instance here
+
     }
 
     public void iniciarControlador(ModeloAjustes modeloAjustes) {
@@ -82,8 +86,10 @@ public class MenuJugar extends JFrame implements ActionListener {
         contenedor = new JPanel();
         contenedor.setLayout(null);
         contenedor.setBounds(0, 0, 410, 675);
+        Color DARK_BLUE = new Color(0, 0, 50);
+
         // contenedor.setOpaque(false);
-        contenedor.setBackground(Color.black);
+        contenedor.setBackground(DARK_BLUE);
         contenedor.setVisible(true);
 
         jugar = new JButton("JUEGO NORMAL");
@@ -91,7 +97,7 @@ public class MenuJugar extends JFrame implements ActionListener {
         //jugar.setFont(modeloAjustes.getLetra());
         jugar.setForeground(Color.black);
         jugar.setBackground(Color.decode("#22FD2D"));
-        jugar.setFont(new Font("Arial", Font.BOLD, 20));
+        jugar.setFont(letra);
         jugar.addActionListener(this);
         jugar.setBorder(BorderFactory.createLineBorder(Color.white));
         jugar.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -103,7 +109,7 @@ public class MenuJugar extends JFrame implements ActionListener {
         //jugar.setFont(modeloAjustes.getLetra());
         infinito.setForeground(Color.black);
         infinito.setBackground(Color.decode("#FE9900"));
-        infinito.setFont(new Font("Arial", Font.BOLD, 20));
+        infinito.setFont(letra);
         infinito.addActionListener(this);
         infinito.setBorder(BorderFactory.createLineBorder(Color.white));
         infinito.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -161,9 +167,9 @@ public class MenuJugar extends JFrame implements ActionListener {
 
         if (e.getSource() == jugar) {
             try {
-                SeleccionarNivel sn = new SeleccionarNivel(usuario, usuarios);
+                SeleccionarNivel sn = new SeleccionarNivel(usuario, usuarios, this);
                 sn.iniciarControlador(modeloAjustes);
-                this.dispose();
+                //this.dispose();
                 setVisible(false);
 
             } catch (Exception e1) {
@@ -173,7 +179,6 @@ public class MenuJugar extends JFrame implements ActionListener {
 
 
         if (e.getSource() == volver) {
-            MenuBienvenida bienvenida = new MenuBienvenida(usuario);
             bienvenida.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);

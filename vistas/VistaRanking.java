@@ -12,14 +12,10 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Observer;
 
-/**
- * @author Celia
- */
 public class VistaRanking extends JPanel implements Observer {
+    private Font letra2 = new Font("Arial", Font.BOLD, 32);
+    private Font letra = new Font("Arial", Font.BOLD, 16);
 
-    private JLabel imagen, imagen2, texto;
-    private Font letra = new Font("Tahome", Font.BOLD, 16);
-    private Font letra2 = new Font("Tahome", Font.BOLD, 32);
     private Ranking controlador;
     private ModeloAjustes modeloAjustes;
     private ArrayList<Usuario> usuarios;
@@ -34,7 +30,9 @@ public class VistaRanking extends JPanel implements Observer {
 
         aniadirEtiquetas();
 
-        setSize(700, 740);
+        Color DARK_BLUE = new Color(0, 0, 50);
+        setBackground(DARK_BLUE);
+        setSize(410, 675);
         setVisible(true);
 
     }
@@ -43,7 +41,8 @@ public class VistaRanking extends JPanel implements Observer {
 
         JLabel tituloRanking = new JLabel("RANKING");
         tituloRanking.setFont(letra2);
-        tituloRanking.setBounds(270,30,250,40);
+        tituloRanking.setBounds(130,30,250,40);
+        tituloRanking.setForeground(Color.yellow);
         add(tituloRanking);
 
         ordenarPorPuntos(usuarios);
@@ -53,36 +52,15 @@ public class VistaRanking extends JPanel implements Observer {
 
         // Iterar sobre los usuarios y crear un JLabel para cada uno
         int i =0;
-        for (Usuario user : usuarios) {
-            JLabel nombreLabel = new JLabel("Nombre: " + user.getNombre() + " Puntuación: " + user.getPuntuacion());
+        for (Usuario user : top10) {
+            JLabel nombreLabel = new JLabel((i+1) +". " +user.getNombre() + " : " + user.getPuntuacion() + " puntos");
             // Agregar los JLabels al JPanel
-            nombreLabel.setBounds(250,(80 +(i*30)),250,30);
+            nombreLabel.setBounds(100,(150 +(i*30)),250,30);
+            nombreLabel.setFont(letra);
+            nombreLabel.setForeground(Color.white);
             add(nombreLabel);
             i++;
         }
-
-        /*
-        texto = new JLabel(modeloAjustes.getTexto()[22]);
-        texto.setFont(modeloAjustes.getLetra());
-        if (!modeloAjustes.getModo()) {
-            texto.setForeground(Color.white);
-        } else {
-            texto.setForeground(Color.black);
-        }
-
-        texto.setBounds(250, 300, 250, 320);
-        texto.setBackground(Color.red);
-        add(texto);
-
-        imagen2.setBounds(500, 430, 100, 246);
-        add(imagen2);
-        Runnable r = new Runnable() {
-            public void run() {
-                mover();
-            }
-        };
-        new Thread(r).start();*/
-
     }
 
 

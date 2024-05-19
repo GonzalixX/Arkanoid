@@ -12,14 +12,11 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-/**
- * @author Celia
- */
 public class Ranking extends JFrame implements ActionListener {
     private VistaRanking vista;
-    private JButton atras2;
+    private JButton atras;
     private JMenuBar menu;
-    private JMenu atras;
+    private JMenu atras2;
     private JMenuItem volver;
     private ModeloAjustes modeloAjustes;
     private ImageIcon icon13 = new ImageIcon(getClass().getResource("../Imagenes/atras.png"));
@@ -57,7 +54,7 @@ public class Ranking extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
 
-        if (e.getSource() == atras2) {
+        if (e.getSource() == atras) {
             MenuBienvenida bienvenida = new MenuBienvenida(usuario);
             bienvenida.iniciarControlador(modeloAjustes);
             this.dispose();
@@ -73,13 +70,15 @@ public class Ranking extends JFrame implements ActionListener {
     }
 
     public void inicializarBoton(){
-        atras2 = new JButton(atrasIcon);
-        atras2.setBounds(40, 60, atrasIcon.getIconWidth(), atrasIcon.getIconHeight());
-        atras2.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        atras2.setBorder(BorderFactory.createEmptyBorder());
-        atras2.setContentAreaFilled(false);
-        atras2.addActionListener(this);
-        vista.add(atras2);
+        atras = new JButton("VOLVER");
+        atras.setBounds(115, 600, 170, 30);
+        //opciones.setFont(modeloAjustes.getLetra());
+        atras.setForeground(Color.white);
+        atras.setBackground(Color.red);
+        atras.addActionListener(this);
+        atras.setBorder(BorderFactory.createLineBorder(Color.white));
+        atras.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        vista.add(atras);
     }
 
 }

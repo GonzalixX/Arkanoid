@@ -7,9 +7,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.Observer;
 
-/**
- * @author Celia
- */
 public class VistaMenuJugar extends JPanel implements Observer {
 
     private JLabel imagen;

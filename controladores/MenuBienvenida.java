@@ -18,9 +18,6 @@ import java.awt.event.ActionListener;
 import java.io.*;
 import java.util.ArrayList;
 
-/**
- * @author Celia
- */
 public class MenuBienvenida extends JFrame implements ActionListener {
 
     private static final int x_COMIENZA_COMPONENTE = 80;
@@ -33,7 +30,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     private Usuario usuario;
     private ArrayList<Usuario> usuarios = new ArrayList<>();
     private final String archivo = "Usuarios.dat";
-    private JButton jugar, tutorial, opciones, ranking, salir, cambiarUsuario, jugar2;
+    private JButton jugar, opciones, ranking, salir, cambiarUsuario;
     private JPanel contenedor;
     // crear los iconos para los botones
     private final ImageIcon icon1 = new ImageIcon(getClass().getResource("../Imagenes/trofeo.png"));
@@ -47,7 +44,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     private final ImageIcon icon3 = new ImageIcon(getClass().getResource("../Imagenes/powerOff.png"));
     private final Image poweroffImg = icon3.getImage();
     private final ImageIcon poweroffIcon = new ImageIcon(poweroffImg.getScaledInstance(20, 20, 100));
-
+    Color DARK_BLUE = new Color(0, 0, 50);
 
     public MenuBienvenida(Usuario usuario) {
         this.usuario = usuario;
@@ -105,7 +102,7 @@ public class MenuBienvenida extends JFrame implements ActionListener {
         contenedor.setLayout(null);
         contenedor.setBounds(0, 0, 410, 675);
         // contenedor.setOpaque(false);
-        contenedor.setBackground(Color.black);
+        contenedor.setBackground(DARK_BLUE);
         contenedor.setVisible(true);
 
         jugar = new JButton("JUGAR");
@@ -165,14 +162,8 @@ public class MenuBienvenida extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == jugar) {
-
-            //Usuario Manuel = new Usuario("Manuel");
-            //Manuel.niveles= new boolean[]{true, true, false, false, false, false, false, false, false};
-
-            //usuarios.add(Manuel);
-            //serializarUsuarios(usuarios,archivo);
             buscarUsuario();
-            MenuJugar menuJugar = new MenuJugar(usuario, usuarios);
+            MenuJugar menuJugar = new MenuJugar(usuario, usuarios, this);
             menuJugar.iniciarControlador(modeloAjustes);
             this.dispose();
             setVisible(false);
@@ -184,14 +175,6 @@ public class MenuBienvenida extends JFrame implements ActionListener {
             opciones.iniciarControlador(modeloAjustes, usuario);
             this.dispose();
             setVisible(false);
-        }
-        if (e.getSource() == tutorial) {
-            /*
-            MenuTutorial tutorial = new MenuTutorial();
-            tutorial.iniciarControlador(modeloAjustes);
-            this.dispose();
-            setVisible(false);
-            */
         }
         if (e.getSource() == ranking) {
 
