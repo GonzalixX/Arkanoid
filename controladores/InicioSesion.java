@@ -26,7 +26,7 @@ public class InicioSesion extends JFrame implements ActionListener {
         setLayout(null);
         setTitle("Bloockcrusher");
 
-        vista = new VistaIniciarSesion();
+        vista = new VistaIniciarSesion(this);
 
         addLoginPanel();
         addButton();
