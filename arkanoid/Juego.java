@@ -671,8 +671,10 @@ public class Juego extends JPanel implements MouseInputListener, KeyListener, Ru
 
     private void restaurarMovimientoPelotas() {
         for (int i = 0; i < pelotas.size(); i++) {
-            pelotas.get(i).setMovX(Float.parseFloat(pauseX.get(i).toString()));
-            pelotas.get(i).setMovY(Float.parseFloat(pauseY.get(i).toString()));
+            Pelota pel = pelotas.get(i);
+            if (pel.getMovX() == 0 && pel.getMovY() == 0) {
+                pelotas.remove(i);
+            }
         }
     }
 
