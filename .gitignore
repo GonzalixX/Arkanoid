@@ -1,0 +1,9 @@
+# Build output (IntelliJ)
+out/
+*.class
+
+# Local save file
+Usuarios.dat
+
+.idea/
+*.iml
